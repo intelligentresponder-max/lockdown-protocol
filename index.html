@@ -1,0 +1,2126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="tool">
+<meta name="design-style" content="nocturne">
+<title>Subslavemangr · Daily Hypnosis</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: dark;
+
+  /* Positive FIRST so dependent color-mix tokens resolve deterministically */
+  --positive: #52d19c;
+  --warning: #dfaa5b;
+  --focus: var(--primary);
+
+  /* Nocturne palette */
+  --background: #0a101d;
+  --surface-container-low: #0e1626;
+  --surface-container: #111b2e;
+  --surface-container-high: #17243c;
+
+  --on-surface: #f2ece1;
+  --on-surface-variant: #9ba8bf;
+
+  --outline: #384d73;
+  --outline-variant: #21304d;
+
+  --primary: #dfaa5b;
+  --on-primary: #0a101d;
+  --primary-container: #2b261c;
+  --on-primary-container: #f5dcb0;
+  --secondary: #687a99;
+  --tertiary: #7cc4e8;
+  --error: #f27474;
+
+  --font-headline: 'EB Garamond', serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+  --font-label: 'JetBrains Mono', monospace;
+
+  --rounded: 0.25rem;
+  --rounded-lg: 0.375rem;
+  --rounded-full: 9999px;
+
+  --hairline: 1px solid var(--outline-variant);
+  --hairline-strong: 1px solid var(--outline);
+  --panel-highlight: inset 0 1px 0 rgba(242, 236, 225, 0.05);
+  --brass-glow: radial-gradient(circle at 88% 12%, rgba(223, 170, 91, 0.09), transparent 46%);
+  --heading-tracking: -0.015em;
+  --label-tracking: 0.06em;
+  --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
+  --brass-tint: color-mix(in srgb, var(--primary) 14%, transparent);
+  --mint-tint: color-mix(in srgb, var(--positive) 13%, transparent);
+  --error-tint: color-mix(in srgb, var(--error) 12%, transparent);
+
+  --display-size: clamp(1.85rem, 1.4rem + 1.4vw, 2.5rem);
+  --headline-size: clamp(1.35rem, 1.1rem + 0.6vw, 1.65rem);
+  --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem);
+  --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+  --label-size: 0.75rem;
+  --script-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+button, input, select, textarea { font-family: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+.app-shell {
+  max-width: 1260px;
+  margin: 0 auto;
+  padding: var(--space-lg);
+  display: grid;
+  gap: var(--space-lg);
+}
+.app-shell * { min-width: 0; }
+
+.hero-header {
+  background-color: var(--surface-container-low);
+  background-image: var(--brass-glow);
+  border: var(--hairline);
+  box-shadow: var(--panel-highlight);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg) var(--space-xl);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-lg);
+  align-items: center;
+}
+.coord-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-xs); }
+.coord-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  color: var(--tertiary);
+}
+.title {
+  font-family: var(--font-headline);
+  font-weight: 500;
+  font-size: var(--display-size);
+  letter-spacing: var(--heading-tracking);
+  line-height: 1.08;
+  margin: 0;
+}
+.title em { font-style: italic; font-weight: 400; color: var(--primary); }
+.deck-brass {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  color: var(--primary);
+  margin: var(--space-xs) 0 0 0;
+}
+.hero-lede { margin: var(--space-sm) 0 0 0; color: var(--on-surface-variant); max-width: 65ch; }
+
+.hero-readiness-box {
+  background: var(--background);
+  border: var(--hairline);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md) var(--space-lg);
+  display: grid;
+  gap: var(--space-xs);
+  min-width: 220px;
+}
+.readiness-pct {
+  font-family: var(--font-headline);
+  font-weight: 500;
+  font-size: 2.25rem;
+  line-height: 1;
+  color: var(--primary);
+  font-variant-numeric: tabular-nums;
+}
+.readiness-pct.ready { color: var(--positive); }
+.readiness-sub { font-family: var(--font-label); font-size: var(--label-size); color: var(--on-surface-variant); }
+
+.panel {
+  background: var(--surface-container);
+  border: var(--hairline);
+  box-shadow: var(--panel-highlight);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+}
+
+.tracker-panel { display: grid; gap: var(--space-md); }
+.tracker-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-sm);
+}
+.tracker-heading {
+  font-family: var(--font-headline);
+  font-size: var(--headline-size);
+  font-weight: 500;
+  margin: 0;
+}
+.progress-track-wrap { display: grid; gap: var(--space-sm); }
+.progress-bar-outer {
+  height: 10px;
+  background: var(--background);
+  border: var(--hairline);
+  border-radius: var(--rounded-full);
+  overflow: hidden;
+  position: relative;
+}
+.progress-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--tertiary), var(--primary));
+  border-radius: var(--rounded-full);
+  transition: width var(--dur-long) var(--ease-out);
+}
+.progress-bar-fill.complete { background: linear-gradient(90deg, var(--primary), var(--positive)); }
+
+.day-node-strip { display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); gap: var(--space-xs); }
+.day-node-btn {
+  background: var(--background);
+  border: var(--hairline);
+  border-radius: var(--rounded);
+  padding: var(--space-xs) 2px;
+  min-height: 44px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+.day-node-btn:hover { background: var(--surface-container-high); border-color: var(--outline); }
+.day-node-btn.active { background: var(--primary-container); border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); }
+.day-node-btn.completed { background: var(--mint-tint); border-color: color-mix(in srgb, var(--positive) 45%, transparent); }
+.day-node-btn.completed.active { border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); }
+.node-num { font-family: var(--font-label); font-size: var(--label-size); font-weight: 600; font-variant-numeric: tabular-nums; }
+.node-date { font-family: var(--font-label); font-size: 0.65rem; color: var(--on-surface-variant); }
+.day-node-btn.completed .node-num { color: var(--positive); }
+.day-node-btn.active .node-num { color: var(--primary); }
+
+.phase-legend {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-sm);
+  padding-top: var(--space-xs);
+  border-top: var(--hairline);
+}
+.phase-legend-item {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-xs);
+}
+.phase-legend-item strong { color: var(--on-surface); font-weight: 500; }
+
+.metrics-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-md); }
+.metric-tile {
+  background: var(--background);
+  border: var(--hairline);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  display: grid;
+  gap: var(--space-xs);
+}
+.metric-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  color: var(--on-surface-variant);
+}
+.metric-val {
+  font-family: var(--font-headline);
+  font-weight: 500;
+  font-size: 1.55rem;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.metric-note { font-family: var(--font-label); font-size: var(--label-size); color: var(--tertiary); }
+
+.workspace-grid {
+  display: grid;
+  grid-template-columns: 330px minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+.workspace-grid.focus-mode { grid-template-columns: minmax(0, 1fr); }
+.workspace-grid.focus-mode .protocol-rail { display: none; }
+
+.protocol-rail {
+  background: var(--surface-container);
+  border: var(--hairline);
+  box-shadow: var(--panel-highlight);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+  display: grid;
+  gap: var(--space-md);
+}
+.rail-header { display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); }
+.rail-title {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  color: var(--tertiary);
+  margin: 0;
+}
+.filter-row { display: flex; gap: var(--space-xs); flex-wrap: wrap; }
+.filter-btn {
+  background: var(--background);
+  border: var(--hairline);
+  border-radius: var(--rounded);
+  padding: var(--space-xs) var(--space-sm);
+  min-height: 36px;
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+}
+.filter-btn:hover { background: var(--surface-container-high); color: var(--on-surface); }
+.filter-btn.active {
+  background: var(--brass-tint);
+  border-color: color-mix(in srgb, var(--primary) 45%, transparent);
+  color: var(--primary);
+}
+.rail-list {
+  display: grid;
+  gap: var(--space-xs);
+  max-height: 760px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+.rail-item {
+  background: var(--background);
+  border: var(--hairline);
+  border-radius: var(--rounded);
+  padding: var(--space-sm);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-sm);
+  align-items: start;
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+.rail-item:hover { background: var(--surface-container-high); border-color: var(--outline); }
+.rail-item.active { background: var(--primary-container); border-color: var(--primary); }
+.rail-check-wrap { padding-top: 2px; }
+
+.custom-check {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
+  border-radius: var(--rounded);
+  border: var(--hairline-strong);
+  background: var(--surface-container);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+.custom-check:hover { border-color: var(--primary); }
+.custom-check:checked { background: var(--positive); border-color: var(--positive); }
+.custom-check:checked::after {
+  content: '';
+  width: 6px;
+  height: 11px;
+  border: solid var(--on-primary);
+  border-width: 0 2.2px 2.2px 0;
+  transform: rotate(45deg) translate(-1px, -1px);
+}
+
+.rail-item-body {
+  cursor: pointer;
+  display: grid;
+  gap: 3px;
+  text-align: left;
+  background: transparent;
+  border: none;
+  padding: 0;
+  width: 100%;
+}
+.rail-item-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-xs);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--tertiary);
+}
+.rail-item.active .rail-item-meta { color: var(--primary); }
+.rail-item-title { font-family: var(--font-body); font-size: 0.9rem; font-weight: 600; line-height: 1.3; }
+.rail-item.completed .rail-item-title { color: var(--on-surface-variant); }
+.rail-dots { display: flex; align-items: center; gap: 5px; margin-top: 2px; }
+.pillar-dot { width: 7px; height: 7px; border-radius: var(--rounded-full); background: var(--outline-variant); }
+.pillar-dot.on { background: var(--primary); }
+.rail-depth-tag { font-family: var(--font-label); font-size: 0.68rem; color: var(--on-surface-variant); margin-left: auto; }
+
+.reading-canvas { display: grid; gap: var(--space-lg); }
+.day-header-panel { display: grid; gap: var(--space-md); }
+.day-header-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-md);
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  background: var(--sky-tint);
+  color: var(--tertiary);
+  border: 1px solid color-mix(in srgb, var(--tertiary) 35%, transparent);
+  border-radius: var(--rounded);
+  padding: 2px var(--space-sm);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+}
+.badge.brass {
+  background: var(--brass-tint);
+  color: var(--primary);
+  border-color: color-mix(in srgb, var(--primary) 40%, transparent);
+}
+.badge.mint {
+  background: var(--mint-tint);
+  color: var(--positive);
+  border-color: color-mix(in srgb, var(--positive) 40%, transparent);
+}
+.day-title {
+  font-family: var(--font-headline);
+  font-weight: 500;
+  font-size: clamp(1.65rem, 1.3rem + 1.1vw, 2.2rem);
+  letter-spacing: var(--heading-tracking);
+  line-height: 1.12;
+  margin: var(--space-xs) 0 0 0;
+}
+.builds-on-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--background);
+  border: var(--hairline);
+  border-radius: var(--rounded);
+  font-size: 0.9rem;
+  color: var(--on-surface-variant);
+}
+.builds-on-row strong {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: var(--label-tracking);
+  color: var(--primary);
+}
+.setup-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  border-top: var(--hairline);
+  padding-top: var(--space-sm);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+}
+
+.reader-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  background: var(--surface-container-low);
+  border: var(--hairline);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-sm) var(--space-md);
+}
+.toolbar-group { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm); }
+.toolbar-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  color: var(--on-surface-variant);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  min-height: 44px;
+  padding: 0 var(--space-md);
+  border-radius: var(--rounded);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 500;
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  cursor: pointer;
+  border: var(--hairline-strong);
+  background: transparent;
+  color: var(--on-surface);
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+}
+.btn:hover:not(:disabled) { background: var(--surface-container-high); border-color: var(--primary); }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.btn-primary { background: var(--primary); color: var(--on-primary); border-color: var(--primary); font-weight: 600; }
+.btn-primary:hover:not(:disabled) { background: var(--on-primary-container); border-color: var(--on-primary-container); }
+.btn-complete-active { background: var(--positive); color: var(--on-primary); border-color: var(--positive); font-weight: 600; }
+.btn-complete-active:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--positive) 85%, var(--on-surface));
+  border-color: var(--positive);
+}
+.btn-sm { min-height: 36px; padding: 0 var(--space-sm); }
+.btn.toggled { background: var(--brass-tint); border-color: var(--primary); color: var(--primary); }
+
+.breath-bar {
+  display: none;
+  align-items: center;
+  gap: var(--space-md);
+  background: var(--background);
+  border: var(--hairline);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md) var(--space-lg);
+}
+.breath-bar.visible { display: flex; }
+.breath-orb-wrap { width: 44px; height: 44px; display: grid; place-items: center; flex-shrink: 0; }
+.breath-orb {
+  width: 24px;
+  height: 24px;
+  border-radius: var(--rounded-full);
+  background: var(--brass-tint);
+  border: 2px solid var(--primary);
+  transition: transform 2.5s var(--ease-in-out), border-color var(--dur-short) var(--ease-out);
+}
+.breath-orb.inhale { transform: scale(1.6); border-color: var(--tertiary); }
+.breath-orb.exhale { transform: scale(0.85); border-color: var(--primary); }
+.breath-status {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+}
+.breath-sub { font-size: 0.85rem; color: var(--on-surface-variant); }
+
+.script-well {
+  background: var(--background);
+  border: var(--hairline);
+  box-shadow: var(--panel-highlight);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-xl) clamp(var(--space-md), 4vw, var(--space-2xl));
+  display: grid;
+  gap: var(--space-xl);
+}
+.script-stage { display: grid; gap: var(--space-md); max-width: 64ch; }
+.stage-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  border-bottom: var(--hairline);
+  padding-bottom: var(--space-xs);
+}
+.stage-num { font-family: var(--font-label); font-size: var(--label-size); color: var(--primary); letter-spacing: var(--label-tracking); }
+.stage-name {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: var(--label-tracking);
+  color: var(--on-surface-variant);
+}
+.script-prose {
+  font-family: var(--font-headline);
+  font-size: var(--script-size);
+  line-height: 1.78;
+  margin: 0;
+  white-space: normal;
+}
+.script-prose.sans-mode { font-family: var(--font-body); font-size: calc(var(--script-size) * 0.9); line-height: 1.75; }
+.script-prose.size-compact { font-size: 1.0625rem; }
+.script-prose.size-standard { font-size: var(--script-size); }
+.script-prose.size-large { font-size: clamp(1.3rem, 1.15rem + 0.5vw, 1.55rem); }
+.pause-ellipsis { color: var(--primary); letter-spacing: 0.08em; padding: 0 2px; }
+
+.verification-panel { display: grid; gap: var(--space-lg); }
+.verification-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-md);
+  padding-bottom: var(--space-md);
+  border-bottom: var(--hairline);
+}
+.pillar-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: var(--space-sm);
+}
+.pillar-card {
+  background: var(--background);
+  border: var(--hairline);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+.pillar-card:hover { background: var(--surface-container-high); border-color: var(--outline); }
+.pillar-card.checked { border-color: color-mix(in srgb, var(--positive) 45%, transparent); background: var(--mint-tint); }
+.pillar-info { display: grid; gap: 2px; }
+.pillar-name {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  font-weight: 600;
+}
+.pillar-desc { font-size: 0.85rem; color: var(--on-surface-variant); line-height: 1.4; }
+
+.notes-field { display: grid; gap: var(--space-xs); }
+.notes-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  color: var(--tertiary);
+}
+.notes-textarea {
+  width: 100%;
+  min-height: 84px;
+  background: var(--background);
+  border: var(--hairline-strong);
+  border-radius: var(--rounded);
+  padding: var(--space-sm) var(--space-md);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  resize: vertical;
+}
+.notes-textarea:focus { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+/* Unified footer/nav styling */
+.nav-footer,
+.footer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-md);
+  padding-top: var(--space-sm);
+  border-top: var(--hairline);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+}
+.footer-actions { padding: var(--space-md) 0; }
+
+.status-toast {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--positive);
+  min-height: 1.2em;
+}
+
+@media (max-width: 960px) {
+  .workspace-grid { grid-template-columns: minmax(0, 1fr); }
+  .rail-list { max-height: 290px; }
+  .metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .phase-legend { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .app-shell { padding: var(--space-sm); gap: var(--space-md); }
+  .hero-header { grid-template-columns: minmax(0, 1fr); padding: var(--space-md); }
+  .day-node-strip { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .metrics-grid { grid-template-columns: minmax(0, 1fr); }
+  .phase-legend { grid-template-columns: minmax(0, 1fr); }
+  .script-well { padding: var(--space-lg) var(--space-md); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.gr{color:var(--primary);font-style:italic}
+body.nogr .gr{display:none}
+.pcue{display:none;font:0.65rem var(--font-label);color:var(--on-surface-variant);border:1px solid var(--outline-variant);border-radius:9px;padding:0 5px;margin:0 3px;vertical-align:middle}
+body.sp .pcue{display:inline-block}
+.bf{color:var(--primary);letter-spacing:0.08em}
+.day-node-btn.locked,.rail-item.locked{opacity:0.4}
+.day-node-btn.locked{cursor:not-allowed}
+#day-art svg,#day-art img{width:100%;border-radius:var(--rounded-lg);display:block;max-height:220px;object-fit:cover}
+.safe-btn{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));background:var(--error);color:#1a0606;border:0;border-radius:999px;padding:12px 16px;font-weight:700;cursor:pointer;z-index:40}
+#sw-overlay{display:none;position:fixed;inset:0;background:rgba(10,16,29,0.97);z-index:50;align-items:center;justify-content:center;text-align:center;padding:24px}
+#sw-overlay.on{display:flex}
+#sw-overlay>div{max-width:480px;display:grid;gap:var(--space-md)}
+.cd-num{font:500 2.4rem var(--font-headline);color:var(--primary);min-width:3ch;text-align:center}
+.em-list{margin:var(--space-sm) 0;padding-left:1.4em}
+.em-step{color:var(--on-surface-variant);margin:0.3em 0}
+.em-step.on{color:var(--positive)}
+details.panel>summary{cursor:pointer;font-family:var(--font-headline);font-size:var(--subhead-size)}
+.test-card{border-top:var(--hairline);padding:var(--space-md) 0;display:grid;gap:var(--space-sm)}
+select.btn{padding:0 var(--space-sm)}
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="hero-header">
+    <div>
+      <div class="coord-row">
+        <span class="coord-label" id="hero-date-coord"></span>
+        <span class="badge brass" id="hero-badge"></span>
+      </div>
+      <h1 class="title">Subslavemangr — <em>Daily Hypnosis</em></h1>
+      <p class="deck-brass">HYPNOS (Ύπνος) · SOMA (Σώμα) · NOUS (Νους) · BATHOS (Βάθος) · ANCHOR (Άγκυρα)</p>
+      <p class="hero-lede">One new hypnosis opens every day. Read the induction and the session script slowly, hold every pause, and log each checkpoint as readiness builds toward Tribute. <b class="bf">BACKFALL</b> works only in our agreed sessions.</p>
+    </div>
+    <div class="hero-readiness-box">
+      <span class="metric-label">Tribut Readiness</span>
+      <span class="readiness-pct" id="hero-readiness-pct">0%</span>
+      <span class="readiness-sub" id="hero-readiness-sub">0 of 15 days completed</span>
+      <button type="button" class="btn btn-primary btn-sm" id="btn-jump-next">Open Next Day</button>
+    </div>
+  </header>
+
+  <section class="panel tracker-panel" aria-label="Daily Progress Tracker">
+    <div class="tracker-top">
+      <div>
+        <h2 class="tracker-heading">Daily Hypnosis Trajectory</h2>
+        <span class="coord-label" id="tracker-phase-status">Phase I · Settle</span>
+      </div>
+      <span class="coord-label" id="tracker-fraction-label">0 / 15 Sessions · 0 / 75 Checkpoints</span>
+    </div>
+
+    <div class="progress-track-wrap">
+      <div class="progress-bar-outer" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="main-progress-bar">
+        <div class="progress-bar-fill" id="main-progress-fill"></div>
+      </div>
+      <div class="day-node-strip" id="day-node-strip"></div>
+      <div class="phase-legend" id="phase-legend">
+        
+        
+        
+        
+      </div>
+    </div>
+
+    <div class="metrics-grid">
+      <div class="metric-tile">
+        <span class="metric-label">Sessions Logged</span>
+        <span class="metric-val" id="metric-days">0 / 15</span>
+        <span class="metric-note" id="metric-days-note">Dec 11 opening pending</span>
+      </div>
+      <div class="metric-tile">
+        <span class="metric-label">Protocol Checkpoints</span>
+        <span class="metric-val" id="metric-pillars">0 / 75</span>
+        <span class="metric-note" id="metric-pillars-note">5 anchors per session</span>
+      </div>
+      <div class="metric-tile">
+        <span class="metric-label">Depth Ceiling</span>
+        <span class="metric-val" id="metric-depth">Surface (0)</span>
+        <span class="metric-note" id="metric-depth-note">Target: Sub-Zero (-3)</span>
+      </div>
+      <div class="metric-tile">
+        <span class="metric-label">Christmas Countdown</span>
+        <span class="metric-val" id="metric-countdown">14 Days Left</span>
+        <span class="metric-note" id="metric-countdown-note">Culmination: Dec 25</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="workspace-grid" id="workspace-grid">
+    <aside class="protocol-rail" aria-label="Daily Protocol Selector">
+      <div class="rail-header">
+        <h2 class="rail-title" id="rail-title"></h2>
+      </div>
+      <div class="filter-row" role="group" aria-label="Filter protocol days" id="filter-row">
+        <button type="button" class="filter-btn active" data-filter="all">All (15)</button>
+        <button type="button" class="filter-btn" data-filter="pending">Pending</button>
+        <button type="button" class="filter-btn" data-filter="done">Completed</button>
+      </div>
+      <div class="rail-list" id="rail-list"></div>
+    </aside>
+
+    <section class="reading-canvas" aria-label="Daily Self-Reading Script">
+      <div id="day-art"></div>
+      <div class="panel day-header-panel">
+        <div class="day-header-top">
+          <div>
+            <div class="coord-row">
+              <span class="badge" id="day-date-badge">Day 01 · Dec 11</span>
+              <span class="badge brass" id="day-depth-badge">Depth: Surface 0</span>
+              <span class="badge mint" id="day-status-badge" style="display:none;">Completed</span>
+            </div>
+            <h2 class="day-title" id="day-title">Threshold of Hypnos &amp; Soma Alignment</h2>
+          </div>
+          <button type="button" class="btn btn-primary" id="top-complete-btn">Mark Day 01 Complete</button>
+        </div>
+
+        <div class="builds-on-row" id="builds-on-row">
+          <strong>Builds Directly On:</strong>
+          <span id="builds-on-text">Baseline entry — establishes eye fixation, breath cadence, and initial Sock Anchor contact.</span>
+        </div>
+
+        <div class="setup-strip">
+          <span id="minimal-setup-text">Setup: Seated or lying down · Safe place · Single focal point · Pauses marked with …</span>
+          <span id="word-count-text">~280 words</span>
+        </div>
+      </div>
+
+      <div class="reader-toolbar" aria-label="Reading Controls">
+        <div class="toolbar-group">
+          <span class="toolbar-label">Text</span>
+          <button type="button" class="btn btn-sm" id="btn-size-compact" data-size="compact">A-</button>
+          <button type="button" class="btn btn-sm toggled" id="btn-size-standard" data-size="standard">A</button>
+          <button type="button" class="btn btn-sm" id="btn-size-large" data-size="large">A+</button>
+          <button type="button" class="btn btn-sm" id="btn-font-mode">Serif</button>
+        </div>
+        <div class="toolbar-group">
+          <button type="button" class="btn btn-sm" id="btn-breath-guide">Breath Guide: Off</button>
+          <button type="button" class="btn btn-sm" id="btn-focus-mode">Focus Mode</button>
+          <button type="button" class="btn btn-sm" id="btn-greek">Greek: On</button>
+          <button type="button" class="btn btn-sm" id="btn-pauses">Pause cues: Off</button>
+          <select class="btn btn-sm" id="sel-breath" aria-label="Breathing rhythm"><option value="calm">Calm 4-2-6</option><option value="box">Box 4-4-4-4</option><option value="even">Even 5-5</option></select>
+          <button type="button" class="btn btn-sm" id="btn-breath-sound">Sound: Off</button>
+          <button type="button" class="btn btn-sm" id="btn-countdown">Countdown 10→1</button>
+        </div>
+        <div class="toolbar-group">
+          <span class="toolbar-label" id="timer-display">00:00 / 15:00</span>
+          <button type="button" class="btn btn-sm" id="btn-timer-toggle">Start Timer</button>
+          <button type="button" class="btn btn-sm" id="btn-timer-reset">Reset</button>
+        </div>
+      </div>
+
+      <div class="breath-bar" id="breath-bar" aria-live="polite">
+        <div class="breath-orb-wrap"><div class="breath-orb" id="breath-orb"></div></div>
+        <div>
+          <div class="breath-status" id="breath-phase-text">Inhale Slowly (2.5s)</div>
+          <div class="breath-sub">Follow the orb — choose a rhythm in the toolbar</div>
+        </div>
+      </div>
+
+      <div class="breath-bar" id="cd-bar" aria-live="polite">
+        <div class="cd-num" id="cd-num">10</div>
+        <div><div class="breath-status" id="cd-text"></div><div class="breath-sub">Slow countdown — one number every 3 seconds</div></div>
+      </div>
+
+      <article class="script-well" id="script-well" aria-label="Pure Self-Reading Script"></article>
+
+      <div class="panel" id="emergence-panel">
+        <span class="coord-label">Emergence <span class="gr">(Επαναφορά)</span> — after every session</span>
+        <ol class="em-list" id="em-list"></ol>
+        <div class="toolbar-group">
+          <button type="button" class="btn btn-primary btn-sm" id="btn-em-next"></button>
+          <button type="button" class="btn btn-sm" id="btn-em-reset">Reset</button>
+        </div>
+        <p class="metric-note" id="em-note"></p>
+      </div>
+
+      <details class="panel" id="tests-panel"><summary>Warm-up suggestibility tests <span class="gr">(Δοκιμές)</span></summary><div id="tests-body"></div></details>
+
+      <details class="panel" id="confirm-panel"><summary>Consent check <span class="gr">(Συγκατάθεση)</span></summary>
+        <div style="display:grid;gap:var(--space-sm);margin-top:var(--space-md)">
+          <span class="coord-label">EXACT CONFIRMATION PHRASE</span>
+          <p class="script-prose size-compact" id="confirm-phrase"></p>
+          <textarea id="confirm-input" class="notes-textarea" placeholder="Type or insert the phrase…"></textarea>
+          <div class="toolbar-group">
+            <button type="button" class="btn btn-sm" id="btn-confirm-fill">Insert phrase</button>
+            <button type="button" class="btn btn-sm" id="btn-confirm-clear">Clear</button>
+          </div>
+          <div class="metric-note" id="confirm-fb"></div>
+        </div>
+      </details>
+
+      <div class="panel verification-panel" aria-label="Session Protocol Verification">
+        <div class="verification-header">
+          <div>
+            <span class="coord-label" id="verify-day-label">Day 01 Verification</span>
+            <h3 class="tracker-heading" style="margin-top: var(--space-xs);">Protocol Anchor Checkpoints</h3>
+          </div>
+          <span class="status-toast" id="save-status" aria-live="polite"></span>
+        </div>
+
+        <div class="pillar-grid" id="pillar-grid"></div>
+
+        <div class="notes-field">
+          <label for="day-notes-input" class="notes-label" id="notes-label">Day 01 Anchor &amp; Depth Observation (Optional)</label>
+          <textarea id="day-notes-input" class="notes-textarea" placeholder="Record anchor response, depth, stillness or compliance speed..."></textarea>
+        </div>
+
+        <div class="nav-footer">
+          <div class="toolbar-group">
+            <button type="button" class="btn" id="btn-prev-day">← Previous Day</button>
+            <button type="button" class="btn" id="btn-next-day">Next Day →</button>
+          </div>
+          <button type="button" class="btn btn-primary" id="bottom-complete-btn">Mark Day 01 Complete</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer-actions">
+    <span id="foot-text"></span>
+    <div class="toolbar-group">
+      <button type="button" class="btn btn-sm" id="btn-export">Export Log (.txt)</button>
+      <button type="button" class="btn btn-sm" id="btn-reset-all">Reset All Progress</button>
+    </div>
+  </footer>
+</div>
+
+<button type="button" class="safe-btn" id="btn-safeword"></button>
+<div id="sw-overlay" role="alertdialog" aria-live="assertive"><div>
+  <h2 class="tracker-heading">Safeword active <span class="gr">(Ασφάλεια)</span></h2>
+  <p>Everything has stopped. Every trigger is cancelled until your next agreed session. You are fully awake, clear, safe and entirely yourself. Take one calm breath and feel the floor beneath you.</p>
+  <button type="button" class="btn btn-primary" id="btn-sw-resume">Back to the page</button>
+</div></div>
+<script src="sessions.js"></script>
+<script>
+/* ============================================================
+   CONFIG + DATA — texts come from sessions.js
+   ============================================================ */
+const START  = new Date(2026, 11, 12);   // DAY 1 = 12 Dec 2026 (edit here)
+const XMAS   = new Date(2026, 11, 25);
+const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const TOTAL  = D.length;
+const DAY_MS = 864e5;
+const CONFIG = Object.freeze({
+  TOTAL_DAYS: TOTAL,
+  PILLARS_PER_DAY: PILLARS.length,
+  TOTAL_PILLARS: TOTAL * PILLARS.length,
+  RESET_CONFIRM_MS: 4000,
+  TIMER_MAX_SECONDS: 15 * 60,
+  NOTE_DEBOUNCE_MS: 350,
+  STATE_KEY: 'subs_daily_state_v2'
+});
+const qDay = parseInt(new URLSearchParams(location.search).get('day'), 10);   // ?day=7 for testing
+function dayNoOf(d) { return Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - START) / DAY_MS) + 1; }
+const dayOffset = isNaN(qDay) ? 0 : qDay - dayNoOf(new Date());
+function todayNo() { return dayNoOf(new Date()) + dayOffset; }
+function openDay() { return Math.min(Math.max(todayNo(), 0), TOTAL); }
+function isOpen(n) { return n <= openDay(); }
+function daysToXmas() {
+  const t = new Date();
+  return Math.round((XMAS - new Date(t.getFullYear(), t.getMonth(), t.getDate() + dayOffset)) / DAY_MS);
+}
+const DEPTHS = [['Surface (0)', 0], ['Light (-1)', 1], ['Deep (-2)', 2], ['Sub-Zero (-3)', 3]];
+function phaseOf(n) { return n <= 4 ? 'Phase I · Settle' : n <= 10 ? 'Phase II · Deepen' : n < TOTAL ? 'Phase III · Anchor' : 'Phase IV · Tribute'; }
+const subst = t => t.replace(/%SAFEWORD%/g, SAFEWORD);
+const PROTOCOL_DAYS = D.map((d, i) => {
+  const dt = new Date(START.getFullYear(), START.getMonth(), START.getDate() + i);
+  const r = Math.min(3, Math.floor(i * 4 / TOTAL));
+  return {
+    day: i + 1, title: d[0], greek: d[1], date: dt,
+    dateLabel: MONTHS[dt.getMonth()] + ' ' + dt.getDate(),
+    fullDate: dt.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' }),
+    phase: phaseOf(i + 1), depthTag: DEPTHS[r][0], depthRank: DEPTHS[r][1],
+    buildsOn: i ? 'Day ' + String(i).padStart(2, '0') + ' · ' + D[i - 1][0] : 'Baseline entry — eye fixation (Braid), breath cadence and the BACKFALL anchor set-up.',
+    setup: 'Seated or lying down · Safe place · Single focal point · Safeword ' + SAFEWORD + ' · Pauses marked with …',
+    stages: [
+      { label: 'I · Induction', gr: 'Επαγωγή', text: subst(d[2]) },
+      { label: 'II · Session script', gr: 'Κείμενο συνεδρίας', text: subst(d[3]) }
+    ]
+  };
+});
+
+/* Pictures (inline SVG scenes; PHOTOS[] in sessions.js overrides) */
+var M=['moon','rings','waves','stairs','lake','anchor','rings','waves','lake','moon','stairs','rings','stairs','anchor','waves','tree'];
+function art(n){
+  if(PHOTOS[n-1])return '<img src="'+PHOTOS[n-1]+'" alt="Day '+n+'">';
+  var h=215+n*7,m=M[n-1],i,r=n*9301+49297,x,y,k;
+  var s='<svg viewBox="0 0 600 200" width="100%" role="img" aria-label="'+m+' scene" style="border-radius:8px;display:block"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="hsl('+h+',45%,9%)"/><stop offset="1" stop-color="hsl('+(h+20)+',40%,28%)"/></linearGradient></defs><rect width="600" height="200" fill="url(#g)"/>';
+  for(i=0;i<45;i++){r=(r*9301+49297)%233280;x=r/233280*600;r=(r*9301+49297)%233280;y=r/233280*110;s+='<circle cx="'+x.toFixed(0)+'" cy="'+y.toFixed(0)+'" r="'+(0.5+i%3*0.4)+'" fill="#f2ece1" opacity=".55"/>'}
+  if(m==='moon'||m==='lake')s+='<circle cx="470" cy="55" r="30" fill="#f5dcb0" opacity=".95"/><circle cx="470" cy="55" r="48" fill="#f5dcb0" opacity=".1"/>';
+  if(m==='rings')for(k=1;k<=7;k++)s+='<circle cx="300" cy="100" r="'+k*14+'" fill="none" stroke="#dfaa5b" stroke-width="1.5" opacity="'+(1-k*0.12).toFixed(2)+'"/>';
+  if(m==='waves')for(k=0;k<5;k++)s+='<path d="M0 '+(110+k*20)+' Q75 '+(90+k*20)+' 150 '+(110+k*20)+' T300 '+(110+k*20)+' T450 '+(110+k*20)+' T600 '+(110+k*20)+'" fill="none" stroke="#7cc4e8" stroke-width="2" opacity="'+(0.8-k*0.12).toFixed(2)+'"/>';
+  if(m==='stairs')for(k=0;k<8;k++)s+='<rect x="'+(130+k*45)+'" y="'+(170-k*16)+'" width="45" height="'+(30+k*16)+'" fill="#17243c" stroke="#dfaa5b" stroke-opacity=".5"/>';
+  if(m==='lake'){s+='<rect y="120" width="600" height="80" fill="#0a101d" opacity=".55"/>';for(k=0;k<5;k++)s+='<line x1="'+(440+k*4)+'" x2="'+(500-k*4)+'" y1="'+(130+k*10)+'" y2="'+(130+k*10)+'" stroke="#f5dcb0" stroke-width="2" opacity="'+(0.6-k*0.1).toFixed(2)+'"/>'}
+  if(m==='anchor')s+='<g stroke="#dfaa5b" stroke-width="5" fill="none" stroke-linecap="round"><circle cx="300" cy="55" r="12"/><line x1="300" y1="67" x2="300" y2="165"/><line x1="268" y1="90" x2="332" y2="90"/><path d="M235 125 Q300 205 365 125"/></g>';
+  if(m==='tree')s+='<polygon points="300,45 240,115 360,115" fill="#1f6b4a"/><polygon points="300,75 225,150 375,150" fill="#2a8a5f"/><polygon points="300,105 210,185 390,185" fill="#1f6b4a"/><polygon points="300,22 306,38 322,38 309,48 314,64 300,54 286,64 291,48 278,38 294,38" fill="#dfaa5b"/><circle cx="270" cy="140" r="5" fill="#f27474"/><circle cx="330" cy="165" r="5" fill="#7cc4e8"/><circle cx="285" cy="172" r="5" fill="#dfaa5b"/>';
+  if(m!=='tree'&&m!=='anchor'&&m!=='stairs'&&m!=='waves'&&m!=='rings')s+='<path d="M0 200 L0 150 Q150 110 300 155 T600 140 L600 200Z" fill="#0a101d" opacity=".8"/>';
+  return s+'</svg>';
+}
+
+/* ============================================================
+   STATE FACTORY — single source of truth for reset/init
+   ============================================================ */
+function createDefaultState() {
+  return {
+    activeDay: 1,
+    completedDays: {},
+    pillarChecks: {},
+    notes: {},
+    tests: {},
+    confirmed: false,
+    confirmText: '',
+    prefs: { scriptSize: 'standard', fontMode: 'serif', greek: true, pauses: false, breathPreset: 'calm', breathSound: false }
+  };
+}
+
+let appState = createDefaultState();
+let activeDay = 1;
+let railFilter = 'all';
+let scriptSize = 'standard';
+let fontMode = 'serif';
+let focusMode = false;
+
+/* Runtime (non-persisted) UI state */
+const runtime = {
+  breathActive: false,
+  breathInterval: null,
+  breathIsInhale: true,
+  timerSeconds: 0,
+  timerRunning: false,
+  timerInterval: null,
+  noteDebounce: null,
+  noteDirty: false,
+  lastPersistedDay: null
+};
+
+/* Cached parsed script HTML per day (render perf) */
+const scriptHtmlCache = new Map();
+
+/* ============================================================
+   UTILITIES
+   ============================================================ */
+const pad2 = n => (n < 10 ? '0' + n : '' + n);
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function au(t) {
+  return t.replace(/[A-Za-z]+/g, w => {
+    const g = AUTO[w.toLowerCase()];
+    return g ? w + '<span class="gr"> (' + g + ')</span>' : w;
+  });
+}
+/** Text markup -> array of paragraph HTML strings: || paragraph, [3] pause, {en|gr}, **bold** */
+function fmtText(src) {
+  return src.split('||').map(p =>
+    escapeHtml(p).split(/(\{[^|}]+\|[^}]+\})/).map((x, i) =>
+      i % 2 ? x.replace(/\{([^|}]+)\|([^}]+)\}/, '$1<span class="gr"> ($2)</span>') : au(x)
+    ).join('')
+      .replace(/\*\*([^*]+)\*\*/g, '<b class="bf">$1</b>')
+      .replace(/\[(\d)\]/g, '<span class="pause-ellipsis">…</span><span class="pcue">$1s</span>')
+  );
+}
+
+function buildScriptHtml(dayObj) {
+  const key = `${dayObj.day}|${scriptSize}|${fontMode}`;
+  if (scriptHtmlCache.has(key)) return scriptHtmlCache.get(key);
+  const sizeCls = `size-${scriptSize}`;
+  const fontCls = fontMode === 'sans' ? 'sans-mode' : '';
+  const html = dayObj.stages.map(stage => {
+    const [num, name = ''] = stage.label.split(' · ');
+    const paras = fmtText(stage.text).map(h => `<p class="script-prose ${sizeCls} ${fontCls}">${h}</p>`).join('');
+    return `<section class="script-stage"><header class="stage-header"><span class="stage-num">${escapeHtml(num)}</span>` +
+      `<span class="stage-name">${escapeHtml(name)}<span class="gr"> (${escapeHtml(stage.gr)})</span></span></header>${paras}</section>`;
+  }).join('');
+  scriptHtmlCache.set(key, html);
+  return html;
+}
+
+function countWordsInDay(dayObj) {
+  let words = 0;
+  for (const st of dayObj.stages) {
+    words += st.text.replace(/\{([^|}]+)\|[^}]+\}/g, '$1').replace(/\[\d\]|\*\*|\|\|/g, ' ').trim().split(/\s+/).length;
+  }
+  return words;
+}
+
+function getDayPillarState(dayNum) {
+  const map = appState.pillarChecks[dayNum];
+  return map && typeof map === 'object' ? map : {};
+}
+
+function countAllPillarsChecked() {
+  let total = 0;
+  for (let i = 1; i <= CONFIG.TOTAL_DAYS; i++) {
+    const p = getDayPillarState(i);
+    for (const item of PILLARS) if (p[item.id]) total++;
+  }
+  return total;
+}
+
+function countCompletedDays() {
+  let c = 0;
+  for (let i = 1; i <= CONFIG.TOTAL_DAYS; i++) if (appState.completedDays[i]) c++;
+  return c;
+}
+
+/**
+ * SINGLE source of progress semantics.
+ * progressRatio = (sessions + checkpoints) / (TOTAL_DAYS + TOTAL_PILLARS)
+ * Used by hero %, progress bar, and fraction label → always consistent.
+ */
+function getProgress() {
+  const sessions = countCompletedDays();
+  const checkpoints = countAllPillarsChecked();
+  const total = CONFIG.TOTAL_DAYS + CONFIG.TOTAL_PILLARS; // 90
+  const combined = sessions + checkpoints;
+  const ratio = total ? combined / total : 0;
+  return {
+    sessions,
+    checkpoints,
+    combined,
+    total,
+    percent: Math.round(ratio * 100),
+    sessionsPercent: Math.round((sessions / CONFIG.TOTAL_DAYS) * 100),
+    complete: sessions === CONFIG.TOTAL_DAYS && checkpoints === CONFIG.TOTAL_PILLARS
+  };
+}
+
+/**
+ * Depth ceiling: highest depthRank among completed days.
+ * Tie-break: the LATER day wins (intentional — progression is cumulative).
+ * Documented explicitly via strict `>` and comment.
+ */
+function computeDepthCeiling() {
+  let bestDay = null;
+  for (let i = 1; i <= CONFIG.TOTAL_DAYS; i++) {
+    if (!appState.completedDays[i]) continue;
+    const d = PROTOCOL_DAYS[i - 1];
+    if (!d) continue;
+    if (!bestDay || d.depthRank > bestDay.depthRank) bestDay = d;
+  }
+  if (appState.completedDays[CONFIG.TOTAL_DAYS]) return 'Tribute Ready';
+  return bestDay ? bestDay.depthTag : 'Surface (0)';
+}
+
+/* ============================================================
+   PERSISTENCE — debounced + throttled
+   ============================================================ */
+let persistTimer = null;
+function persistState(msg, immediate = false) {
+  const toast = document.getElementById('save-status');
+  if (toast && msg) toast.textContent = msg;
+
+  const flush = () => {
+    try { localStorage.setItem(CONFIG.STATE_KEY, JSON.stringify(appState)); } catch (e) {}
+    if (window.notebookAppApi?.setAppState) {
+      window.notebookAppApi.setAppState(appState).catch(() => {
+        if (toast) toast.textContent = 'Save error — retry check';
+      });
+    }
+  };
+
+  if (immediate) {
+    if (persistTimer) { clearTimeout(persistTimer); persistTimer = null; }
+    flush();
+    return;
+  }
+  // Debounce bulk writes (e.g. rapid day switching)
+  if (persistTimer) clearTimeout(persistTimer);
+  persistTimer = setTimeout(flush, 180);
+}
+
+/* ============================================================
+   TRACKER — build once, patch afterwards
+   ============================================================ */
+const trackerEls = {};
+let trackerBuilt = false;
+
+function buildTracker() {
+  Object.assign(trackerEls, {
+    heroPct: document.getElementById('hero-readiness-pct'),
+    heroSub: document.getElementById('hero-readiness-sub'),
+    barOuter: document.getElementById('main-progress-bar'),
+    barFill: document.getElementById('main-progress-fill'),
+    fracLabel: document.getElementById('tracker-fraction-label'),
+    phaseStatus: document.getElementById('tracker-phase-status'),
+    mDays: document.getElementById('metric-days'),
+    mDaysNote: document.getElementById('metric-days-note'),
+    mPillars: document.getElementById('metric-pillars'),
+    mPillarsNote: document.getElementById('metric-pillars-note'),
+    mDepth: document.getElementById('metric-depth'),
+    mDepthNote: document.getElementById('metric-depth-note'),
+    mCountdown: document.getElementById('metric-countdown'),
+    mCountdownNote: document.getElementById('metric-countdown-note'),
+    strip: document.getElementById('day-node-strip')
+  });
+
+  // Day-node strip built ONCE; buttons referenced afterwards
+  const frag = document.createDocumentFragment();
+  PROTOCOL_DAYS.forEach(d => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'day-node-btn';
+    btn.dataset.day = String(d.day);
+    btn.setAttribute('aria-label', `Day ${d.day}, ${d.fullDate}`);
+    btn.innerHTML =
+      `<span class="node-num">${pad2(d.day)}</span>` +
+      `<span class="node-date">${d.dateLabel.replace('Dec ', 'D')}</span>`;
+    frag.appendChild(btn);
+  });
+  trackerEls.strip.replaceChildren(frag);
+  trackerBuilt = true;
+}
+
+function patchTracker() {
+  if (!trackerBuilt) buildTracker();
+  const p = getProgress();
+  const cur = PROTOCOL_DAYS[activeDay - 1];
+
+  trackerEls.heroPct.textContent = `${p.percent}%`;
+  trackerEls.heroPct.classList.toggle('ready', p.complete);
+  trackerEls.heroSub.textContent = p.complete
+    ? `All ${CONFIG.TOTAL_DAYS} days logged · Ready for Tribute`
+    : `${p.sessions} of ${CONFIG.TOTAL_DAYS} days · ${p.checkpoints} of ${CONFIG.TOTAL_PILLARS} checkpoints`;
+
+  trackerEls.barOuter.setAttribute('aria-valuenow', String(p.sessionsPercent));
+  trackerEls.barFill.style.width = `${p.sessionsPercent}%`;
+  trackerEls.barFill.classList.toggle('complete', p.sessions === CONFIG.TOTAL_DAYS);
+
+  trackerEls.fracLabel.textContent =
+    `${p.sessions} / ${CONFIG.TOTAL_DAYS} Sessions · ${p.checkpoints} / ${CONFIG.TOTAL_PILLARS} Checkpoints`;
+
+  if (cur) trackerEls.phaseStatus.textContent =
+    `Viewing Day ${pad2(activeDay)} (${cur.dateLabel}) · ${cur.phase}`;
+
+  trackerEls.mDays.textContent = `${p.sessions} / ${CONFIG.TOTAL_DAYS}`;
+  trackerEls.mDaysNote.textContent = p.sessions === 0
+    ? `Start with Day 01 (${PROTOCOL_DAYS[0].dateLabel})`
+    : (p.sessions === CONFIG.TOTAL_DAYS ? 'All sessions logged' : `${CONFIG.TOTAL_DAYS - p.sessions} sessions remaining`);
+
+  trackerEls.mPillars.textContent = `${p.checkpoints} / ${CONFIG.TOTAL_PILLARS}`;
+  const curP = getDayPillarState(activeDay);
+  const curCount = PILLARS.reduce((n, it) => n + (curP[it.id] ? 1 : 0), 0);
+  trackerEls.mPillarsNote.textContent = `Day ${pad2(activeDay)}: ${curCount} / ${CONFIG.PILLARS_PER_DAY} active`;
+
+  trackerEls.mDepth.textContent = computeDepthCeiling();
+  trackerEls.mDepthNote.textContent = appState.completedDays[CONFIG.TOTAL_DAYS]
+    ? 'All protocols aligned for Tribute'
+    : 'Full progression targets -3 Stasis';
+
+  const dl = daysToXmas();
+  trackerEls.mCountdown.textContent = dl > 0
+    ? `${dl} Day${dl === 1 ? '' : 's'} to Dec 25`
+    : (dl === 0 ? 'Christmas Day' : 'Christmas passed');
+
+  // Patch day nodes (no recreation → no focus/scroll jank)
+  for (const btn of trackerEls.strip.children) {
+    const day = Number(btn.dataset.day);
+    const done = !!appState.completedDays[day];
+    btn.classList.toggle('completed', done);
+    btn.classList.toggle('active', day === activeDay);
+    btn.setAttribute('aria-current', day === activeDay ? 'true' : 'false');
+    btn.classList.toggle('locked', !isOpen(day));
+    btn.disabled = !isOpen(day);
+  }
+}
+
+/* ============================================================
+   RAIL — build DOM once per filter change; patch in place otherwise
+   ============================================================ */
+const railEls = { list: document.getElementById('rail-list'), built: false, signature: '' };
+
+function railSignature() {
+  // Any change to completion/pillar state alters visible rail → rebuild only when signature changes
+  const p = getProgress();
+  return `${railFilter}|${p.sessions}|${p.checkpoints}|${activeDay}|${openDay()}`;
+}
+
+function buildRail() {
+  const filtered = PROTOCOL_DAYS.filter(d => {
+    const done = !!appState.completedDays[d.day];
+    if (railFilter === 'pending') return !done;
+    if (railFilter === 'done') return done;
+    return true;
+  });
+
+  if (filtered.length === 0) {
+    railEls.list.innerHTML =
+      `<div class="rail-item" style="grid-template-columns:1fr;text-align:center;padding:var(--space-lg);">` +
+        `<span style="color:var(--on-surface-variant);font-size:0.9rem;">No days match this filter yet.</span>` +
+      `</div>`;
+    railEls.signature = railSignature();
+    railEls.built = true;
+    return;
+  }
+
+  const frag = document.createDocumentFragment();
+  for (const d of filtered) {
+    const done = !!appState.completedDays[d.day];
+    const pState = getDayPillarState(d.day);
+
+    const item = document.createElement('div');
+    item.className = 'rail-item' + (done ? ' completed' : '') + (isOpen(d.day) ? '' : ' locked');
+    item.dataset.day = String(d.day);
+
+    const check = document.createElement('input');
+    check.type = 'checkbox';
+    check.className = 'custom-check';
+    check.checked = done;
+    check.disabled = !isOpen(d.day);
+    check.dataset.action = 'toggle-day';
+    check.dataset.day = String(d.day);
+    check.setAttribute('aria-label', `Mark Day ${d.day} complete`);
+
+    const body = document.createElement('button');
+    body.type = 'button';
+    body.className = 'rail-item-body';
+    body.dataset.action = 'select-day';
+    body.dataset.day = String(d.day);
+
+    const dots = PILLARS.map(p =>
+      `<span class="pillar-dot${pState[p.id] ? ' on' : ''}" title="${escapeHtml(p.name)}"></span>`
+    ).join('');
+
+    body.innerHTML =
+      `<div class="rail-item-meta">` +
+        `<span>DAY ${pad2(d.day)} · ${d.dateLabel.toUpperCase()}</span>` +
+        `<span class="rail-state">${done ? 'DONE' : (isOpen(d.day) ? 'OPEN' : 'LOCKED')}</span>` +
+      `</div>` +
+      `<div class="rail-item-title">${escapeHtml(d.title)}<span class="gr"> (${escapeHtml(d.greek)})</span></div>` +
+      `<div class="rail-dots">${dots}<span class="rail-depth-tag">${escapeHtml(d.depthTag)}</span></div>`;
+
+    const wrap = document.createElement('div');
+    wrap.className = 'rail-check-wrap';
+    wrap.appendChild(check);
+
+    item.append(wrap, body);
+    frag.appendChild(item);
+  }
+  railEls.list.replaceChildren(frag);
+  railEls.built = true;
+  railEls.signature = railSignature();
+}
+
+/** Patch rail in place — no node recreation, focus preserved. */
+function patchRail() {
+  const sig = railSignature();
+  if (!railEls.built || sig !== railEls.signature) { buildRail(); return; }
+
+  for (const item of railEls.list.children) {
+    const day = Number(item.dataset.day);
+    if (!day) continue;
+    const done = !!appState.completedDays[day];
+    item.classList.toggle('completed', done);
+    item.classList.toggle('active', day === activeDay);
+    item.classList.toggle('locked', !isOpen(day));
+
+    const check = item.querySelector('input.custom-check');
+    if (check && check.checked !== done) check.checked = done;
+
+    const stateEl = item.querySelector('.rail-state');
+    if (stateEl) stateEl.textContent = done ? 'DONE' : (isOpen(day) ? 'OPEN' : 'LOCKED');
+  }
+}
+
+/* ============================================================
+   ACTIVE DAY — build structure once per day; patch cheaply
+   ============================================================ */
+const dayEls = {};
+let activeDayBuilt = -1;
+
+function buildActiveDay() {
+  Object.assign(dayEls, {
+    dateBadge: document.getElementById('day-date-badge'),
+    depthBadge: document.getElementById('day-depth-badge'),
+    statusBadge: document.getElementById('day-status-badge'),
+    title: document.getElementById('day-title'),
+    builds: document.getElementById('builds-on-text'),
+    setup: document.getElementById('minimal-setup-text'),
+    wc: document.getElementById('word-count-text'),
+    well: document.getElementById('script-well'),
+    topBtn: document.getElementById('top-complete-btn'),
+    botBtn: document.getElementById('bottom-complete-btn'),
+    verifyLabel: document.getElementById('verify-day-label'),
+    pillarGrid: document.getElementById('pillar-grid'),
+    notesLabel: document.getElementById('notes-label'),
+    notesInput: document.getElementById('day-notes-input'),
+    prevBtn: document.getElementById('btn-prev-day'),
+    nextBtn: document.getElementById('btn-next-day')
+  });
+
+  const d = PROTOCOL_DAYS[activeDay - 1];
+
+  dayEls.dateBadge.textContent = `Day ${pad2(d.day)} · ${d.dateLabel}`;
+  dayEls.title.innerHTML = escapeHtml(d.title) + '<span class="gr"> (' + escapeHtml(d.greek) + ')</span>';
+  dayEls.builds.textContent = d.buildsOn;
+  dayEls.setup.textContent = d.setup;
+  dayEls.wc.textContent = `${countWordsInDay(d)} words`;
+  dayEls.verifyLabel.textContent = `Day ${pad2(d.day)} (${d.dateLabel}) Verification`;
+  dayEls.notesLabel.textContent = `Day ${pad2(d.day)} Anchor & Depth Observation (Optional)`;
+
+  // Pillar cards built once per day
+  const frag = document.createDocumentFragment();
+  PILLARS.forEach(p => {
+    const card = document.createElement('label');
+    card.className = 'pillar-card';
+    card.dataset.pillar = p.id;
+
+    const check = document.createElement('input');
+    check.type = 'checkbox';
+    check.className = 'custom-check';
+    check.dataset.action = 'toggle-pillar';
+    check.dataset.pillar = p.id;
+    check.setAttribute('aria-label', p.name);
+
+    const info = document.createElement('span');
+    info.className = 'pillar-info';
+    info.innerHTML =
+      `<span class="pillar-name">${escapeHtml(p.name)}</span>` +
+      `<span class="pillar-desc">${escapeHtml(p.desc)}</span>`;
+
+    card.append(check, info);
+    frag.appendChild(card);
+  });
+  dayEls.pillarGrid.replaceChildren(frag);
+
+  // Notes textarea value
+  dayEls.notesInput.value = appState.notes[d.day] || '';
+
+  activeDayBuilt = activeDay;
+  const artEl = document.getElementById('day-art');
+  if (artEl) artEl.innerHTML = art(d.day);
+  runtime.em = 0;
+  renderEmergence();
+}
+
+function patchActiveDay() {
+  if (activeDayBuilt !== activeDay) { buildActiveDay(); patchActiveDayState(); return; }
+  patchActiveDayState();
+}
+
+function patchActiveDayState() {
+  const d = PROTOCOL_DAYS[activeDay - 1];
+  const done = !!appState.completedDays[d.day];
+
+  dayEls.depthBadge.textContent = `Target: ${d.depthTag}`;
+  dayEls.statusBadge.style.display = done ? 'inline-flex' : 'none';
+
+  const label = done ? `Day ${pad2(d.day)} Completed ✓` : `Mark Day ${pad2(d.day)} Complete`;
+  const cls = done ? 'btn btn-complete-active' : 'btn btn-primary';
+  for (const btn of [dayEls.topBtn, dayEls.botBtn]) {
+    if (btn.textContent !== label) btn.textContent = label;
+    btn.className = cls;
+  }
+
+  const pState = getDayPillarState(d.day);
+  for (const card of dayEls.pillarGrid.children) {
+    const id = card.dataset.pillar;
+    const checked = !!pState[id];
+    card.classList.toggle('checked', checked);
+    const cb = card.querySelector('input.custom-check');
+    if (cb && cb.checked !== checked) cb.checked = checked;
+  }
+
+  // Script HTML — cached, so cheap
+  const html = isOpen(d.day) ? buildScriptHtml(d) : `<p class="script-prose">Day ${pad2(d.day)} opens on ${escapeHtml(d.fullDate)}.</p>`;
+  if (dayEls.well.dataset.hash !== html) {
+    dayEls.well.innerHTML = html;
+    dayEls.well.dataset.hash = html;
+  }
+
+  // Notes — only sync if user is NOT actively typing (avoid caret jump)
+  if (!runtime.noteDirty) {
+    const expected = appState.notes[d.day] || '';
+    if (dayEls.notesInput.value !== expected) dayEls.notesInput.value = expected;
+  }
+
+  dayEls.prevBtn.disabled = activeDay <= 1;
+  dayEls.nextBtn.disabled = activeDay >= CONFIG.TOTAL_DAYS || !isOpen(activeDay + 1);
+}
+
+/* Public refresh — used after any state mutation */
+function refreshAll() {
+  patchTracker();
+  patchRail();
+  patchActiveDay();
+}
+
+/* ============================================================
+   ACTIONS
+   ============================================================ */
+function isValidDay(n) {
+  return Number.isInteger(n) && n >= 1 && n <= CONFIG.TOTAL_DAYS;
+}
+
+function selectDay(dayNum) {
+  const n = Number(dayNum);
+  if (!isValidDay(n)) return;
+  if (!isOpen(n)) {
+    const t = document.getElementById('save-status');
+    if (t) t.textContent = `Day ${pad2(n)} opens on ${PROTOCOL_DAYS[n - 1].fullDate}`;
+    return;
+  }
+  if (n === activeDay && activeDayBuilt === n) return; // no-op guard
+  activeDay = n;
+  appState.activeDay = n;
+  runtime.noteDirty = false; // switching discards dirty flag, value is re-read
+  refreshAll();
+  // Throttled persistence — does not block UI
+  persistState('Day loaded');
+}
+
+function setRailFilter(filterVal) {
+  if (!['all', 'pending', 'done'].includes(filterVal)) return;
+  railFilter = filterVal;
+  for (const btn of document.querySelectorAll('#filter-row .filter-btn')) {
+    btn.classList.toggle('active', btn.dataset.filter === filterVal);
+  }
+  buildRail();
+}
+
+function toggleDayComplete(dayNum) {
+  const n = Number(dayNum);
+  if (!isValidDay(n) || !isOpen(n)) return;
+  const next = !appState.completedDays[n];
+  appState.completedDays[n] = next;
+
+  if (next) {
+    if (!appState.pillarChecks[n]) appState.pillarChecks[n] = {};
+    const anyChecked = PILLARS.some(p => appState.pillarChecks[n][p.id]);
+    if (!anyChecked) PILLARS.forEach(p => { appState.pillarChecks[n][p.id] = true; });
+  }
+  refreshAll();
+  persistState(next ? `Day ${pad2(n)} complete` : `Day ${pad2(n)} pending`, true);
+}
+
+function togglePillar(dayNum, pillarId) {
+  const n = Number(dayNum);
+  if (!isValidDay(n) || !isOpen(n)) return;
+  if (!PILLARS.some(p => p.id === pillarId)) return;
+
+  if (!appState.pillarChecks[n]) appState.pillarChecks[n] = {};
+  appState.pillarChecks[n][pillarId] = !appState.pillarChecks[n][pillarId];
+
+  // Patch only — focus on checkbox is preserved
+  patchTracker();
+  patchRail();
+  patchActiveDayState();
+  persistState('Checkpoint saved');
+}
+
+function onNoteInput(val) {
+  appState.notes[activeDay] = val;
+  runtime.noteDirty = true;
+  if (runtime.noteDebounce) clearTimeout(runtime.noteDebounce);
+  runtime.noteDebounce = setTimeout(() => {
+    runtime.noteDirty = false;
+    persistState('Note saved');
+  }, CONFIG.NOTE_DEBOUNCE_MS);
+}
+
+function jumpToNextIncomplete() {
+  const last = Math.max(1, openDay());
+  for (let i = 1; i <= last; i++) {
+    if (!appState.completedDays[i]) { selectDay(i); return; }
+  }
+  selectDay(last);
+}
+
+/* ============================================================
+   READING PREFERENCES
+   ============================================================ */
+function setScriptSize(sizeVal) {
+  if (!['compact', 'standard', 'large'].includes(sizeVal)) return;
+  scriptSize = sizeVal;
+  appState.prefs.scriptSize = sizeVal;
+  for (const s of ['compact', 'standard', 'large']) {
+    const btn = document.getElementById(`btn-size-${s}`);
+    if (btn) btn.classList.toggle('toggled', s === sizeVal);
+  }
+  patchActiveDayState();
+  persistState('Reading size updated');
+}
+
+function toggleFontMode() {
+  fontMode = fontMode === 'serif' ? 'sans' : 'serif';
+  appState.prefs.fontMode = fontMode;
+  const btn = document.getElementById('btn-font-mode');
+  if (btn) btn.textContent = fontMode === 'serif' ? 'Serif' : 'Sans';
+  patchActiveDayState();
+  persistState('Font style updated');
+}
+
+function toggleFocusMode() {
+  focusMode = !focusMode;
+  document.getElementById('workspace-grid').classList.toggle('focus-mode', focusMode);
+  const btn = document.getElementById('btn-focus-mode');
+  if (btn) {
+    btn.textContent = focusMode ? 'Exit Focus' : 'Focus Mode';
+    btn.classList.toggle('toggled', focusMode);
+  }
+}
+
+/* ============================================================
+   BREATH GUIDE — presets, optional soft tone
+   ============================================================ */
+const BREATH_PRESETS = {
+  calm: [['in', 4, 'Inhale Slowly', 'Εισπνοή'], ['hold', 2, 'Hold', 'Κράτημα'], ['out', 6, 'Exhale Softly', 'Εκπνοή']],
+  box:  [['in', 4, 'Inhale Slowly', 'Εισπνοή'], ['hold', 4, 'Hold', 'Κράτημα'], ['out', 4, 'Exhale Softly', 'Εκπνοή'], ['hold', 4, 'Rest', 'Ηρεμία']],
+  even: [['in', 5, 'Inhale Slowly', 'Εισπνοή'], ['out', 5, 'Exhale Softly', 'Εκπνοή']]
+};
+let breathIdx = 0;
+let audioCtx = null;
+function breathPhases() { return BREATH_PRESETS[appState.prefs.breathPreset] || BREATH_PRESETS.calm; }
+
+function stopBreath() {
+  if (runtime.breathInterval) { clearTimeout(runtime.breathInterval); runtime.breathInterval = null; }
+}
+
+function playTone(kind) {
+  if (!appState.prefs.breathSound || !audioCtx) return;
+  try {
+    const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.value = kind === 'in' ? 288 : (kind === 'out' ? 216 : 256);
+    gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.05, audioCtx.currentTime + 0.1);
+    gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.9);
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.start(); osc.stop(audioCtx.currentTime + 1);
+  } catch (e) {}
+}
+
+function applyBreathVisual() {
+  const P = breathPhases(), ph = P[breathIdx % P.length];
+  const orb = document.getElementById('breath-orb');
+  const txt = document.getElementById('breath-phase-text');
+  if (orb) {
+    orb.style.transitionDuration = ph[1] + 's, 0.22s';
+    if (ph[0] === 'in') { orb.classList.add('inhale'); orb.classList.remove('exhale'); }
+    if (ph[0] === 'out') { orb.classList.add('exhale'); orb.classList.remove('inhale'); }
+  }
+  if (txt) txt.innerHTML = `${ph[2]}<span class="gr"> (${ph[3]})</span> · ${ph[1]}s`;
+  playTone(ph[0]);
+}
+
+function scheduleBreathTick() {
+  const P = breathPhases(), ph = P[breathIdx % P.length];
+  runtime.breathInterval = setTimeout(() => {
+    breathIdx++;
+    applyBreathVisual();
+    if (runtime.breathActive) scheduleBreathTick();
+  }, ph[1] * 1000);
+}
+
+function toggleBreathGuide() {
+  runtime.breathActive = !runtime.breathActive;
+  const bar = document.getElementById('breath-bar');
+  const btn = document.getElementById('btn-breath-guide');
+  bar?.classList.toggle('visible', runtime.breathActive);
+  if (btn) {
+    btn.textContent = runtime.breathActive ? 'Breath Guide: On' : 'Breath Guide: Off';
+    btn.classList.toggle('toggled', runtime.breathActive);
+  }
+  stopBreath();
+  if (runtime.breathActive) {
+    breathIdx = 0;
+    applyBreathVisual();
+    scheduleBreathTick();
+  }
+}
+
+/* ============================================================
+   TIMER — capped at 15:00
+   ============================================================ */
+function updateTimerDisplay() {
+  const el = document.getElementById('timer-display');
+  if (!el) return;
+  const m = Math.floor(runtime.timerSeconds / 60);
+  const s = runtime.timerSeconds % 60;
+  el.textContent = `${pad2(m)}:${pad2(s)} / 15:00`;
+}
+
+function stopTimer(finished = false) {
+  runtime.timerRunning = false;
+  if (runtime.timerInterval) {
+    clearInterval(runtime.timerInterval);
+    runtime.timerInterval = null;
+  }
+  const btn = document.getElementById('btn-timer-toggle');
+  if (btn) {
+    btn.textContent = finished ? 'Timer Complete' : 'Start Timer';
+    btn.classList.remove('toggled');
+    btn.disabled = finished;
+  }
+}
+
+function toggleTimer() {
+  if (runtime.timerRunning) { stopTimer(); return; }
+  if (runtime.timerSeconds >= CONFIG.TIMER_MAX_SECONDS) return;
+
+  runtime.timerRunning = true;
+  const btn = document.getElementById('btn-timer-toggle');
+  if (btn) { btn.textContent = 'Pause Timer'; btn.classList.add('toggled'); btn.disabled = false; }
+
+  runtime.timerInterval = setInterval(() => {
+    runtime.timerSeconds = Math.min(runtime.timerSeconds + 1, CONFIG.TIMER_MAX_SECONDS);
+    updateTimerDisplay();
+    if (runtime.timerSeconds >= CONFIG.TIMER_MAX_SECONDS) stopTimer(true);
+  }, 1000);
+}
+
+function resetTimer() {
+  stopTimer();
+  runtime.timerSeconds = 0;
+  updateTimerDisplay();
+  const btn = document.getElementById('btn-timer-toggle');
+  if (btn) btn.disabled = false;
+}
+
+/* ============================================================
+   EXPORT — Blob fallback always works
+   ============================================================ */
+function buildExportText() {
+  const p = getProgress();
+  const lines = [
+    `SUBSLAVEMANGR — ${CONFIG.TOTAL_DAYS}-DAY HYPNOSIS LOGBOOK (${PROTOCOL_DAYS[0].dateLabel.toUpperCase()} – ${PROTOCOL_DAYS[TOTAL - 1].dateLabel.toUpperCase()}, 2026)`,
+    '======================================================================',
+    `Completed Sessions: ${p.sessions} / ${CONFIG.TOTAL_DAYS}`,
+    `Protocol Checkpoints: ${p.checkpoints} / ${CONFIG.TOTAL_PILLARS}`,
+    `Depth Ceiling: ${computeDepthCeiling()}`,
+    ''
+  ];
+  PROTOCOL_DAYS.forEach(d => {
+    const done = appState.completedDays[d.day] ? 'COMPLETED' : 'PENDING';
+    const pState = getDayPillarState(d.day);
+    const active = PILLARS.filter(p => !!pState[p.id]).map(p => p.name).join(', ');
+    lines.push(`Day ${pad2(d.day)} (${d.fullDate}) — ${d.title} [${done}]`);
+    lines.push(`  Checkpoints: ${active || 'None checked'}`);
+    if (appState.notes[d.day]) lines.push(`  Notes: ${appState.notes[d.day].replace(/\n/g, ' ')}`);
+    lines.push('');
+  });
+  return lines.join('\n');
+}
+
+function exportProgressLog() {
+  const content = buildExportText();
+  const filename = 'subslavemangr-daily-hypnosis-log.txt';
+
+  if (window.notebookAppApi?.triggerFileDownload) {
+    window.notebookAppApi.triggerFileDownload({
+      content, contentType: 'text/plain', encoding: 'UTF-8', filename
+    });
+    return;
+  }
+  // Universal fallback
+  const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+/* ============================================================
+   RESET — single factory
+   ============================================================ */
+let resetArmedUntil = 0;
+function handleResetAll(btn) {
+  const now = Date.now();
+  if (now > resetArmedUntil) {
+    resetArmedUntil = now + CONFIG.RESET_CONFIRM_MS;
+    btn.dataset.armed = 'true';
+    btn.textContent = 'Click Again to Confirm Reset';
+    setTimeout(() => {
+      if (btn.dataset.armed === 'true') {
+        btn.dataset.armed = 'false';
+        btn.textContent = 'Reset All Progress';
+      }
+    }, CONFIG.RESET_CONFIRM_MS);
+    return;
+  }
+  btn.dataset.armed = 'false';
+  btn.textContent = 'Reset All Progress';
+
+  appState = createDefaultState();
+  activeDay = Math.max(1, openDay());
+  scriptSize = 'standard';
+  fontMode = 'serif';
+  runtime.noteDirty = false;
+  runtime.timerSeconds = 0;
+  runtime.timerRunning = false;
+  scriptHtmlCache.clear();
+  activeDayBuilt = -1;
+  railEls.signature = '';
+  railEls.built = false;
+
+  resetTimer();
+  // Sync UI prefs
+  for (const s of ['compact', 'standard', 'large']) {
+    document.getElementById(`btn-size-${s}`)?.classList.toggle('toggled', s === 'standard');
+  }
+  const fontBtn = document.getElementById('btn-font-mode');
+  if (fontBtn) fontBtn.textContent = 'Serif';
+  applyPrefs(); renderConfirm(); renderTests();
+
+  buildRail();
+  buildActiveDay();
+  refreshAll();
+  persistState('All progress reset', true);
+}
+
+/* ============================================================
+   UNSAVED-WORK GUARD
+   ============================================================ */
+window.addEventListener('beforeunload', e => {
+  if (runtime.timerRunning || runtime.noteDirty) {
+    e.preventDefault();
+    e.returnValue = '';
+  }
+});
+// Final flush when leaving
+window.addEventListener('pagehide', () => persistState(null, true));
+
+/* ============================================================
+   EVENT WIRING (no inline onclick)
+   ============================================================ */
+function bindEvents() {
+  // Day-node strip (event delegation)
+  trackerEls.strip.addEventListener('click', e => {
+    const btn = e.target.closest('.day-node-btn');
+    if (btn) selectDay(Number(btn.dataset.day));
+  });
+
+  // Rail (delegation: checkboxes + body buttons)
+  railEls.list.addEventListener('click', e => {
+    const actionEl = e.target.closest('[data-action]');
+    if (!actionEl) return;
+    const day = Number(actionEl.dataset.day);
+    if (actionEl.dataset.action === 'select-day') selectDay(day);
+  });
+  railEls.list.addEventListener('change', e => {
+    const cb = e.target.closest('input[data-action="toggle-day"]');
+    if (cb) toggleDayComplete(Number(cb.dataset.day));
+  });
+
+  // Filter row
+  document.getElementById('filter-row').addEventListener('click', e => {
+    const btn = e.target.closest('.filter-btn');
+    if (btn) setRailFilter(btn.dataset.filter);
+  });
+
+  // Hero jump
+  document.getElementById('btn-jump-next').addEventListener('click', jumpToNextIncomplete);
+
+  // Complete buttons
+  document.getElementById('top-complete-btn').addEventListener('click', () => toggleDayComplete(activeDay));
+  document.getElementById('bottom-complete-btn').addEventListener('click', () => toggleDayComplete(activeDay));
+
+  // Pillar grid (change delegation; label wraps the input so click works natively)
+  dayEls.pillarGrid.addEventListener('change', e => {
+    const cb = e.target.closest('input[data-action="toggle-pillar"]');
+    if (cb) togglePillar(activeDay, cb.dataset.pillar);
+  });
+
+  // Notes
+  dayEls.notesInput.addEventListener('input', e => onNoteInput(e.target.value));
+
+  // Prev / Next
+  dayEls.prevBtn.addEventListener('click', () => selectDay(activeDay - 1));
+  dayEls.nextBtn.addEventListener('click', () => selectDay(activeDay + 1));
+
+  // Reading controls
+  for (const s of ['compact', 'standard', 'large']) {
+    document.getElementById(`btn-size-${s}`).addEventListener('click', () => setScriptSize(s));
+  }
+  document.getElementById('btn-font-mode').addEventListener('click', toggleFontMode);
+  document.getElementById('btn-focus-mode').addEventListener('click', toggleFocusMode);
+  document.getElementById('btn-breath-guide').addEventListener('click', toggleBreathGuide);
+
+  // Timer
+  document.getElementById('btn-timer-toggle').addEventListener('click', toggleTimer);
+  document.getElementById('btn-timer-reset').addEventListener('click', resetTimer);
+
+  // Footer
+  document.getElementById('btn-export').addEventListener('click', exportProgressLog);
+  document.getElementById('btn-reset-all').addEventListener('click', e => handleResetAll(e.currentTarget));
+}
+
+/* ============================================================
+   EXTRAS — safeword, emergence, tests, consent, countdown, prefs, clock
+   ============================================================ */
+const $ = id => document.getElementById(id);
+runtime.em = 0;
+
+const EM_STEPS = [
+  'Your {body|σώμα} grows light and awake.',
+  'You return to the here and now.',
+  'Your thoughts are clear and entirely your own.',
+  'Fresh energy flows into arms and legs.',
+  'Eyes open — fully awake, refreshed, yourself.'
+];
+function renderEmergence() {
+  const list = $('em-list');
+  if (!list) return;
+  list.innerHTML = EM_STEPS.map((t, i) => `<li class="em-step${i < runtime.em ? ' on' : ''}">${fmtText(t)[0]}</li>`).join('');
+  const nb = $('btn-em-next');
+  nb.textContent = runtime.em >= 5 ? 'Emergence complete (5/5)' : `Step ${runtime.em + 1} of 5`;
+  nb.disabled = runtime.em >= 5;
+  $('em-note').innerHTML = runtime.em >= 5
+    ? '<b class="bf">BACKFALL</b> sleeps again until your next agreed session with me.'
+    : 'Read one step at a time. <b class="bf">BACKFALL</b> works only in our agreed sessions — never at work, never behind the wheel, never in daily life.';
+}
+
+function applyPrefs() {
+  const p = appState.prefs;
+  document.body.classList.toggle('nogr', !p.greek);
+  document.body.classList.toggle('sp', !!p.pauses);
+  const g = $('btn-greek'), pa = $('btn-pauses'), so = $('btn-breath-sound'), se = $('sel-breath');
+  if (g) { g.textContent = 'Greek: ' + (p.greek ? 'On' : 'Off'); g.classList.toggle('toggled', !!p.greek); }
+  if (pa) { pa.textContent = 'Pause cues: ' + (p.pauses ? 'On' : 'Off'); pa.classList.toggle('toggled', !!p.pauses); }
+  if (so) { so.textContent = 'Sound: ' + (p.breathSound ? 'On' : 'Off'); so.classList.toggle('toggled', !!p.breathSound); }
+  if (se) se.value = p.breathPreset;
+}
+
+/* Countdown 10 -> 1 */
+let cdTimer = null, cdVal = 10;
+const CD_TEXT = [
+  [10, 8, 'Your busy adult certainty fades like a dream.'],
+  [7, 5, 'The day, the worries, the long hours drift away.'],
+  [4, 1, 'Deeper (Βαθύτερα) … heavier … safe.'],
+  [0, 0, 'Zero point (Μηδέν). Stay here and simply breathe.']
+];
+function showCd() {
+  $('cd-num').textContent = cdVal;
+  const row = CD_TEXT.find(r => cdVal <= r[0] && cdVal >= r[1]);
+  $('cd-text').textContent = row ? row[2] : '';
+}
+function stopCountdown() {
+  if (cdTimer) { clearInterval(cdTimer); cdTimer = null; }
+  $('btn-countdown').textContent = 'Countdown 10→1';
+  $('btn-countdown').classList.remove('toggled');
+}
+function toggleCountdown() {
+  if (cdTimer) { stopCountdown(); return; }
+  cdVal = 10; showCd();
+  $('cd-bar').classList.add('visible');
+  $('btn-countdown').textContent = 'Stop countdown';
+  $('btn-countdown').classList.add('toggled');
+  cdTimer = setInterval(() => {
+    cdVal--; showCd();
+    if (cdVal <= 0) stopCountdown();
+  }, 3000);
+}
+
+/* Warm-up tests */
+const testRun = {};
+function stopTest(i) { if (testRun[i]) { clearInterval(testRun[i]); delete testRun[i]; } }
+function stopAllTests() { Object.keys(testRun).forEach(stopTest); }
+function runTest(i) {
+  stopTest(i);
+  let left = TESTS[i][3];
+  const el = $('test-t-' + i);
+  el.textContent = left + 's';
+  testRun[i] = setInterval(() => {
+    left--;
+    el.textContent = left > 0 ? left + 's' : 'Done';
+    if (left <= 0) stopTest(i);
+  }, 1000);
+}
+function renderTests() {
+  $('tests-body').innerHTML = TESTS.map((t, i) =>
+    `<div class="test-card"><span class="coord-label">TEST ${i + 1}</span>` +
+    `<h3 class="tracker-heading">${escapeHtml(t[0])}<span class="gr"> (${escapeHtml(t[1])})</span></h3>` +
+    `<p class="script-prose size-compact">${fmtText(t[2]).join(' ')}</p>` +
+    `<div class="toolbar-group"><button type="button" class="btn btn-sm" data-test-run="${i}">Run ${t[3]}s timer</button>` +
+    `<span class="toolbar-label" id="test-t-${i}">${t[3]}s</span>` +
+    `<label class="toolbar-label"><input type="checkbox" class="custom-check" data-test-ok="${i}" ${appState.tests[i] ? 'checked' : ''}> Experienced</label></div></div>`
+  ).join('');
+}
+
+/* Consent check */
+function updateConfirmFb() {
+  const v = $('confirm-input').value.trim(), ok = v === CONFIRM;
+  appState.confirmed = ok;
+  const fb = $('confirm-fb');
+  fb.textContent = !v ? 'Not confirmed yet.' : (ok ? 'Confirmed: the exact protocol phrase matches.' : 'Almost — check the exact wording.');
+  fb.style.color = ok ? 'var(--positive)' : '';
+}
+function renderConfirm() {
+  $('confirm-phrase').textContent = CONFIRM;
+  $('confirm-input').value = appState.confirmText || '';
+  updateConfirmFb();
+}
+
+/* Safeword */
+function triggerSafeword() {
+  if (runtime.breathActive) toggleBreathGuide();
+  stopBreath(); stopTimer(); stopCountdown(); stopAllTests();
+  $('sw-overlay').classList.add('on');
+}
+
+function bindExtras() {
+  $('btn-safeword').textContent = 'STOP · ' + SAFEWORD;
+  $('btn-safeword').addEventListener('click', triggerSafeword);
+  $('btn-sw-resume').addEventListener('click', () => $('sw-overlay').classList.remove('on'));
+  let lastEsc = 0;
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    const n = Date.now();
+    if (n - lastEsc < 600) triggerSafeword();
+    lastEsc = n;
+  });
+  $('btn-greek').addEventListener('click', () => { appState.prefs.greek = !appState.prefs.greek; applyPrefs(); persistState('Language view updated'); });
+  $('btn-pauses').addEventListener('click', () => { appState.prefs.pauses = !appState.prefs.pauses; applyPrefs(); persistState('Pause cues updated'); });
+  $('sel-breath').addEventListener('change', e => {
+    appState.prefs.breathPreset = e.target.value;
+    if (runtime.breathActive) { stopBreath(); breathIdx = 0; applyBreathVisual(); scheduleBreathTick(); }
+    persistState('Rhythm updated');
+  });
+  $('btn-breath-sound').addEventListener('click', () => {
+    appState.prefs.breathSound = !appState.prefs.breathSound;
+    if (appState.prefs.breathSound && !audioCtx) {
+      try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {}
+    }
+    applyPrefs(); persistState('Sound updated');
+  });
+  $('btn-countdown').addEventListener('click', toggleCountdown);
+  $('btn-em-next').addEventListener('click', () => { if (runtime.em < 5) { runtime.em++; renderEmergence(); } });
+  $('btn-em-reset').addEventListener('click', () => { runtime.em = 0; renderEmergence(); });
+  $('tests-body').addEventListener('click', e => {
+    const b = e.target.closest('[data-test-run]');
+    if (b) runTest(Number(b.dataset.testRun));
+  });
+  $('tests-body').addEventListener('change', e => {
+    const c = e.target.closest('[data-test-ok]');
+    if (c) { appState.tests[c.dataset.testOk] = c.checked; persistState('Test noted'); }
+  });
+  $('confirm-input').addEventListener('input', e => { appState.confirmText = e.target.value; updateConfirmFb(); persistState('Saved'); });
+  $('btn-confirm-fill').addEventListener('click', () => { $('confirm-input').value = CONFIRM; appState.confirmText = CONFIRM; updateConfirmFb(); persistState('Saved'); });
+  $('btn-confirm-clear').addEventListener('click', () => { $('confirm-input').value = ''; appState.confirmText = ''; updateConfirmFb(); persistState('Saved'); });
+}
+
+function setStaticTexts() {
+  const a = PROTOCOL_DAYS[0], b = PROTOCOL_DAYS[TOTAL - 1], rng = `${a.dateLabel} – ${b.dateLabel}`;
+  $('hero-date-coord').textContent = `DAY 01 – DAY ${pad2(TOTAL)} · ${rng.toUpperCase()} 2026`;
+  $('hero-badge').textContent = `${TOTAL}-Day Self-Reading`;
+  $('rail-title').textContent = `Protocol Schedule (${rng})`;
+  document.querySelector('[data-filter="all"]').textContent = `All (${TOTAL})`;
+  $('foot-text').textContent = `Subslavemangr ${TOTAL}-Day Hypnosis Logbook · ${rng}, 2026`;
+  const ph = [['Phase I', 1, 4, 'Arrival & Emptiness'], ['Phase II', 5, 10, 'Depth & Trust'], ['Phase III', 11, TOTAL - 1, 'Anchor & Surrender'], ['Phase IV', TOTAL, TOTAL, 'Tribute (Αφιέρωμα)']];
+  $('phase-legend').innerHTML = ph.map(p => {
+    const x = PROTOCOL_DAYS[p[1] - 1].dateLabel, y = PROTOCOL_DAYS[p[2] - 1].dateLabel;
+    return `<div class="phase-legend-item"><span>${p[0]} · ${p[1] === p[2] ? x : x + '–' + y}</span><strong>${p[3]}</strong></div>`;
+  }).join('');
+}
+
+/* Clock: next-day countdown + midnight rollover */
+let lastToday = todayNo();
+function tickClock() {
+  const t = todayNo();
+  if (t !== lastToday) {
+    lastToday = t;
+    railEls.built = false;
+    buildRail();
+    refreshAll();
+  }
+  const now = new Date();
+  const ms = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1) - now;
+  const hh = pad2(Math.floor(ms / 36e5)), mm = pad2(Math.floor(ms / 6e4) % 60), ss = pad2(Math.floor(ms / 1e3) % 60);
+  const note = trackerEls.mCountdownNote;
+  if (note) note.textContent = openDay() >= TOTAL ? 'All days open' : `Next day opens in ${hh}:${mm}:${ss}`;
+}
+function startClock() { tickClock(); setInterval(tickClock, 1000); }
+
+/* ============================================================
+   INIT
+   ============================================================ */
+async function initApp() {
+  let saved = null;
+  try {
+    if (window.notebookAppApi?.getAppState) saved = await window.notebookAppApi.getAppState();
+  } catch (e) {}
+  if (!saved) {
+    try {
+      const raw = localStorage.getItem(CONFIG.STATE_KEY);
+      if (raw) saved = JSON.parse(raw);
+    } catch (e) {}
+  }
+  if (saved && typeof saved === 'object') {
+    const d = createDefaultState();
+    appState = {
+      activeDay: isValidDay(saved.activeDay) ? saved.activeDay : d.activeDay,
+      completedDays: saved.completedDays && typeof saved.completedDays === 'object' ? saved.completedDays : {},
+      pillarChecks: saved.pillarChecks && typeof saved.pillarChecks === 'object' ? saved.pillarChecks : {},
+      notes: saved.notes && typeof saved.notes === 'object' ? saved.notes : {},
+      tests: saved.tests && typeof saved.tests === 'object' ? saved.tests : {},
+      confirmed: !!saved.confirmed,
+      confirmText: typeof saved.confirmText === 'string' ? saved.confirmText : '',
+      prefs: saved.prefs && typeof saved.prefs === 'object'
+        ? { ...d.prefs, ...saved.prefs }
+        : { ...d.prefs }
+    };
+    activeDay = appState.activeDay;
+    scriptSize = appState.prefs.scriptSize;
+    fontMode = appState.prefs.fontMode;
+  }
+
+  activeDay = Math.max(1, openDay());   // always open on today's day
+  appState.activeDay = activeDay;
+  // Apply prefs to toolbar
+  for (const s of ['compact', 'standard', 'large']) {
+    document.getElementById(`btn-size-${s}`)?.classList.toggle('toggled', s === scriptSize);
+  }
+  const fontBtn = document.getElementById('btn-font-mode');
+  if (fontBtn) fontBtn.textContent = fontMode === 'serif' ? 'Serif' : 'Sans';
+
+  buildTracker();
+  buildRail();
+  buildActiveDay();
+  bindEvents();
+  bindExtras();
+  applyPrefs();
+  renderConfirm();
+  renderTests();
+  renderEmergence();
+  setStaticTexts();
+  refreshAll();
+  updateTimerDisplay();
+  startClock();
+
+  window.notebookAppApi?.notifyAppReady?.();
+}
+
+initApp();
+</script>
+</body>
+</html>
