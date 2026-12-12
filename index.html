@@ -267,7 +267,7 @@ button, input, select, textarea { font-family: inherit; color: inherit; }
 
 .workspace-grid {
   display: grid;
-  grid-template-columns: 330px minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-lg);
   align-items: start;
 }
@@ -699,10 +699,89 @@ body.sp .pcue{display:inline-block}
 details.panel>summary{cursor:pointer;font-family:var(--font-headline);font-size:var(--subhead-size)}
 .test-card{border-top:var(--hairline);padding:var(--space-md) 0;display:grid;gap:var(--space-sm)}
 select.btn{padding:0 var(--space-sm)}
+.dial-scene{display:grid;gap:var(--space-sm);margin:var(--space-md) 0}
+.dial-fig{margin:0}.dial-fig figcaption{font-family:var(--font-label);font-size:var(--label-size);color:var(--on-surface-variant);text-align:center;padding-top:var(--space-xs)}
+.dial-val{color:var(--primary);font-size:1.1rem}
+.curtain{animation:sway 6s ease-in-out infinite alternate;transform-origin:top center}
+@keyframes sway{from{transform:skewX(-1.2deg)}to{transform:skewX(1.2deg)}}
+.leaf{animation:leafdrift 6s ease-in-out forwards}
+@keyframes leafdrift{0%{transform:translate(20px,185px) rotate(0);opacity:0}8%{opacity:1}25%{transform:translate(110px,205px) rotate(90deg)}50%{transform:translate(200px,175px) rotate(200deg)}75%{transform:translate(290px,200px) rotate(290deg)}92%{opacity:1}100%{transform:translate(380px,180px) rotate(380deg);opacity:0}}
+.test-card{border-top:var(--hairline);padding:var(--space-md) 0;display:grid;gap:var(--space-sm)}
+.test-bar{height:8px;background:var(--background);border:var(--hairline);border-radius:var(--rounded-full);overflow:hidden}
+.test-fill{height:100%;width:0;background:linear-gradient(90deg,var(--tertiary),var(--primary));transition:width 1s linear}
+.test-live{display:grid;gap:var(--space-xs)}
+.test-step{color:var(--on-surface-variant);opacity:0.45;transition:opacity .4s,color .4s;margin:0}
+.test-step.on{opacity:1;color:var(--on-surface)}
+.test-step.cur{color:var(--primary)}
+.test-count{font:500 1.6rem var(--font-headline);color:var(--primary);min-width:3ch}
+.sock-steps{margin:0;padding-left:1.3em;display:grid;gap:var(--space-xs)}
+.sock-steps li{opacity:0.5;transition:opacity .4s}.sock-steps li.cur{opacity:1;color:var(--primary)}.sock-steps li.done{opacity:0.8;color:var(--positive)}
+.rel-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-sm)}
+.rel-tile{display:grid;justify-items:center;gap:var(--space-xs);padding:var(--space-md);background:var(--background);border:var(--hairline);border-radius:var(--rounded-lg);cursor:pointer;color:var(--on-surface)}
+.rel-ring{width:34px;height:34px;border-radius:50%;border:3px solid var(--error);background:var(--error-tint);transition:all 1.6s var(--ease-in-out)}
+.rel-tile.on{border-color:var(--tertiary)}
+.rel-tile.on .rel-ring{width:62px;height:62px;border-color:var(--tertiary);background:var(--sky-tint)}
+.st-lower{animation:stlower 9s ease-in-out forwards}
+.st-fist{animation:stfist 9s ease-in-out forwards}
+.st-open{opacity:0;animation:stopen 9s ease-in-out forwards}
+@keyframes stlower{0%{transform:translateY(-90px)}55%{transform:translateY(0)}100%{transform:translateY(0)}}
+@keyframes stfist{0%,55%{opacity:1}68%,100%{opacity:0}}
+@keyframes stopen{0%,58%{opacity:0;transform:translateX(-22px)}80%,100%{opacity:1;transform:translateX(0)}}
+.pan-chip{display:inline-block;padding:1px 8px;border-radius:10px;background:#d4a85c;color:#101a30;font-size:.75em;font-weight:700;letter-spacing:.05em}
+.pan-rip{animation:panrip 3s ease-out infinite;transform-origin:200px 120px}
+.pan-rip.r2{animation-delay:1s}.pan-rip.r3{animation-delay:2s}
+@keyframes panrip{0%{transform:scale(.5);opacity:1}100%{transform:scale(4);opacity:0}}
+.pan-head{animation:panhead 3s ease-in-out infinite alternate}
+@keyframes panhead{0%{transform:translate(0,0)}100%{transform:translate(18px,38px)}}
+.pan-sun{animation:pansun 3s ease-out forwards;transform-origin:200px 150px}
+@keyframes pansun{0%{transform:translateY(60px);opacity:.3}100%{transform:translateY(0);opacity:1}}
+.lk-sp{animation:lksp 2.8s ease-in-out infinite}
+@keyframes lksp{0%,100%{opacity:.1}50%{opacity:1}}
+.cd-flame.flick{animation:cdfl .5s ease-in-out infinite alternate;transform-origin:200px 138px}
+.cd-flame.steady{animation:none}
+.cd-flame.closed{opacity:.15}
+@keyframes cdfl{0%{transform:scale(1,1) skewX(-3deg)}100%{transform:scale(.94,1.06) skewX(3deg)}}
+.vc-w{animation:vcw 3s linear infinite}
+@keyframes vcw{0%{transform:translateX(0)}100%{transform:translateX(-62.8px)}}
+.an-ship.bob{animation:anbob 3s ease-in-out infinite alternate}
+@keyframes anbob{0%{transform:translateY(-3px) rotate(-1deg)}100%{transform:translateY(4px) rotate(1deg)}}
+.an-drop{transform:translateY(-60px)}
+.dial-range{accent-color:var(--primary);flex:1;min-width:140px}
+.story-imgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:var(--space-sm);margin-top:var(--space-md)}
+.client-nav{position:sticky;top:0;z-index:40;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding:10px 14px;background:var(--surface-container);border:var(--hairline);border-radius:var(--rounded-lg);box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.cn-row{display:flex;gap:6px;align-items:center;flex-wrap:nowrap;min-width:0}
+.cn-day{max-width:min(260px,52vw)}
+.cn-links{display:flex;flex-wrap:wrap;gap:4px 14px;font-family:var(--font-label);font-size:var(--label-size)}
+.cn-links a{color:var(--on-surface);text-decoration:none;border-bottom:1px solid transparent}
+.cn-links a:hover{border-bottom-color:currentColor}
+#tests-panel,#script-well,#emergence-panel,#feedback-panel{scroll-margin-top:110px}
+.more-settings{width:100%}
+.more-settings summary{cursor:pointer;font-family:var(--font-label);font-size:var(--label-size);color:var(--tertiary);padding:4px 0}
+.more-settings .toolbar-group{margin-top:8px}
+.fb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:12px;margin:12px 0}
+.fb-field{display:grid;gap:6px;font-family:var(--font-label);font-size:var(--label-size)}
+.fb-wide{grid-column:1/-1}
+.fb-text{width:100%;box-sizing:border-box;background:var(--surface-container-high);color:var(--on-surface);border:var(--hairline);border-radius:8px;padding:8px 10px;font:inherit;font-size:.95rem;resize:vertical}
+.bottom-zone{display:grid;gap:var(--space-lg)}
+.bottom-zone .rail-list{max-height:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:8px}
+@media (max-width:640px){.hero-readiness-box{display:none}}
+body.focus-mode .hero-header,body.focus-mode .bottom-zone,body.focus-mode .builds-on-row,body.focus-mode .setup-strip{display:none}
+.story-imgs img{width:100%;height:220px;object-fit:cover;border-radius:var(--rounded-lg);border:var(--hairline)}
 </style>
 </head>
 <body>
 <div class="app-shell">
+  <nav class="client-nav" aria-label="Quick navigation">
+    <div class="cn-row">
+      <button type="button" class="btn btn-sm" id="cn-prev" aria-label="Previous day">‹ Prev</button>
+      <select class="btn btn-sm cn-day" id="cn-day" aria-label="Choose day"></select>
+      <button type="button" class="btn btn-sm" id="cn-next" aria-label="Next day">Next ›</button>
+    </div>
+    <div class="cn-links">
+      <a href="#tests-panel">1 Warm-up</a><a href="#script-well">2 Session</a><a href="#emergence-panel">3 Wake-up</a><a href="#feedback-panel">4 Feedback</a>
+    </div>
+  </nav>
+
   <header class="hero-header">
     <div>
       <div class="coord-row">
@@ -711,76 +790,26 @@ select.btn{padding:0 var(--space-sm)}
       </div>
       <h1 class="title">Subslavemangr — <em>Daily Hypnosis</em></h1>
       <p class="deck-brass">HYPNOS (Ύπνος) · SOMA (Σώμα) · NOUS (Νους) · BATHOS (Βάθος) · ANCHOR (Άγκυρα)</p>
-      <p class="hero-lede">One new hypnosis opens every day. Read the induction and the session script slowly, hold every pause, and log each checkpoint as readiness builds toward Tribute. <b class="bf">BACKFALL</b> works only in our agreed sessions.</p>
+      <p class="hero-lede">One new hypnosis opens every day. Do the warm-up, read the session slowly, wake up step by step, then send me your feedback. <b class="bf">BACKFALL</b> works only in our agreed sessions.</p>
     </div>
     <div class="hero-readiness-box">
-      <span class="metric-label">Tribut Readiness</span>
+      <span class="metric-label">Tribute Readiness</span>
       <span class="readiness-pct" id="hero-readiness-pct">0%</span>
       <span class="readiness-sub" id="hero-readiness-sub">0 of 15 days completed</span>
       <button type="button" class="btn btn-primary btn-sm" id="btn-jump-next">Open Next Day</button>
     </div>
   </header>
 
-  <section class="panel tracker-panel" aria-label="Daily Progress Tracker">
-    <div class="tracker-top">
-      <div>
-        <h2 class="tracker-heading">Daily Hypnosis Trajectory</h2>
-        <span class="coord-label" id="tracker-phase-status">Phase I · Settle</span>
-      </div>
-      <span class="coord-label" id="tracker-fraction-label">0 / 15 Sessions · 0 / 75 Checkpoints</span>
-    </div>
-
-    <div class="progress-track-wrap">
-      <div class="progress-bar-outer" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="main-progress-bar">
-        <div class="progress-bar-fill" id="main-progress-fill"></div>
-      </div>
-      <div class="day-node-strip" id="day-node-strip"></div>
-      <div class="phase-legend" id="phase-legend">
-        
-        
-        
-        
-      </div>
-    </div>
-
-    <div class="metrics-grid">
-      <div class="metric-tile">
-        <span class="metric-label">Sessions Logged</span>
-        <span class="metric-val" id="metric-days">0 / 15</span>
-        <span class="metric-note" id="metric-days-note">Dec 11 opening pending</span>
-      </div>
-      <div class="metric-tile">
-        <span class="metric-label">Protocol Checkpoints</span>
-        <span class="metric-val" id="metric-pillars">0 / 75</span>
-        <span class="metric-note" id="metric-pillars-note">5 anchors per session</span>
-      </div>
-      <div class="metric-tile">
-        <span class="metric-label">Depth Ceiling</span>
-        <span class="metric-val" id="metric-depth">Surface (0)</span>
-        <span class="metric-note" id="metric-depth-note">Target: Sub-Zero (-3)</span>
-      </div>
-      <div class="metric-tile">
-        <span class="metric-label">Christmas Countdown</span>
-        <span class="metric-val" id="metric-countdown">14 Days Left</span>
-        <span class="metric-note" id="metric-countdown-note">Culmination: Dec 25</span>
-      </div>
-    </div>
-  </section>
 
   <main class="workspace-grid" id="workspace-grid">
-    <aside class="protocol-rail" aria-label="Daily Protocol Selector">
-      <div class="rail-header">
-        <h2 class="rail-title" id="rail-title"></h2>
-      </div>
-      <div class="filter-row" role="group" aria-label="Filter protocol days" id="filter-row">
-        <button type="button" class="filter-btn active" data-filter="all">All (15)</button>
-        <button type="button" class="filter-btn" data-filter="pending">Pending</button>
-        <button type="button" class="filter-btn" data-filter="done">Completed</button>
-      </div>
-      <div class="rail-list" id="rail-list"></div>
-    </aside>
 
     <section class="reading-canvas" aria-label="Daily Self-Reading Script">
+      <div class="panel" id="tests-panel">
+        <span class="coord-label">Warm-up suggestibility tests <span class="gr">(Δοκιμές)</span></span>
+        <div id="tests-body"></div>
+        <p class="metric-note" id="tests-sum"></p>
+      </div>
+
       <div id="day-art"></div>
       <div class="panel day-header-panel">
         <div class="day-header-top">
@@ -812,22 +841,25 @@ select.btn{padding:0 var(--space-sm)}
           <button type="button" class="btn btn-sm" id="btn-size-compact" data-size="compact">A-</button>
           <button type="button" class="btn btn-sm toggled" id="btn-size-standard" data-size="standard">A</button>
           <button type="button" class="btn btn-sm" id="btn-size-large" data-size="large">A+</button>
-          <button type="button" class="btn btn-sm" id="btn-font-mode">Serif</button>
         </div>
         <div class="toolbar-group">
           <button type="button" class="btn btn-sm" id="btn-breath-guide">Breath Guide: Off</button>
-          <button type="button" class="btn btn-sm" id="btn-focus-mode">Focus Mode</button>
-          <button type="button" class="btn btn-sm" id="btn-greek">Greek: On</button>
-          <button type="button" class="btn btn-sm" id="btn-pauses">Pause cues: Off</button>
-          <select class="btn btn-sm" id="sel-breath" aria-label="Breathing rhythm"><option value="calm">Calm 4-2-6</option><option value="box">Box 4-4-4-4</option><option value="even">Even 5-5</option></select>
-          <button type="button" class="btn btn-sm" id="btn-breath-sound">Sound: Off</button>
           <button type="button" class="btn btn-sm" id="btn-countdown">Countdown 10→1</button>
-        </div>
-        <div class="toolbar-group">
-          <span class="toolbar-label" id="timer-display">00:00 / 15:00</span>
           <button type="button" class="btn btn-sm" id="btn-timer-toggle">Start Timer</button>
-          <button type="button" class="btn btn-sm" id="btn-timer-reset">Reset</button>
+          <span class="toolbar-label" id="timer-display">00:00 / 15:00</span>
         </div>
+        <details class="more-settings">
+          <summary>More settings</summary>
+          <div class="toolbar-group">
+            <button type="button" class="btn btn-sm" id="btn-greek">Greek: On</button>
+            <button type="button" class="btn btn-sm" id="btn-pauses">Pause cues: Off</button>
+            <button type="button" class="btn btn-sm" id="btn-font-mode">Serif</button>
+            <select class="btn btn-sm" id="sel-breath" aria-label="Breathing rhythm"><option value="calm">Breath: Calm 4-2-6</option><option value="box">Breath: Box 4-4-4-4</option><option value="even">Breath: Even 5-5</option></select>
+            <button type="button" class="btn btn-sm" id="btn-breath-sound">Sound: Off</button>
+            <button type="button" class="btn btn-sm" id="btn-focus-mode">Focus Mode</button>
+            <button type="button" class="btn btn-sm" id="btn-timer-reset">Reset timer</button>
+          </div>
+        </details>
       </div>
 
       <div class="breath-bar" id="breath-bar" aria-live="polite">
@@ -855,47 +887,94 @@ select.btn{padding:0 var(--space-sm)}
         <p class="metric-note" id="em-note"></p>
       </div>
 
-      <details class="panel" id="tests-panel"><summary>Warm-up suggestibility tests <span class="gr">(Δοκιμές)</span></summary><div id="tests-body"></div></details>
 
-      <details class="panel" id="confirm-panel"><summary>Consent check <span class="gr">(Συγκατάθεση)</span></summary>
-        <div style="display:grid;gap:var(--space-sm);margin-top:var(--space-md)">
-          <span class="coord-label">EXACT CONFIRMATION PHRASE</span>
-          <p class="script-prose size-compact" id="confirm-phrase"></p>
-          <textarea id="confirm-input" class="notes-textarea" placeholder="Type or insert the phrase…"></textarea>
-          <div class="toolbar-group">
-            <button type="button" class="btn btn-sm" id="btn-confirm-fill">Insert phrase</button>
-            <button type="button" class="btn btn-sm" id="btn-confirm-clear">Clear</button>
-          </div>
-          <div class="metric-note" id="confirm-fb"></div>
+      <div class="panel" id="feedback-panel">
+        <span class="coord-label">Feedback <span class="gr">(Ανατροφοδότηση)</span> — send it to me on Discord</span>
+        <div class="fb-grid">
+          <label class="fb-field"><span>How deep did you go? <b id="fb-depth-val">5</b>/10</span>
+            <input type="range" min="0" max="10" step="1" value="5" class="dial-range" id="fb-depth"></label>
+          <label class="fb-field"><span>How do you feel now?</span>
+            <select class="btn btn-sm" id="fb-feel"><option>Calm</option><option>Heavy and relaxed</option><option>Light and awake</option><option>Tired</option><option>Unsettled</option></select></label>
+          <label class="fb-field fb-wide"><span>What worked best today?</span>
+            <textarea id="fb-best" rows="2" class="fb-text" placeholder="e.g. the lake scene, the countdown…"></textarea></label>
+          <label class="fb-field fb-wide"><span>Anything to change, or anything that felt uncomfortable?</span>
+            <textarea id="fb-change" rows="2" class="fb-text" placeholder="Optional"></textarea></label>
         </div>
-      </details>
-
-      <div class="panel verification-panel" aria-label="Session Protocol Verification">
-        <div class="verification-header">
-          <div>
-            <span class="coord-label" id="verify-day-label">Day 01 Verification</span>
-            <h3 class="tracker-heading" style="margin-top: var(--space-xs);">Protocol Anchor Checkpoints</h3>
-          </div>
-          <span class="status-toast" id="save-status" aria-live="polite"></span>
+        <div class="toolbar-group"><button type="button" class="btn btn-primary btn-sm" id="fb-make">Create message</button></div>
+        <p class="metric-note" id="fb-hint"></p>
+        <div id="fb-out-wrap" hidden>
+          <textarea id="fb-out" class="fb-text" rows="9" readonly></textarea>
+          <div class="toolbar-group"><button type="button" class="btn btn-primary btn-sm" id="fb-copy">Copy message</button> <span class="status-toast" id="fb-status" aria-live="polite"></span></div>
         </div>
+      </div>
 
-        <div class="pillar-grid" id="pillar-grid"></div>
-
-        <div class="notes-field">
-          <label for="day-notes-input" class="notes-label" id="notes-label">Day 01 Anchor &amp; Depth Observation (Optional)</label>
-          <textarea id="day-notes-input" class="notes-textarea" placeholder="Record anchor response, depth, stillness or compliance speed..."></textarea>
-        </div>
-
+      <div class="panel" aria-label="Day navigation">
         <div class="nav-footer">
           <div class="toolbar-group">
             <button type="button" class="btn" id="btn-prev-day">← Previous Day</button>
             <button type="button" class="btn" id="btn-next-day">Next Day →</button>
           </div>
+          <span class="status-toast" id="save-status" aria-live="polite"></span>
           <button type="button" class="btn btn-primary" id="bottom-complete-btn">Mark Day 01 Complete</button>
         </div>
       </div>
     </section>
   </main>
+
+  <section class="bottom-zone" aria-label="Overview">
+    <aside class="protocol-rail" aria-label="Daily Protocol Selector">
+      <div class="rail-header">
+        <h2 class="rail-title" id="rail-title"></h2>
+      </div>
+      <div class="rail-list" id="rail-list"></div>
+    </aside>
+
+  <section class="panel tracker-panel" aria-label="Daily Progress Tracker">
+    <div class="tracker-top">
+      <div>
+        <h2 class="tracker-heading">Daily Hypnosis Trajectory</h2>
+        <span class="coord-label" id="tracker-phase-status">Phase I · Settle</span>
+      </div>
+      <span class="coord-label" id="tracker-fraction-label">0 / 14 Sessions</span>
+    </div>
+
+    <div class="progress-track-wrap">
+      <div class="progress-bar-outer" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="main-progress-bar">
+        <div class="progress-bar-fill" id="main-progress-fill"></div>
+      </div>
+      <div class="day-node-strip" id="day-node-strip"></div>
+      <div class="phase-legend" id="phase-legend">
+        
+        
+        
+        
+      </div>
+    </div>
+
+    <div class="metrics-grid">
+      <div class="metric-tile">
+        <span class="metric-label">Sessions Logged</span>
+        <span class="metric-val" id="metric-days">0 / 15</span>
+        <span class="metric-note" id="metric-days-note">Dec 11 opening pending</span>
+      </div>
+      <div class="metric-tile">
+        <span class="metric-label">Today's Module</span>
+        <span class="metric-val" id="metric-pillars">Day 01</span>
+        <span class="metric-note" id="metric-pillars-note">Arrival</span>
+      </div>
+      <div class="metric-tile">
+        <span class="metric-label">Depth Ceiling</span>
+        <span class="metric-val" id="metric-depth">Surface (0)</span>
+        <span class="metric-note" id="metric-depth-note">Target: Sub-Zero (-3)</span>
+      </div>
+      <div class="metric-tile">
+        <span class="metric-label">Christmas Countdown</span>
+        <span class="metric-val" id="metric-countdown">14 Days Left</span>
+        <span class="metric-note" id="metric-countdown-note">Culmination: Dec 25</span>
+      </div>
+    </div>
+  </section>
+  </section>
 
   <footer class="footer-actions">
     <span id="foot-text"></span>
@@ -912,7 +991,130 @@ select.btn{padding:0 var(--space-sm)}
   <p>Everything has stopped. Every trigger is cancelled until your next agreed session. You are fully awake, clear, safe and entirely yourself. Take one calm breath and feel the floor beneath you.</p>
   <button type="button" class="btn btn-primary" id="btn-sw-resume">Back to the page</button>
 </div></div>
-<script src="sessions.js"></script>
+<script>
+/* ============================================================
+   sessions.js  —  ALL TEXT YOU MAY WANT TO CHANGE LIVES HERE
+   (Texts are embedded in index.html — edit them right here.)
+
+   SAFEWORD = the word that stops everything (button + Esc twice).
+   It must be DIFFERENT from the trance trigger BACKFALL.
+   Write %SAFEWORD% inside a text to insert the current safeword.
+   TESTS = the 3 warm-up tests: [title, greek, text, seconds].
+
+   D = the daily modules, in order (1st entry = day 1 ... last = Christmas Day).
+   Each entry:  ["English title", "Greek title", "induction text", "session script"],
+   Text markup:
+     ||             new paragraph
+     [3]            pause cue of 3 seconds (any digit)
+     {calm|ηρεμία}  shows "calm (ηρεμία)"   ->  {English|Greek}
+     **BACKFALL**   bold highlight
+   Keep each entry in double quotes; avoid a raw double quote inside
+   the text (use curly quotes instead).
+
+   STORIES = optional long story per day, shown after the session script:
+     STORIES[n]={scene:'dial'|'window', text:"...",images:["img/file.jpg"]}   (n = day number; same markup as above)
+
+   AUTO   = automatic Greek in brackets for every listed English word.
+   PHOTOS = optional photo per day, e.g. PHOTOS[0]='img/day1.jpg'.
+   ============================================================ */
+var SAFEWORD='STOPNOW';
+var D=[
+["Arrival","Άφιξη","Sit or lie down somewhere with absolute safety. Pick a single fixed point on the wall or ceiling slightly above eye level. Fix your gaze steadily upon that spot. [3]||As you stare without moving your eyes, notice the small eye muscles working. Your mind becomes riveted to this single focal point — this is mono-ideism. As visual fatigue sets in, your eyelids grow heavy, warm, and begin to blink slower. Notice the contrast between keeping your eyes open and the deep relief of closing them. [4]||Now, take a deep breath in… and as you exhale, let your eyes close shut, and mentally repeat the trigger word: **BACKFALL**. As you hear or think **BACKFALL**, your entire body plummets into a state of total, heavy relaxation. [4]||From this day forward, whenever you hear or think the word **BACKFALL** in our agreed sessions, your eyes will lock closed instantly, your muscles will melt, and your mind will drop immediately into this exact deep trance.||This word works only in our agreed sessions together — never at work, never behind the wheel, never in daily life. The {safeword|λέξη ασφαλείας} **%SAFEWORD%** cancels everything at once.","This is your {hour|ώρα}, agreed and chosen. Take one slow {breath|ανάσα} in… [3] and let it fall out.||Notice the {body|σώμα} resting where it rests. Nothing to fix, nothing to prove. Each exhale carries away a little of the day, and a little more {calm|ηρεμία} arrives. [4]||You are here because you choose to be, and you may stop at any moment. Let your {mind|νους} soften, and soften again. [3] Tomorrow we go deeper."],
+["The Empty Head","Κενό","Settle comfortably into your place of rest. Close your eyes, take a deep, slow breath in… and as you exhale, think the trigger word: **BACKFALL**. Instantly, upon the word **BACKFALL**, your eyelids lock shut, your facial muscles melt, and the heavy wave of total relaxation spreads from the crown of your head to the tips of your toes, dropping you straight back into deep trance.||This word works only in our agreed sessions together — never at work, never behind the wheel, never in daily life. The {safeword|λέξη ασφαλείας} **%SAFEWORD%** cancels everything at once.","Picture a quiet room with one open window. Each thought is a leaf drifting through: it enters, it passes, it leaves. You do not chase it. [4]||The {mind|νους} grows spacious. More {emptiness|κενό}, more {silence|σιωπή}. Your head is pleasantly light and clear, and the quiet is yours. [5]"],
+["Heavy Body","Βάρος","Take a deep breath in… and as you exhale, think the word: **BACKFALL**. Feel the instant physical response as the word **BACKFALL** triggers immediate muscle relaxation, pulling you twice as deep into trance as yesterday.||This word works only in our agreed sessions together — never at work, never behind the wheel, never in daily life. The {safeword|λέξη ασφαλείας} **%SAFEWORD%** cancels everything at once.","Feel your feet {heavy|βαρύ}. Then your legs, warm and sinking. [3]||The weight moves up through your hips, your back, your shoulders. Your arms are {heavy|βαρύ}, your hands soft, your jaw loose. [4]||With each exhale you sink one level deeper into the {chair|κάθισμα} or bed beneath you. Heavier. Softer. Safe. [5] Let the {body|σώμα} do the resting for you."],
+["Listening","Ακρόαση","Inhale slowly… and release it with the trigger word: **BACKFALL**. Feel your consciousness slide down effortlessly into deep trance as **BACKFALL** silences all outer noise and centers your entire focus inward.||This word works only in our agreed sessions together — never at work, never behind the wheel, never in daily life. The {safeword|λέξη ασφαλείας} **%SAFEWORD%** cancels everything at once.","Today you only {listen|άκου}. Nothing else is asked of you.||Words arrive like warm water. You need not analyse them, only let them {flow|ροή} past. [3] Curiosity is the key that opens the {mind|νους}: what comes next?||Each sentence settles deeper than the last. You are an attentive, quiet {listener|ακροατής}, and listening is enough. [4]"],
+["Counting Down","Βάθος","Take a deep breath in… and let it go with the word: **BACKFALL**. Your eyes lock shut, your muscle tone drops to zero, and the trigger **BACKFALL** plummets you into profound physical quietude.||This word works only in our agreed sessions together — never at work, never behind the wheel, never in daily life. The {safeword|λέξη ασφαλείας} **%SAFEWORD%** cancels everything at once.","Ten… nine… eight… [3] Your busy adult certainty fades like a dream.||Seven… six… five… The day, the worries, the long hours drift away. [3]||Four… three… two… one… zero. A calm {zero point|μηδέν}. Your head is pleasantly heavy, your {mind|νους} still, and your {depth|βάθος} is steady and safe. [5] Stay here a while and simply breathe."],
+["Calm Obedience","Υπακοή","Breathe in deeply… and as you exhale, release the word: **BACKFALL**. The trigger word **BACKFALL** instantly relinquishes all conscious effort, dropping your mind and body into automatic compliance and deep relaxation.||This word works only in our agreed sessions together — never at work, never behind the wheel, never in daily life. The {safeword|λέξη ασφαλείας} **%SAFEWORD%** cancels everything at once.","In this agreed hour, following becomes easy. You need not decide, only {follow|ακολούθα}. [3]||Notice how light that feels. {Obedience|υπακοή} here is a gift you give freely and may withdraw at any moment. [4]||Each small instruction is received with {calm|ηρεμία}: relax the jaw, soften the shoulders, release the hands. Easy. Willing. Yours. [4]"],
+["Softness of Will","Θέληση","Inhale calm… and exhale with the word: **BACKFALL**. With **BACKFALL**, you may set aside the effort to analyse, sinking you into a warm, heavy trance state.||This word works only in our agreed sessions together — never at work, never behind the wheel, never in daily life. The {safeword|λέξη ασφαλείας} **%SAFEWORD%** cancels everything at once.","Breathe in {gently|απαλά}… [3] and out.||Your {will|θέληση} is not broken. It is resting, like a muscle after a long day. For this hour you lay it down beside you, knowing you can pick it up again. [4]||Let go of effort. Let go of the need to know. Only {softness|απαλότητα} remains, warm and quiet. [4]"],
+["Trust","Εμπιστοσύνη","Breathe in safety… exhale with the trigger word: **BACKFALL**. The trigger **BACKFALL** instantly opens your subconscious mind to absolute trust, dropping you into a quiet, protected trance.||This word works only in our agreed sessions together — never at work, never behind the wheel, never in daily life. The {safeword|λέξη ασφαλείας} **%SAFEWORD%** cancels everything at once.","{Trust|εμπιστοσύνη} is built, not demanded. Notice how much you already feel. [3]||You are safe here because the limits were agreed and the {safeword|λέξη ασφαλείας} is always yours. That is what allows you to let go. [4]||With every breath, {trust|εμπιστοσύνη} deepens and the body relaxes further. You may go deeper because you can always come back. [4]"],
+["Stillness","Ακινησία","Take a deep breath in… and let it out with: **BACKFALL**. At the sound of **BACKFALL**, every fiber in your muscles lets go, and your mind settles into complete, motionless trance.||This word works only in our agreed sessions together — never at work, never behind the wheel, never in daily life. The {safeword|λέξη ασφαλείας} **%SAFEWORD%** cancels everything at once.","Today the {body|σώμα} learns to be {still|ακίνητος}. Not stiff, only quiet. [3]||Count your breaths from one to ten, and let each exhale loosen a muscle you did not know you held. [5]||{Stillness|ακινησία} spreads from your hands to your arms, your chest, your face. Deep, steady, effortless. You are a calm {lake|λίμνη} and nothing disturbs you. [5]"],
+["Devotion","Αφοσίωση","Inhale deeply… exhale with the word: **BACKFALL**. **BACKFALL** focuses your entire mental energy onto the sound of my voice, sinking you effortlessly into deep relaxation.||This word works only in our agreed sessions together — never at work, never behind the wheel, never in daily life. The {safeword|λέξη ασφαλείας} **%SAFEWORD%** cancels everything at once.","Return to your breath and let your attention narrow to one point of warmth in the chest. [3]||{Devotion|αφοσίωση} is attention freely given. In our sessions you give yours fully, and it feels good to do so. [4]||Pride and {gratitude|ευγνωμοσύνη} rise together. You are doing this well, and doing it by choice. [4] Rest in that feeling."],
+["The Voice","Φωνή","Take a slow, quiet breath… and release it into: **BACKFALL**. Instantly, **BACKFALL** locks your eyes closed and tunes out all external surroundings, leaving only deep trance.||This word works only in our agreed sessions together — never at work, never behind the wheel, never in daily life. The {safeword|λέξη ασφαλείας} **%SAFEWORD%** cancels everything at once.","Let the {voice|φωνή} you hear become the centre of the room. Everything else fades to a soft background hum. [3]||It does not push. It guides. You follow its rhythm: in with the pause, out with the sinking. [4]||The more you follow, the lighter the {mind|νους} becomes. Every phrase is a stair and you descend without effort into {calm|γαλήνη}. [5]"],
+["The Anchor Word","Άγκυρα","Inhale deeply… and release with: **BACKFALL**. The trigger **BACKFALL** reinforces your total physical relaxation and locks your trance state firmly into place.||This word works only in our agreed sessions together — never at work, never behind the wheel, never in daily life. The {safeword|λέξη ασφαλείας} **%SAFEWORD%** cancels everything at once.","Today we reinforce our {anchor|άγκυρα}: the word **BACKFALL** and our agreed commands. [3]||When you hear **BACKFALL**, your jaw relaxes, your {mind|νους} goes quiet, and you follow the instruction easily and willingly. [4]||The anchor works only in a session you have agreed to, only while you sit or lie somewhere {safe|ασφάλεια}, and the {safeword|λέξη ασφαλείας} cancels it at once. Never at work. Never behind the wheel. Never in daily life. [5]"],
+["Surrender","Παράδοση","Take a deep breath in… and breathe out with: **BACKFALL**. **BACKFALL** triggers immediate surrender of all daily tension, dropping you into profound peace.||This word works only in our agreed sessions together — never at work, never behind the wheel, never in daily life. The {safeword|λέξη ασφαλείας} **%SAFEWORD%** cancels everything at once.","Breathe out as if you were putting down something heavy. [3] That is the {surrender|παράδοση} we practise: willing, chosen, temporary.||You let the day go. You let the doubts go. You let your {mind|νους} rest in capable hands. [4]||Nothing is taken from you. You are handing over the weight of deciding, and in return you receive {peace|ειρήνη}. [5]"],
+["Tribute","Αφιέρωμα","Take your final deep breath of the protocol… and let it out into: **BACKFALL**. Instantly, **BACKFALL** opens the door to your deepest level of subconscious integration and stillness.||This word works only in our agreed sessions together — never at work, never behind the wheel, never in daily life. The {safeword|λέξη ασφαλείας} **%SAFEWORD%** cancels everything at once.","This is the last day of the fourteen. Settle slowly, the way you now know how. [3]||Look back over the days: the {arrival|άφιξη}, the {emptiness|κενό}, the {trust|εμπιστοσύνη}, the {depth|βάθος}. Each was a step you chose. [4]||Today you offer a {tribute|αφιέρωμα} of {gratitude|ευγνωμοσύνη} and {devotion|αφοσίωση}, given freely and from the heart. {Thank you|ευχαριστώ}. [5] You return richer, clearer, and entirely your own."]
+];
+var AUTO={'breathe': 'ανάπνεε', 'breathing': 'αναπνοή', 'breath': 'ανάσα', 'breaths': 'ανάσες', 'deep': 'βαθιά', 'deeper': 'βαθύτερα', 'deepens': 'βαθαίνει', 'heavy': 'βαρύ', 'heavier': 'βαρύτερα', 'soft': 'απαλό', 'softer': 'απαλότερα', 'softly': 'απαλά', 'soften': 'απαλύνει', 'quiet': 'ήσυχο', 'calm': 'ηρεμία', 'warm': 'ζεστό', 'easy': 'εύκολο', 'easily': 'εύκολα', 'rest': 'ξεκουράσου', 'resting': 'ξεκούραση', 'safe': 'ασφαλής', 'safely': 'ασφαλώς', 'still': 'ακίνητος', 'light': 'ελαφρύ', 'clear': 'καθαρό', 'clarity': 'διαύγεια', 'relax': 'χαλάρωσε', 'relaxes': 'χαλαρώνει', 'sink': 'βυθίσου', 'sinking': 'βύθιση', 'gently': 'απαλά', 'slowly': 'αργά', 'slow': 'αργή', 'steady': 'σταθερό', 'willing': 'πρόθυμος', 'willingly': 'πρόθυμα', 'listen': 'άκου', 'follow': 'ακολούθα', 'following': 'ακολουθία', 'mind': 'νους', 'body': 'σώμα', 'voice': 'φωνή', 'silence': 'σιωπή', 'peace': 'ειρήνη', 'trust': 'εμπιστοσύνη', 'eyes': 'μάτια', 'sleep': 'ύπνος', 'sleeps': 'κοιμάται', 'empty': 'άδειο', 'thoughts': 'σκέψεις', 'thought': 'σκέψη', 'jaw': 'σαγόνι', 'shoulders': 'ώμοι', 'hands': 'χέρια', 'day': 'ημέρα', 'session': 'συνεδρία', 'sessions': 'συνεδρίες', 'chosen': 'επιλεγμένο', 'choose': 'επιλέγω', 'free': 'ελεύθερα', 'freely': 'ελεύθερα', 'focus': 'εστίαση', 'letting': 'αφήνοντας', 'release': 'απελευθέρωσε', 'drift': 'παρασύρσου', 'drifting': 'παρασύρεται', 'stop': 'σταμάτα'};
+var PHOTOS=[];
+var TESTS=[
+ ["Magnetic Fingers","Μαγνητικά δάχτυλα","Clasp your hands and point both index fingers up with a small gap between them. Imagine a magnet pulling them together… closer… and closer… [3] Good. Feel how easily your body follows the words.",15],
+ ["Heavy Book and Balloon","Βαρύ βιβλίο και μπαλόνι","Stretch both arms forward. A heavy book in your right hand pulls it down. A balloon on your left wrist lifts that arm up. [4] Open your eyes and see the gap. Your mind is listening.",20],
+ ["Eye Lock","Κλείδωμα ματιών","Close your eyes. Imagine them glued shut. Try to open them — the more you try, the tighter they stay shut. [3] Now stop trying. Relax.",15]
+];
+
+var STORIES={};
+STORIES[1]={
+ scene:'dial',
+ images:['img/dial-day1-a.webp','img/dial-day1-b.png'],
+ text:"Imagine taking your seat today carrying the entire weight of your busy day. In normal waking life, your brain operates in a high-frequency {Beta|Βήτα} state (13–30 Hz), constantly scanning, analyzing, and reacting to outer stimuli. Your nervous system may feel stuck in survival mode, where stress hormones keep your mind compartments locked in continuous tension. But right now, you are making a conscious choice to step out of that automated loop. [4]||Imagine a rotary volume control inside your mind that has been turned up to 10 all day long. With every breath out, slowly turn that {dial|ρυθμιστής} back: nine… [3] eight… [3] seven… [3] As the dial lowers, the background noise of emails, deadlines, and worries begins to fade into another room. Your brainwaves naturally slow down toward a calm {Alpha|Άλφα} rhythm (8–13 Hz). [4]||For the very first time today, you drop the weight of having to control anything. You realize that over 95% of your daily habits have been running on autopilot, but in this quiet place, you regain conscious awareness. A warm wave of relief settles in your chest as you realize: you are {safe|ασφαλής}, you are present, and your transformation has officially begun. [5]"
+};
+STORIES[4]={
+ scene:'waves',
+ images:[],
+ text:"I was reading a note recently about the art of {listening|άκου}, and how slow {Theta|Θήτα} waves let the surface noise fade into the background. [4]||Isn't it interesting how sometimes outer sounds grow softer, inner chatter slows down, and a calm hum of quiet settles in? [4]||Hearing and listening seem so alike, but when you let go of the effort to catch every word, the mind feels twice as open. You are sitting here, breathing steadily, and it is easy to notice how every sound simply passes through you. [4]||Imagine a gentle {wave|κύμα} on a quiet screen. At first it is quick and busy… [3] then it slows… [3] and slows again… [3] until it rolls long and soft, like the sea at night. [5]||Part of you may still follow my voice word by word. A deeper part already rests in this soft, wide {silence|σιωπή}. Both parts are completely fine. [5]||And I wonder… [3] as the waves grow slower, which sound inside you is the first to fade away? [6] Just notice it. [5]"
+};
+STORIES[5]={
+ scene:'sock',
+ images:[],
+ text:"Today we practise a small ritual that you can use any evening: the {Sock|κάλτσα} Anchor. It takes about ninety seconds, and it works because a calm body can learn a reflex, one repetition at a time. [4]||Step one. Put your feet flat on the floor and rest your hands on your thighs. Say silently to yourself: now it is time to switch off. [4]||Step two. Breathe in through your nose for four… [4] and out through softly open lips for six… [6] Do this three times and let your shoulders sink. Only when your {breath|ανάσα} has calmed your pulse do you go on. [5]||Step three. Slowly, millimeter by millimeter, slide your sock off. Feel the fabric, and the cool air on your foot, while you breathe out. Take a full twenty seconds. [6]||Step four. Stay still with your eyes closed. Let your hands rest heavy. Let your thoughts pass by without judging them. This is your {Theta|Θήτα} moment, calm and deep. [6]||Step five. Open your eyes, return refreshed to your evening, and repeat tomorrow at the same time and in the same place. Repetition turns the ritual into a reflex. [5]||One rule keeps the anchor clean: never take your sock off absentmindedly without the calm following, and never anchor while you are tense. Breathe first, then anchor. {Anchor|άγκυρα}. [5]"
+};
+STORIES[6]={
+ scene:'release',
+ images:[],
+ text:"Imagine a path of small stepping stones across still water. Each stone is one easy instruction, and you only ever need to take the next one. [4]||Following becomes easy when nothing is hard. You do not need to decide, and you do not need to argue. You only need to {follow|ακολούθα} the next soft step. [4]||Notice how light that feels. This {obedience|υπακοή} is a gift you give freely, in this agreed hour, and you can take it back at any moment. That is what makes it safe to give. [5]||First stone: let your jaw go loose… [3] Second stone: let your shoulders sink… [3] Third stone: let your hands open and rest. [4] Each one is received with {calm|ηρεμία}, and each one makes the next one easier. [5]||Part of you may still wonder whether you are doing it right. A deeper part simply follows, easy and willing, and both parts are completely fine. [5]||And I wonder… [3] which of the three softened first: the jaw, the shoulders, or the hands? [6] Just notice it. [5]"
+};
+STORIES[14]={
+ scene:'lights',
+ images:[],
+ text:"It is Christmas morning. The harbour is still, and the first light of day lies on the water. The cranes stand quiet, the ships rest, and along the quay someone has hung a long string of small lights. There are fourteen of them, one for every day you have come here. [6]||You walk along the water slowly, and each light reminds you of a day. The dial you turned down from ten. The window and the leaves drifting by. The heavy sandbags you set down. The waves slowing from fast to slow. The sock that taught you to breathe first. The stepping stones where your jaw and shoulders let go. The stone that rested in an open hand. The handrail on the stairs. The warm blue lake. The steady candle flame. The voice that came near and went far. The anchor that held and was lifted again. The crane that set down your loads. [8]||This is your {tribute|αφιέρωμα}. Not to anyone else, but to yourself: to the time you gave, the attention you trusted, and the calm you built day by day. Every step was yours, and every time you chose it. [6]||Stand here for a moment in the quiet and feel how it is to be you now: a little lighter, a little clearer, a little more at home in your own body. Whatever you take from these days, you take as your own. [6]||The words and signals of these days, including **BACKFALL**, belong to our agreed sessions and rest until we meet again. The word **STOPNOW** stays yours, always. [5]||And now we return, in your own time. One: feel the ground under your feet. Two: energy flows into your arms and legs. Three: take a deep, fresh breath. Four: your mind is clear and bright like the morning. Five: eyes open, fully here, rested, grateful and in full control of yourself. {Merry Christmas|Καλά Χριστούγεννα}. [5]"
+};
+STORIES[13]={
+ scene:'crane',
+ images:[],
+ text:"You stand on the quay at the end of a long day. The harbour is quiet now. A big ship lies alongside, heavily loaded, and next to it stands the crane, patient and strong. Everything you have been carrying for days sits in those containers: the noise, the haste, the worries, the duties. [6]||Today you do not have to carry any of it. {Surrender|Παράδοση} here does not mean giving up yourself. It means giving the {burden|βάρος} to the ground, where it belongs. Your will, your choices and your safeword stay with you the whole time. [5]||The crane swings out. The first container rises slowly into the air, the one marked noise, and swings across the water. It is lowered gently onto the quay, and it stands there, quiet. It is safe, and it is not yours to carry now. [6]||The second container is lifted: haste. It swings across and settles on solid ground. Nothing needs to hurry. Your breath grows slower and deeper. [6]||Then the third: worries. Slowly, carefully, it is set down, and you feel your shoulders drop an inch. Your jaw softens. Your hands grow heavy and warm. [6]||And the last container: duties. It is lowered next to the others. Everything is on the quay now, and the ship rides high and light on the water. [6]||Notice how much space there is in you when nothing is pushing. This is what it feels like to let go. Rest in it. Your loads are safe on the quay, and you can pick any of them up again whenever you want. And **BACKFALL** rests outside our agreed sessions. The word **STOPNOW** brings you out at once. [6]||When you are ready, we count back up. One: you feel the ground under your feet. Two: energy returns to your arms and legs. Three: take a deep, fresh breath. Four: your mind is clear and awake. Five: eyes open, light, rested and fully in control of yourself. [5]"
+};
+STORIES[12]={
+ scene:'anchor',
+ images:[],
+ text:"Picture a ship coming home after a long journey at sea. It glides into a perfectly calm, sheltered harbour. The water is smooth as glass: no wind, no current. You know this place. The cranes, the stacked containers, the gulls, the smell of salt and diesel, and the quiet that comes when the day's work is done. [5]||On your screen you see the symbol of an anchor. With one simple tap, you let this heavy anchor slide into the water. [4]||The anchor falls. It pulls its heavy chain behind it, sinking through cool, clear water, deeper and deeper, until it settles firmly in the sand of the seabed. [6]||The ship comes to a standstill at once. There is no current left that could carry you away. You are completely steady, safe and {anchored|άγκυρα}. [6]||With this deep, physical calm, we now anchor your personal key word. That word is **BACKFALL**. [4]||An important safety rule: BACKFALL works only in our jointly agreed sessions. It is your personal signal for deep relaxation, a switch that works only inside the protected frame of our sessions, never at work, never while driving, never in daily life. Whenever you hear or read BACKFALL in an agreed session, your mind may fall back into this state of quiet, stray thoughts slide away, and your body remembers the feeling of the heavy ship held fast in the calm harbour. [6]||An anchor gives hold as long as it is needed, and it can be lifted at any time. In front of you is the button {Lift Anchor|Άρση άγκυρας}. When it is pressed, or when the session ends, the anchor rises easily from the seabed. The hold dissolves completely. You are free again, mobile and fully here. BACKFALL goes back to rest until the next agreed session. The word **STOPNOW** lifts the anchor at once. [5]||Now we press Lift Anchor. The anchor rises, and the ship starts to move again. [4]||One: the anchor lets go completely, fresh clarity flows through you. Two: energy returns to your arms, your legs and your chest. Three: take a deep, refreshing breath. Four: your mind is fully awake, sharp and clear. Five: eyes open, fully here, refreshed and in full control. [5]"
+};
+STORIES[11]={
+ scene:'voice',
+ images:[],
+ text:"Close your eyes, and picture in front of your inner eyes a soft, pulsing wave of sound. Every time I speak, this wave moves in a deep, calming rhythm, rising and falling, like the sea breathing. You may hear my voice now: calm, low, warm, like a hand resting gently on your shoulder. [5]||In front of you there is a simple slider with two settings: {Voice near|Φωνή κοντά} and {Voice far|Φωνή μακριά}. Right now it rests on near. You hear every word clearly, right inside your head, and each word gives you direction, safety and focus. [5]||Now we slowly slide it toward far. [4]||Three… my voice begins to move away. It sounds like an old radio in a cosy room next door, or like a familiar melody drifting to you through a long, warm hallway. [5]||Two… you do not have to follow the single words anymore. It is enough to feel the sound. The words become a rhythmic murmur, warm, rocking and soothing, like rain on a window. [5]||One… fully on far. [4]||You may let go of the effort to listen. Let my voice float like a wave beneath you, while you sink deeper into your own inner world. [6]||And while my voice keeps playing far away like a song in the background, one clear signal reaches you, close and plain: [3] every word deepens your calm. You do not have to do anything. Just let it happen. [5]||Then it drifts back out again, soft and distant, and you notice how pleasant it is to stop trying to understand every word. The frequency swings evenly… {7777|7777}… effortless… quite still. [6]||Now we slide the slider slowly back to near. [4]||One: my voice comes closer, clearer and more present. Two: the sound wave steadies and your mind grows more awake. Three: a deep, fresh breath flows into your lungs. Four: feel your body, rested and mentally tidy. Five: eyes open, fully here, clear in your head and sharply focused. [5]||This belongs to our agreed sessions only. The word **STOPNOW** brings you back at once, whenever you wish. [4]"
+};
+STORIES[10]={
+ scene:'candle',
+ images:[],
+ text:"You have chosen this moment, and you direct your attention exactly here. In front of you burns a small, warm candle flame. Let your gaze rest very gently on the brightest point at its centre. You do not have to stare. You simply let your eyes stay there. [5]||Notice the fine muscles around your eyes at work. The edges of your field of vision grow softer. The flame still flickers a little, like the last active thoughts of your mind. You stay calm with this light. [6]||Now close your eyes for a moment. Breathe in deeply, and as you breathe out, let all tension leave your eyelids. [5]||Open your eyes and find the light again. With every breath out, your breathing grows calmer, and because your breath becomes even, the flame now burns completely still. No more flicker. No more dancing. Only one clear, golden point of light. [5]||Your eyes are doing all the work, so the rest of your head does not have to do anything. This is pure {devotion|αφοσίωση}: a complete giving of your attention to one unmoving point. If the urge to blink comes, that is perfectly natural. Let your eyelids grow heavier and heavier. The light at the centre grows brighter, while everything around it sinks into a warm, dark calm. [6]||Hold your gaze one more time. The longer you look at the flame, the more your thinking melts into the {stillness|ακινησία} of the light. Your analytical mind may hand over the effort for now. [5]||Three… two… one… {SLEEP|ύπνος}. [3]||Let your eyelids close. The light keeps burning inside you, warm, golden, completely still. All distractions have gone out. There is only this deep devotion to the moment. [6]||Now, with each breath, this feeling of clear focus settles in. One: new energy flows back into your body. Two: feel your hands and your feet. Three: take a deep, refreshing breath. Four: your eyes are ready to open. Five: eyes open, fully awake, perfectly calm, clear and focused. [4]||You may use this practice only in our agreed sessions, and the word **STOPNOW** brings you out at once, at any time. [4]"
+};
+STORIES[9]={
+ scene:'lake',
+ images:[],
+ text:"It is a sunny day, and you are walking. The path is easy, your steps are loose, and after a short march you enter a cool, quiet forest. The air is fresh, the light falls through the leaves in soft patches, and with every step you notice how much you long for one thing: {stillness|ησυχία} in your body. [5]||The trees open up, and there it is: a beautiful lake, glittering in the sun. You wish for nothing more than physical rest, so you walk down the path toward the water. [4]||At the bottom you realise you are completely alone. Nobody is around, only the sun, the water and the soft wind. There is an old wooden bench. You sit down and, slowly, without any hurry, you take off your shoes and clothes and leave them folded beside you. The warm air touches your skin. [5]||You look at the water. The sunbeams dance on its surface, sparkling, flickering, again and again. [4]||You stand up, walk to the shore and step in. The water is pleasantly warm. One step: [3] it reaches your ankles. Another step: [3] it holds your legs. With every step you sink a little deeper into the warm, blue water, and with every step a little deeper into {trance|έκσταση}. [6]||Your arms float, your breath is slow, your body is weightless. Everything is blue, warm and still. [6]||Rest here as long as feels good. And whenever you wish, you simply turn, walk back up the shore, feel the sun on your skin and the sand under your feet, and come back fully awake, calm and refreshed. The word **STOPNOW** brings you out at once. [5]"
+};
+STORIES[8]={
+ scene:'rail',
+ images:[],
+ text:"Imagine a staircase leading gently downward, with a smooth wooden rail along its side. Your hand rests on that rail. It is {trust|εμπιστοσύνη} you can feel with your fingertips: solid, warm, always there. [4]||You do not have to go anywhere. You may take one step, only if it feels right, and notice what changes. Your breath is a little slower. Your shoulders are a little heavier. [5]||With every step the rail stays under your hand. That is why you may go deeper: you know the way back up is open. You can step up one level whenever you like, and the word **STOPNOW** ends everything at once. [5]||Trust is not something you have to force. It grows by itself, one breath at a time, because every time you choose a step, nothing is taken from you, and everything you agreed to is kept. [4]||Rest here for a moment. Feel the rail. Feel the quiet. And when you are ready, climb back up, step by step, to the top, with a clear head and your own {will|θέληση} fully yours. [5]"
+};
+STORIES[7]={
+ scene:'stone',
+ images:[],
+ text:"I met a young guy recently who said to me, “I have always wondered how street hypnosis really works, and whether someone can drop into a trance on the spot.” [4]||So I looked at him and said: [3] “Look at me now. You are listening to my voice, which means a part of your mind is already ready to let go. Take a deep breath in… and as you breathe out, let that thought settle, as far as it feels right to you. [5]||Your body already knows how to relax. So when I say the word, your focus can shift completely. Now take another deep breath… {SLEEP|ύπνος}. All the way down. Your eyes grow heavy, the outside noise fades, and your mind slides into a quiet, heavy rest. [6]||Every time you return to this state, you may drift twice as deep. [4]||Now, on the count of three, wake up. One… two… three… wake up, alert, clear, and fully refreshed.” [5]||And that, I think, is what your {will|θέληση} really is: not a wall you hold up all day, but a muscle that is allowed to rest, and that is always yours to pick up again. [5]"
+};
+STORIES[3]={
+ scene:'weight',
+ images:[],
+ text:"I was reading a note from a course module recently about the {heavy|βαρύ} body, and how slow {Theta|Θήτα} waves quiet the surface {mind|νους}. [4]||Isn't it interesting how sometimes surface thoughts quiet down, brainwave rhythms slow to a calm Theta state, and a soft wave of physical weight settles in? [4]||Restless movement and deep heaviness seem so different. Yet when you let go of the outer effort, the body feels twice as {grounded|γειωμένος}. You are sitting here, listening steadily, and it is easy to notice how your shoulders drop into this moment. [4]||Imagine the gentle, steady weight of sandbags settling across your arms and legs… [3] one… [2] two… [2] three… [2] and your whole body sinks a little deeper. [5]||Part of your mind may still follow the lesson. A deeper part already enjoys this heavy, effortless {stillness|ακινησία}. Both parts are completely fine. [5]||And I wonder… [3] as the weight settles down, what is the very first spot in your body that tells you that you are completely grounded? [6] Just notice it. [5]"
+};
+STORIES[2]={
+ scene:'window',
+ images:[],
+ text:"Yesterday you turned the dial down from ten to three. Today the quiet is already waiting for you. [4]||I read something interesting recently: when a deeper stillness takes over, the {mind|νους} empties its surface chatter all by itself. Sometimes thoughts bounce around. Sometimes they slow down. And then, quite suddenly, the whole mind is still and clear. [4]||Picture a quiet room with one open {window|παράθυρο}. Each thought is a leaf that drifts in on the breeze… [3] crosses the room… [3] and floats out the other side. You do not catch it. You do not follow it. The room is empty again. [5]||Busy thinking and open space feel very different. Yet when you let go of the effort, the quiet inside feels twice as wide. You are sitting here, listening, and it becomes easy to let every leftover thought drift away. [4]||Now imagine that clean, open {stillness|ακινησία} spreading through your chest. Part of you may still notice the quiet. A deeper part already enjoys this easy {space|χώρος}. Both parts are completely fine. [5]||And I wonder… [3] as the space grows wider inside, what is the very first physical sensation that tells you your mind is empty and clear? [6] Just notice it. {Silence|σιωπή}. [5]"
+};
+
+</script>
 <script>
 /* ============================================================
    CONFIG + DATA — texts come from sessions.js
@@ -921,6 +1123,7 @@ const START  = new Date(2026, 11, 12);   // DAY 1 = 12 Dec 2026 (edit here)
 const XMAS   = new Date(2026, 11, 25);
 const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const TOTAL  = D.length;
+const PILLARS = [];   // checkpoints removed
 const DAY_MS = 864e5;
 const CONFIG = Object.freeze({
   TOTAL_DAYS: TOTAL,
@@ -957,7 +1160,7 @@ const PROTOCOL_DAYS = D.map((d, i) => {
     stages: [
       { label: 'I · Induction', gr: 'Επαγωγή', text: subst(d[2]) },
       { label: 'II · Session script', gr: 'Κείμενο συνεδρίας', text: subst(d[3]) }
-    ]
+    ].concat(STORIES[i + 1] ? [{ label: 'III · Session story', gr: 'Ιστορία συνεδρίας', text: subst(STORIES[i + 1].text), story: STORIES[i + 1], day: i + 1 }] : [])
   };
 });
 
@@ -989,8 +1192,6 @@ function createDefaultState() {
     pillarChecks: {},
     notes: {},
     tests: {},
-    confirmed: false,
-    confirmText: '',
     prefs: { scriptSize: 'standard', fontMode: 'serif', greek: true, pauses: false, breathPreset: 'calm', breathSound: false }
   };
 }
@@ -1046,6 +1247,307 @@ function fmtText(src) {
   );
 }
 
+/* ---------- Story scene: brass rotary dial (value 10 -> 3) ---------- */
+function dialSvg() {
+  let ticks = '';
+  for (let v = 0; v <= 10; v += 0.5) {
+    const major = Number.isInteger(v), a = (v - 5) * 27 * Math.PI / 180;
+    const r1 = major ? 78 : 82, r2 = 90, x1 = 200 + r1 * Math.sin(a), y1 = 170 - r1 * Math.cos(a), x2 = 200 + r2 * Math.sin(a), y2 = 170 - r2 * Math.cos(a);
+    ticks += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#f2ece1" stroke-width="${major ? 2.2 : 1.2}" opacity="${major ? 0.9 : 0.45}"/>`;
+    if (major) { const lx = 200 + 108 * Math.sin(a), ly = 170 - 108 * Math.cos(a) + 5; ticks += `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" font-size="14" fill="#f2ece1" font-family="sans-serif">${v}</text>`; }
+  }
+  return `<svg viewBox="0 0 400 290" role="img" aria-label="Rotary volume dial turned down from 10 to 3" style="width:100%;max-height:300px">
+  <defs><radialGradient id="dg" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#f0d9ae"/><stop offset="0.6" stop-color="#d4a85c"/><stop offset="1" stop-color="#a97d35"/></radialGradient>
+  <radialGradient id="dbg" cx="50%" cy="50%" r="70%"><stop offset="0" stop-color="#22345c"/><stop offset="1" stop-color="#0f1a33"/></radialGradient></defs>
+  <rect width="400" height="290" rx="10" fill="url(#dbg)"/>${ticks}
+  <ellipse cx="212" cy="178" rx="62" ry="60" fill="#000" opacity="0.28"/>
+  <circle cx="200" cy="170" r="62" fill="#b58a40"/><circle cx="200" cy="170" r="62" fill="none" stroke="#8c6727" stroke-width="3" stroke-dasharray="1.6 2.2"/>
+  <circle cx="200" cy="170" r="52" fill="url(#dg)"/>
+  <g class="dial-ptr" style="transform-origin:200px 170px;transform:rotate(${(10 - 5) * 27}deg);transition:transform 1.2s ease-in-out"><line x1="200" y1="128" x2="200" y2="150" stroke="#4a3412" stroke-width="3" stroke-linecap="round"/></g>
+  </svg>`;
+}
+function dialScene(stage) {
+  return `<div class="dial-scene" data-dial><figure class="dial-fig">${dialSvg()}
+  <figcaption><span class="dial-val">10</span> · <span class="dial-state">Beta · busy mind <span class="gr">(Βήτα)</span></span></figcaption></figure>
+  <div class="toolbar-group"><button type="button" class="btn btn-sm btn-primary" data-dial-run>Turn the dial down 10 → 3</button>
+  <input type="range" min="0" max="10" step="1" value="10" class="dial-range" aria-label="Dial value" data-dial-range></div></div>`;
+}
+function windowScene() {
+  return `<div class="dial-scene" data-window><figure class="dial-fig"><svg viewBox="0 0 400 290" role="img" aria-label="Quiet room with an open window; leaves drift through" style="width:100%;max-height:300px">
+  <defs><linearGradient id="wsk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16244a"/><stop offset="1" stop-color="#3a4f86"/></linearGradient>
+  <linearGradient id="wfl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a2542"/><stop offset="1" stop-color="#0c1427"/></linearGradient></defs>
+  <rect width="400" height="290" rx="10" fill="#0f1a33"/>
+  <rect x="105" y="35" width="190" height="190" rx="4" fill="url(#wsk)" stroke="#8a6a30" stroke-width="6"/>
+  <circle cx="240" cy="85" r="20" fill="#f5dcb0"/><circle cx="240" cy="85" r="34" fill="#f5dcb0" opacity="0.1"/>
+  <g fill="#f2ece1" opacity="0.7"><circle cx="140" cy="70" r="1.4"/><circle cx="170" cy="110" r="1.1"/><circle cx="195" cy="62" r="1.2"/><circle cx="270" cy="150" r="1.1"/><circle cx="150" cy="170" r="1.3"/></g>
+  <line x1="200" y1="35" x2="200" y2="225" stroke="#8a6a30" stroke-width="3"/><line x1="105" y1="130" x2="295" y2="130" stroke="#8a6a30" stroke-width="3"/>
+  <path class="curtain" d="M105 30 Q125 120 108 232 L70 232 L70 30Z" fill="#2a3a66" opacity="0.9"/><path class="curtain" d="M295 30 Q275 120 292 232 L330 232 L330 30Z" fill="#2a3a66" opacity="0.9"/>
+  <rect x="0" y="232" width="400" height="58" fill="url(#wfl)"/>
+  <g class="leaf-layer"></g>
+  </svg><figcaption>Thoughts released: <span class="dial-val leaf-count">0</span></figcaption></figure>
+  <div class="toolbar-group"><button type="button" class="btn btn-sm btn-primary" data-leaf-one>Release a thought</button>
+  <button type="button" class="btn btn-sm" data-leaf-auto>Let leaves drift</button></div></div>`;
+}
+function weightScene() {
+  const xs = [70, 130, 190, 250, 310];
+  const bags = xs.map((x, k) => `<g class="bag" data-bag="${k}" style="transform:translateY(0);transition:transform 1.4s cubic-bezier(.3,.1,.3,1)"><rect x="${x}" y="30" width="52" height="34" rx="12" fill="#b58a40"/><rect x="${x + 8}" y="36" width="36" height="6" rx="3" fill="#dfaa5b" opacity="0.7"/><line x1="${x + 26}" y1="30" x2="${x + 26}" y2="22" stroke="#8c6727" stroke-width="3"/></g>`).join('');
+  return `<div class="dial-scene" data-weight><figure class="dial-fig"><svg viewBox="0 0 400 290" role="img" aria-label="Sandbags settling slowly onto the ground" style="width:100%;max-height:300px">
+  <defs><linearGradient id="wbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16244a"/><stop offset="1" stop-color="#0c1427"/></linearGradient></defs>
+  <rect width="400" height="290" rx="10" fill="url(#wbg)"/>
+  <rect x="0" y="236" width="400" height="54" fill="#0a101d"/><line x1="0" y1="236" x2="400" y2="236" stroke="#384d73" stroke-width="2"/>
+  ${bags}</svg><figcaption>Weight settled: <span class="dial-val weight-count">0</span> of 5</figcaption></figure>
+  <div class="toolbar-group"><button type="button" class="btn btn-sm btn-primary" data-weight-run>Let the weight settle</button></div></div>`;
+}
+const WAVES = [
+  { name: 'Beta', gr: 'Βήτα', hz: '13–30 Hz', cycles: 9, amp: 30, col: '#f27474', note: 'busy mind' },
+  { name: 'Alpha', gr: 'Άλφα', hz: '8–13 Hz', cycles: 5, amp: 40, col: '#dfaa5b', note: 'relaxed attention' },
+  { name: 'Theta', gr: 'Θήτα', hz: '4–8 Hz', cycles: 2.5, amp: 50, col: '#7cc4e8', note: 'deep calm' }
+];
+function wavePath(c, a) {
+  let d = '';
+  for (let x = 20; x <= 380; x += 4) { const y = 145 - a * Math.sin(2 * Math.PI * c * (x - 20) / 360); d += (x === 20 ? 'M' : 'L') + x + ' ' + y.toFixed(1); }
+  return d;
+}
+function waveScene() {
+  return `<div class="dial-scene" data-wave><figure class="dial-fig"><svg viewBox="0 0 400 290" role="img" aria-label="Brain waves slowing from Beta to Theta" style="width:100%;max-height:300px">
+  <rect width="400" height="290" rx="10" fill="#0f1a33"/><line x1="20" y1="145" x2="380" y2="145" stroke="#384d73" stroke-dasharray="3 5"/>
+  <path class="wave-path" d="${wavePath(WAVES[0].cycles, WAVES[0].amp)}" fill="none" stroke="${WAVES[0].col}" stroke-width="3" stroke-linecap="round"/></svg>
+  <figcaption><span class="dial-val wave-name">Beta · 13–30 Hz</span> · <span class="wave-note">busy mind</span></figcaption></figure>
+  <div class="toolbar-group"><button type="button" class="btn btn-sm btn-primary" data-wave-run>Slow the waves</button></div></div>`;
+}
+const SOCK_STEPS = [
+  ['1 · Fix the moment', 'Feet flat, hands on thighs: “Now it is time to switch off.”', 10],
+  ['2 · 4-6 breathing', 'In through the nose for 4, out through open lips for 6. Three rounds.', 30],
+  ['3 · The gesture', 'Slide the sock off, millimeter by millimeter, while you breathe out.', 20],
+  ['4 · Theta moment', 'Stay still, eyes closed, hands heavy. Let thoughts pass.', 30],
+  ['5 · Repeat', 'Open your eyes. Tomorrow, same time, same place.', 0]
+];
+function sockScene() {
+  return `<div class="dial-scene" data-sock><figure class="dial-fig"><svg viewBox="0 0 400 220" role="img" aria-label="Breathing orb for the sock anchor protocol" style="width:100%;max-height:260px">
+  <rect width="400" height="220" rx="10" fill="#0f1a33"/>
+  <circle class="sock-orb" cx="200" cy="105" r="40" fill="#7cc4e8" opacity="0.5" style="transform-origin:200px 105px;transform:scale(0.8);transition:transform 4s ease-in-out"/>
+  <g class="sock-shape" style="transform:translateX(-60px);opacity:0;transition:transform 20s linear,opacity 1s"><rect x="170" y="190" width="60" height="14" rx="7" fill="#f2ece1"/></g>
+  </svg><figcaption><span class="dial-val sock-time">90s</span> · <span class="sock-cap">Ready — about ninety seconds</span></figcaption></figure>
+  <ol class="sock-steps">${SOCK_STEPS.map((s, k) => `<li data-sock-step="${k}"><strong>${s[0]}</strong><br><span class="metric-note">${s[1]}</span></li>`).join('')}</ol>
+  <div class="toolbar-group"><button type="button" class="btn btn-sm btn-primary" data-sock-run>Start the 90-second protocol</button></div></div>`;
+}
+const REL = [['Jaw', 'σαγόνι'], ['Shoulders', 'ώμοι'], ['Hands', 'χέρια']];
+function releaseScene() {
+  return `<div class="dial-scene" data-release><div class="rel-row">${REL.map((r, k) =>
+    `<button type="button" class="rel-tile" data-rel="${k}"><span class="rel-ring"></span><strong>${r[0]}<span class="gr"> (${r[1]})</span></strong><span class="metric-note rel-state">tense</span></button>`).join('')}</div>
+  <p class="metric-note">Released: <span class="dial-val rel-count">0</span> of 3</p>
+  <div class="toolbar-group"><button type="button" class="btn btn-sm btn-primary" data-rel-run>Guide me, one stone at a time</button></div></div>`;
+}
+function stoneScene() {
+  const P = [
+   {t:'1 · The question', c:'', n:'A young man asks how street hypnosis really works.',
+    svg:'<svg viewBox="0 0 400 240" style="width:100%;max-height:280px"><rect width="400" height="240" rx="10" fill="#14203a"/><rect x="20" y="60" width="70" height="140" fill="#1d2d52"/><rect x="100" y="30" width="60" height="170" fill="#243664"/><rect x="290" y="50" width="80" height="150" fill="#1d2d52"/><rect y="200" width="400" height="40" fill="#0a101d"/><circle cx="170" cy="150" r="14" fill="#d4a85c"/><rect x="158" y="164" width="24" height="40" rx="8" fill="#6b7a99"/><circle cx="230" cy="150" r="14" fill="#e2b96e"/><rect x="218" y="164" width="24" height="40" rx="8" fill="#8ea0c4"/><text x="200" y="120" text-anchor="middle" fill="#cdd8ef" font-size="22">?</text></svg>'},
+   {t:'2 · Eyes and ripples', c:'THIS MEANS', n:'You are listening to my voice. THIS MEANS a part of you is ready to let go.',
+    svg:'<svg viewBox="0 0 400 240" style="width:100%;max-height:280px"><rect width="400" height="240" rx="10" fill="#0f1a33"/><g fill="none" stroke="#8ea0c4"><circle class="pan-rip" cx="200" cy="120" r="30"/><circle class="pan-rip r2" cx="200" cy="120" r="30"/><circle class="pan-rip r3" cx="200" cy="120" r="30"/></g><circle cx="200" cy="120" r="10" fill="#d4a85c"/></svg>'},
+   {t:'3 · The drop', c:'NOW', n:'Take a deep breath. NOW: sleep. All the way down.',
+    svg:'<svg viewBox="0 0 400 240" style="width:100%;max-height:280px"><rect width="400" height="240" rx="10" fill="#101a30"/><rect x="170" y="150" width="60" height="90" rx="20" fill="#6b7a99"/><g class="pan-head"><circle cx="200" cy="110" r="30" fill="#e2b96e"/></g><text x="200" y="40" text-anchor="middle" fill="#cdd8ef" font-size="24" letter-spacing="6">SLEEP</text></svg>'},
+   {t:'4 · Quiet, heavy rest', c:'BECAUSE', n:'Sounds fade. BECAUSE nothing needs you now, effort rests like the stone.',
+    svg:'STONE'},
+   {t:'5 · Wake up', c:'NOW', n:'One… two… three… alert, clear, refreshed. NOW you are back.',
+    svg:'<svg viewBox="0 0 400 240" style="width:100%;max-height:280px"><rect width="400" height="240" rx="10" fill="#27406e"/><g class="pan-sun"><circle cx="200" cy="150" r="40" fill="#f2c96b"/><g stroke="#f2c96b" stroke-width="4"><line x1="200" y1="80" x2="200" y2="60"/><line x1="140" y1="105" x2="125" y2="90"/><line x1="260" y1="105" x2="275" y2="90"/><line x1="125" y1="150" x2="100" y2="150"/><line x1="275" y1="150" x2="300" y2="150"/></g></g><rect y="190" width="400" height="50" fill="#0a101d"/></svg>'}
+  ];
+  const STONE = `<svg viewBox="0 0 400 290" role="img" aria-label="A hand sets a stone on a table and then opens and rests" style="width:100%;max-height:300px">
+  <rect width="400" height="290" rx="10" fill="#0f1a33"/>
+  <rect x="0" y="228" width="400" height="62" fill="#0a101d"/><line x1="0" y1="228" x2="400" y2="228" stroke="#384d73" stroke-width="2"/>
+  <ellipse cx="200" cy="232" rx="44" ry="6" fill="#000" opacity="0.35"/>
+  <g class="st-open"><ellipse cx="282" cy="216" rx="34" ry="10" fill="#d4a85c"/><ellipse cx="322" cy="212" rx="12" ry="4.5" fill="#d4a85c"/><ellipse cx="320" cy="219" rx="12" ry="4.5" fill="#d4a85c"/><ellipse cx="316" cy="225" rx="11" ry="4" fill="#d4a85c"/><ellipse cx="258" cy="209" rx="12" ry="4.5" fill="#d4a85c"/></g>
+  <g class="st-lower"><ellipse cx="200" cy="206" rx="36" ry="22" fill="#6b7a99"/><ellipse cx="190" cy="198" rx="12" ry="6" fill="#8ea0c4" opacity="0.6"/>
+  <g class="st-fist"><rect x="188" y="40" width="24" height="112" rx="10" fill="#d4a85c"/><rect x="168" y="146" width="64" height="44" rx="20" fill="#e2b96e"/></g></g>
+  </svg>`;
+  return `<div class="dial-scene" data-stone data-pan="0"><figure class="dial-fig">` +
+   P.map((p,i)=>`<div class="pan" data-pan-i="${i}" ${i? 'hidden':''}>${p.svg==='STONE'?STONE:p.svg}<figcaption><b>${p.t}</b> ${p.c?`<span class="pan-chip">${p.c}</span>`:''}<br>${p.n}</figcaption></div>`).join('') +
+   `</figure><div class="toolbar-group"><button type="button" class="btn btn-sm" data-pan-prev>‹ Back</button> <button type="button" class="btn btn-sm btn-primary" data-pan-next>Next panel ›</button> <button type="button" class="btn btn-sm" data-stone-run>Replay</button></div></div>`;
+}
+function panGo(d) {
+  const box = document.querySelector('[data-stone]'); if (!box) return;
+  const n = Math.max(0, Math.min(4, (+box.dataset.pan||0) + d)); box.dataset.pan = n;
+  box.querySelectorAll('.pan').forEach(p => { p.hidden = (+p.dataset.panI !== n); });
+}
+function lakeScene() {
+  let sp=''; for(let i=0;i<14;i++){ sp+=`<circle class="lk-sp" cx="${150+(i*37)%230}" cy="${160+(i*23)%80}" r="2.2" fill="#fff" style="animation-delay:${(i%7)*0.4}s"/>`; }
+  return `<div class="dial-scene" data-lake data-lvl="0"><figure class="dial-fig"><svg viewBox="0 0 400 260" style="width:100%;max-height:300px"><defs><linearGradient id="lkw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4aa3d8"/><stop offset="1" stop-color="#1d5f9a"/></linearGradient></defs><rect width="400" height="260" rx="10" fill="#9fd0ee"/><circle cx="330" cy="46" r="24" fill="#fff3b0"/><rect x="0" y="110" width="400" height="30" fill="#2f6b45"/><rect x="0" y="140" width="130" height="120" fill="#d9c391"/><rect x="14" y="172" width="54" height="8" rx="2" fill="#7a5a36"/><rect x="18" y="180" width="6" height="16" fill="#5e4428"/><rect x="58" y="180" width="6" height="16" fill="#5e4428"/><g class="lk-me" style="transition:transform 1s ease"><circle cx="110" cy="132" r="11" fill="#e2b96e"/><rect x="102" y="143" width="16" height="34" rx="6" fill="#d9a35a"/></g><rect class="lk-w" x="130" y="150" width="270" height="110" fill="url(#lkw)" opacity="0.78"/><rect class="lk-w2" x="0" y="190" width="130" height="70" fill="url(#lkw)" opacity="0"/>${sp}</svg><figcaption><b class="lk-t">Level 0 · On the bench</b><br><span class="lk-n">The sun is warm. The lake is quiet. You are completely alone, and completely safe.</span></figcaption></figure><div class="toolbar-group"><button type="button" class="btn btn-sm" data-lake-up>Step back</button> <button type="button" class="btn btn-sm btn-primary" data-lake-down>Step into the water</button></div></div>`;
+}
+function lakeGo(d) {
+  const box = document.querySelector('[data-lake]'); if (!box) return;
+  const T=['On the bench','At the shore','Ankle-deep','Waist-deep','Floating in blue'];
+  const N=['The sun is warm. The lake is quiet. You are completely alone, and completely safe.','Warm sand under your feet. Light sparkles on the water.','Warm water around your ankles. Each breath out, a little heavier.','The water holds your weight. Every step sinks you deeper into calm.','Weightless, warm and blue. Rest here. You can step back to the shore whenever you like.'];
+  const n = Math.max(0, Math.min(4, (+box.dataset.lvl||0) + d)); box.dataset.lvl = n;
+  const x=[0,30,60,95,130][n], y=[0,10,20,30,42][n];
+  box.querySelector('.lk-me').style.transform = `translate(${x}px,${y}px)`;
+  box.querySelector('.lk-t').textContent = `Level ${n} · ${T[n]}`;
+  box.querySelector('.lk-n').textContent = N[n];
+}
+/* Candle: guided gaze timer */
+var candleTimer = null;
+const CANDLE_SEGS = [
+  {d:15, cd:true,  m:'Rest your gaze softly on the brightest point in the centre of the flame. No need to stare. Just let your eyes stay there.', cls:'flick'},
+  {d:6,  cd:false, m:'Close your eyes for a moment. Breathe in deeply, and as you breathe out, let all tension leave your eyelids.', cls:'closed'},
+  {d:10, cd:false, m:'Open your eyes and find the light again. With every breath out, your breathing grows calmer, and so the flame burns perfectly still.', cls:'steady'},
+  {d:30, cd:true,  m:'Hold your gaze once more. This is pure devotion (αφοσίωση) to one still point. Your eyelids grow heavier, the light brighter, everything around it warm and dark.', cls:'steady'},
+  {d:4,  cd:false, m:'3… 2… 1… SLEEP. Let your eyelids close.', cls:'closed'},
+  {d:8,  cd:false, m:'The light keeps burning inside you, warm, golden, unmoving. All distractions have gone out. Only this deep devotion to the moment.', cls:'closed'},
+  {d:3,  cd:false, m:'One… new energy flows back into your body.', cls:'rise'},
+  {d:3,  cd:false, m:'Two… feel your hands and feet.', cls:'rise'},
+  {d:3,  cd:false, m:'Three… take a deep, refreshing breath.', cls:'rise'},
+  {d:3,  cd:false, m:'Four… your eyes are ready to open.', cls:'rise'},
+  {d:4,  cd:false, m:'Five… eyes open. Fully awake, calm, clear and focused.', cls:'rise'}
+];
+function candleScene() {
+  return `<div class="dial-scene" data-candle><figure class="dial-fig"><svg viewBox="0 0 400 260" style="width:100%;max-height:300px"><rect width="400" height="260" rx="10" fill="#0b0f1d"/><rect x="185" y="150" width="30" height="90" rx="4" fill="#e9dfc7"/><rect x="198" y="136" width="4" height="16" fill="#3a2f22"/><g class="cd-flame flick"><ellipse cx="200" cy="108" rx="14" ry="30" fill="#f2b84a"/><ellipse cx="200" cy="116" rx="7" ry="18" fill="#fff3b0"/></g><rect class="cd-dark" width="400" height="260" rx="10" fill="#000" opacity="0"/></svg><figcaption><b class="cd-big">Ready</b><br><span class="cd-msg">Press start, then rest your gaze on the flame.</span></figcaption></figure><div class="toolbar-group"><button type="button" class="btn btn-sm btn-primary" data-candle-run>Start gaze timer</button> <button type="button" class="btn btn-sm" data-candle-stop>Stop</button></div></div>`;
+}
+function stopCandle() {
+  if (candleTimer) { clearInterval(candleTimer); candleTimer = null; }
+  const box = document.querySelector('[data-candle]'); if (!box) return;
+  box.querySelector('.cd-flame').setAttribute('class', 'cd-flame flick');
+  box.querySelector('.cd-dark').setAttribute('opacity', '0');
+  box.querySelector('.cd-big').textContent = 'Ready';
+  box.querySelector('.cd-msg').textContent = 'Press start, then rest your gaze on the flame.';
+}
+function runCandle() {
+  const box = document.querySelector('[data-candle]'); if (!box) return;
+  stopCandle();
+  let seg = 0, left = CANDLE_SEGS[0].d;
+  const show = () => {
+    const s = CANDLE_SEGS[seg];
+    box.querySelector('.cd-flame').setAttribute('class', 'cd-flame ' + (s.cls === 'rise' ? 'steady' : s.cls));
+    box.querySelector('.cd-dark').setAttribute('opacity', s.cls === 'closed' ? '0.85' : '0');
+    box.querySelector('.cd-big').textContent = s.cd ? String(left) : (seg >= 6 ? String(seg - 5) : '·');
+    box.querySelector('.cd-msg').textContent = s.m;
+  };
+  show();
+  candleTimer = setInterval(() => {
+    left--;
+    if (left <= 0) {
+      seg++;
+      if (seg >= CANDLE_SEGS.length) {
+        clearInterval(candleTimer); candleTimer = null;
+        box.querySelector('.cd-dark').setAttribute('opacity', '0');
+        box.querySelector('.cd-big').textContent = 'Awake';
+        return;
+      }
+      left = CANDLE_SEGS[seg].d;
+    }
+    show();
+  }, window.CANDLE_TICK || 1000);
+}
+
+/* Voice: near/far slider */
+var voiceTimer = null;
+function voiceScene() {
+  const wv = (amp,del,op) => { let d='M0 130'; for(let x=0;x<=400;x+=10){ d+=` L${x} ${130+Math.sin(x/32)*amp}`; } return `<path class="vc-w" d="${d}" fill="none" stroke="#8ea0c4" stroke-width="3" opacity="${op}" style="animation-delay:${del}s"/>`; };
+  return `<div class="dial-scene" data-voice data-lvl="0"><figure class="dial-fig"><svg viewBox="0 0 400 240" style="width:100%;max-height:280px"><rect width="400" height="240" rx="10" fill="#0f1a33"/><g class="vc-g">${wv(34,0,1)}${wv(22,.4,.7)}${wv(12,.8,.5)}</g></svg><figcaption><b class="vc-t">Voice near</b><br><span class="vc-n">Clear, direct, every word close to you.</span></figcaption></figure><div class="toolbar-group"><span class="dial-label">Near</span><input type="range" min="0" max="100" step="1" value="0" class="dial-range" aria-label="Voice near to far" data-voice-range><span class="dial-label">Far</span> <button type="button" class="btn btn-sm btn-primary" data-voice-run>Glide far and back</button></div></div>`;
+}
+function setVoice(v) {
+  const box = document.querySelector('[data-voice]'); if (!box) return;
+  box.dataset.lvl = v;
+  const g = box.querySelector('.vc-g');
+  g.style.opacity = String(1 - v/140);
+  g.style.filter = `blur(${(v/100*3).toFixed(1)}px)`;
+  g.style.transform = `scaleY(${(1 - v/160).toFixed(2)})`;
+  g.style.transformOrigin = '200px 130px';
+  box.querySelector('[data-voice-range]').value = v;
+  box.querySelector('.vc-t').textContent = v < 34 ? 'Voice near' : v < 67 ? 'Voice drifting' : 'Voice far';
+  box.querySelector('.vc-n').textContent = v < 34 ? 'Clear, direct, every word close to you.' : v < 67 ? 'My voice moves away, like a melody down a long hallway.' : 'Like an old radio in the next room: you only feel the sound, warm and rocking.';
+}
+function stopVoice() { if (voiceTimer) { clearInterval(voiceTimer); voiceTimer = null; } }
+function runVoice() {
+  stopVoice(); setVoice(0);
+  let v = 0, dir = 1;
+  voiceTimer = setInterval(() => {
+    v += dir * 2;
+    if (v >= 100) { v = 100; dir = -1; }
+    if (v <= 0 && dir < 0) { setVoice(0); stopVoice(); return; }
+    setVoice(v);
+  }, window.VOICE_TICK || 180);
+}
+
+/* Anchor: harbour scene */
+function anchorScene() {
+  return `<div class="dial-scene" data-anchor data-state="up"><figure class="dial-fig"><svg viewBox="0 0 400 270" style="width:100%;max-height:300px"><rect width="400" height="270" rx="10" fill="#bfe0f2"/><rect x="0" y="40" width="40" height="90" fill="#6b7a99"/><rect x="48" y="20" width="6" height="110" fill="#6b7a99"/><rect x="48" y="20" width="60" height="5" fill="#6b7a99"/><rect x="330" y="80" width="26" height="22" fill="#c85a4a"/><rect x="358" y="80" width="26" height="22" fill="#4a7fc8"/><rect x="344" y="58" width="26" height="22" fill="#d4a85c"/><rect y="130" width="400" height="140" fill="#2a6fa6"/><g class="an-ship bob"><path d="M110 122 L290 122 L268 156 L132 156 Z" fill="#2b3550"/><rect x="170" y="92" width="70" height="30" fill="#e9dfc7"/><rect x="190" y="72" width="20" height="20" fill="#c85a4a"/></g><g class="an-drop" style="transition:transform 2.4s ease-in"><line x1="200" y1="150" x2="200" y2="196" stroke="#2b3550" stroke-width="3" stroke-dasharray="6 3"/><g transform="translate(200,196)"><circle r="6" fill="none" stroke="#2b3550" stroke-width="3"/><line x1="0" y1="6" x2="0" y2="38" stroke="#2b3550" stroke-width="4"/><path d="M-18 24 Q-18 42 0 42 Q18 42 18 24" fill="none" stroke="#2b3550" stroke-width="4"/></g></g><rect y="236" width="400" height="34" fill="#c9b27a"/></svg><figcaption><b class="an-t">Under way</b><br><span class="an-n">The ship glides into a calm, sheltered harbour. The water is smooth as glass.</span></figcaption></figure><div class="toolbar-group"><button type="button" class="btn btn-sm btn-primary" data-anchor-drop>Drop Anchor</button> <button type="button" class="btn btn-sm" data-anchor-lift>Lift Anchor</button></div></div>`;
+}
+function setAnchor(down) {
+  const box = document.querySelector('[data-anchor]'); if (!box) return;
+  box.dataset.state = down ? 'down' : 'up';
+  box.querySelector('.an-drop').style.transform = down ? 'translateY(0)' : 'translateY(-60px)';
+  box.querySelector('.an-ship').setAttribute('class', 'an-ship ' + (down ? '' : 'bob'));
+  box.querySelector('.an-t').textContent = down ? 'Anchored' : 'Under way';
+  box.querySelector('.an-n').textContent = down
+    ? 'The anchor holds firmly in the sand. No current can carry you away. You are completely steady, safe and anchored.'
+    : 'The anchor is lifted. The ship moves again, and you are free, mobile and fully here. BACKFALL rests until the next agreed session.';
+}
+
+/* Crane: set the loads down */
+const CRANE_L = [
+  {n:'Noise', c:'#4a7fc8', up:[60,88], dn:[262,120]},
+  {n:'Haste', c:'#d4a85c', up:[115,88], dn:[317,120]},
+  {n:'Worries', c:'#c85a4a', up:[60,120], dn:[262,88]},
+  {n:'Duties', c:'#6b9a6b', up:[115,120], dn:[317,88]}
+];
+function craneScene() {
+  const boxes = CRANE_L.map((b,i)=>`<g class="cr-box" data-cb="${i}" style="transition:transform 1.3s ease-in-out"><rect x="${b.up[0]}" y="${b.up[1]}" width="50" height="30" rx="2" fill="${b.c}"/><text x="${b.up[0]+25}" y="${b.up[1]+19}" text-anchor="middle" font-size="10" fill="#fff">${b.n}</text></g>`).join('');
+  return `<div class="dial-scene" data-crane data-k="0"><figure class="dial-fig"><svg viewBox="0 0 400 250" style="width:100%;max-height:290px"><rect width="400" height="250" rx="10" fill="#bfe0f2"/><rect y="150" width="400" height="100" fill="#2a6fa6"/><rect x="240" y="150" width="160" height="100" fill="#8d8f98"/><path d="M40 150 L210 150 L192 188 L58 188 Z" fill="#2b3550"/><rect x="215" y="20" width="8" height="130" fill="#d4a85c"/><rect x="100" y="20" width="140" height="7" fill="#d4a85c"/>${boxes}</svg><figcaption><b class="cr-t">Everything on board</b><br><span class="cr-n">The ship is heavily loaded: noise, haste, worries, duties. The crane is ready.</span></figcaption></figure><div class="toolbar-group"><button type="button" class="btn btn-sm btn-primary" data-crane-down>Set one load down</button> <button type="button" class="btn btn-sm" data-crane-reset>Reload</button></div></div>`;
+}
+function setCrane(k) {
+  const box = document.querySelector('[data-crane]'); if (!box) return;
+  k = Math.max(0, Math.min(4, k)); box.dataset.k = k;
+  box.querySelectorAll('.cr-box').forEach(g => {
+    const i = +g.dataset.cb, b = CRANE_L[i];
+    g.style.transform = i < k ? `translate(${b.dn[0]-b.up[0]}px,${b.dn[1]-b.up[1]}px)` : 'translate(0,0)';
+  });
+  const T=['Everything on board','Noise is down','Haste is down','Worries are down','Fully unloaded'];
+  const N=['The ship is heavily loaded: noise, haste, worries, duties. The crane is ready.','The noise stands quiet on the quay. It waits there, and it is not yours to carry now.','Haste is down. Nothing needs to hurry. Breath slows.','Worries are down, set on solid ground. Shoulders grow heavy and soft.','The ship rides high and light. You may rest. Your loads are safe on the quay, and you can pick up whatever you want, whenever you want.'];
+  box.querySelector('.cr-t').textContent = T[k];
+  box.querySelector('.cr-n').textContent = N[k];
+}
+
+/* Lights: Christmas harbour */
+function lightsScene() {
+  let ls=''; for(let i=0;i<14;i++){ const x=30+i*26.5, y=70+Math.sin(i/13*Math.PI)*60; ls+=`<circle class="lt-l" data-lt="${i}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="7" fill="#3a4466"/>`; }
+  return `<div class="dial-scene" data-lights data-k="0"><figure class="dial-fig"><svg viewBox="0 0 400 250" style="width:100%;max-height:290px"><defs><linearGradient id="ltsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14203a"/><stop offset="1" stop-color="#3b4a7a"/></linearGradient></defs><rect width="400" height="250" rx="10" fill="url(#ltsky)"/><rect x="40" y="40" width="6" height="130" fill="#0a101d"/><rect x="40" y="40" width="130" height="5" fill="#0a101d"/><rect x="330" y="40" width="6" height="130" fill="#0a101d"/><rect x="230" y="40" width="106" height="5" fill="#0a101d"/><rect y="170" width="400" height="80" fill="#1b3a63"/><rect x="0" y="165" width="400" height="8" fill="#0a101d"/><path d="M130 165 L270 165 L252 195 L148 195 Z" fill="#0a101d"/>${ls}<text class="lt-x" x="200" y="230" text-anchor="middle" font-size="16" fill="#f2c96b" opacity="0">Merry Christmas</text></svg><figcaption><b class="lt-t">0 of 14 lights</b><br><span class="lt-n">The harbour waits in the dark of early morning. Light one for each day.</span></figcaption></figure><div class="toolbar-group"><button type="button" class="btn btn-sm btn-primary" data-lights-next>Light the next one</button> <button type="button" class="btn btn-sm" data-lights-reset>Start over</button></div></div>`;
+}
+function setLights(k) {
+  const box = document.querySelector('[data-lights]'); if (!box) return;
+  k = Math.max(0, Math.min(14, k)); box.dataset.k = k;
+  box.querySelectorAll('.lt-l').forEach(c => {
+    const on = +c.dataset.lt < k;
+    c.setAttribute('fill', on ? '#f2c96b' : '#3a4466');
+    c.style.filter = on ? 'drop-shadow(0 0 6px #f2c96b)' : 'none';
+  });
+  box.querySelector('.lt-x').setAttribute('opacity', k === 14 ? '1' : '0');
+  box.querySelector('.lt-t').textContent = `${k} of 14 lights`;
+  box.querySelector('.lt-n').textContent = k === 0 ? 'The harbour waits in the dark of early morning. Light one for each day.'
+    : k < 14 ? `Day ${k} glows. You carried it, and it stays lit.`
+    : 'All fourteen lights shine. You showed up for every day. Take your breath, your safeword and your own will with you.';
+}
+
+function railScene() {
+  const names=['At the rail','One step','Two steps','Three steps','Resting'];
+  let st=''; for(let i=0;i<5;i++){ st+=`<rect x="${30+i*70}" y="${70+i*28}" width="70" height="${170-(70+i*28)+60}" fill="${i%2?'#243664':'#1d2d52'}"/>`; }
+  return `<div class="dial-scene" data-rail data-lvl="0"><figure class="dial-fig"><svg viewBox="0 0 400 260" style="width:100%;max-height:300px"><rect width="400" height="260" rx="10" fill="#0f1a33"/>${st}<line x1="30" y1="50" x2="380" y2="190" stroke="#d4a85c" stroke-width="4"/><g class="rail-me" style="transition:transform .9s ease"><circle cx="65" cy="42" r="12" fill="#e2b96e"/><rect x="57" y="54" width="16" height="14" rx="5" fill="#8ea0c4"/></g></svg><figcaption><b class="rail-t">Level 0 · ${names[0]}</b><br><span class="rail-n">Your hand rests on the rail. You are safe, and you choose each step.</span></figcaption></figure><div class="toolbar-group"><button type="button" class="btn btn-sm" data-rail-up>Back up one step</button> <button type="button" class="btn btn-sm btn-primary" data-rail-down>One step deeper</button></div></div>`;
+}
+function railGo(d) {
+  const box = document.querySelector('[data-rail]'); if (!box) return;
+  const names=['At the rail','One step','Two steps','Three steps','Resting'];
+  const notes=['Your hand rests on the rail. You are safe, and you choose each step.','One step down. The rail is still under your hand.','Two steps. Breath slow, shoulders heavy.','Three steps. Sounds are soft, you are held.','You can rest here. The way back up is always open, and STOPNOW ends everything at once.'];
+  const n = Math.max(0, Math.min(4, (+box.dataset.lvl||0) + d)); box.dataset.lvl = n;
+  box.querySelector('.rail-me').style.transform = `translate(${n*70}px,${n*28}px)`;
+  box.querySelector('.rail-t').textContent = `Level ${n} · ${names[n]}`;
+  box.querySelector('.rail-n').textContent = notes[n];
+}
+function storyScene(stage) {
+  const sc = stage.story.scene;
+  return sc === 'window' ? windowScene() : sc === 'weight' ? weightScene() : sc === 'waves' ? waveScene() : sc === 'sock' ? sockScene() : sc === 'release' ? releaseScene() : sc === 'stone' ? stoneScene() : sc === 'rail' ? railScene() : sc === 'lake' ? lakeScene() : sc === 'candle' ? candleScene() : sc === 'voice' ? voiceScene() : sc === 'anchor' ? anchorScene() : sc === 'crane' ? craneScene() : sc === 'lights' ? lightsScene() : dialScene(stage);
+}
+function storyImages(story) {
+  if (!story.images || !story.images.length) return '';
+  return `<div class="story-imgs">${story.images.map(u => `<img src="${escapeHtml(u)}" alt="Brass rotary dial on navy blue" loading="lazy">`).join('')}</div>`;
+}
+
 function buildScriptHtml(dayObj) {
   const key = `${dayObj.day}|${scriptSize}|${fontMode}`;
   if (scriptHtmlCache.has(key)) return scriptHtmlCache.get(key);
@@ -1055,7 +1557,7 @@ function buildScriptHtml(dayObj) {
     const [num, name = ''] = stage.label.split(' · ');
     const paras = fmtText(stage.text).map(h => `<p class="script-prose ${sizeCls} ${fontCls}">${h}</p>`).join('');
     return `<section class="script-stage"><header class="stage-header"><span class="stage-num">${escapeHtml(num)}</span>` +
-      `<span class="stage-name">${escapeHtml(name)}<span class="gr"> (${escapeHtml(stage.gr)})</span></span></header>${paras}</section>`;
+      `<span class="stage-name">${escapeHtml(name)}<span class="gr"> (${escapeHtml(stage.gr)})</span></span></header>${stage.story ? storyScene(stage) : ''}${paras}${stage.story ? storyImages(stage.story) : ''}</section>`;
   }).join('');
   scriptHtmlCache.set(key, html);
   return html;
@@ -1206,14 +1708,14 @@ function patchTracker() {
   trackerEls.heroPct.classList.toggle('ready', p.complete);
   trackerEls.heroSub.textContent = p.complete
     ? `All ${CONFIG.TOTAL_DAYS} days logged · Ready for Tribute`
-    : `${p.sessions} of ${CONFIG.TOTAL_DAYS} days · ${p.checkpoints} of ${CONFIG.TOTAL_PILLARS} checkpoints`;
+    : `${p.sessions} of ${CONFIG.TOTAL_DAYS} days completed`;
 
   trackerEls.barOuter.setAttribute('aria-valuenow', String(p.sessionsPercent));
   trackerEls.barFill.style.width = `${p.sessionsPercent}%`;
   trackerEls.barFill.classList.toggle('complete', p.sessions === CONFIG.TOTAL_DAYS);
 
   trackerEls.fracLabel.textContent =
-    `${p.sessions} / ${CONFIG.TOTAL_DAYS} Sessions · ${p.checkpoints} / ${CONFIG.TOTAL_PILLARS} Checkpoints`;
+    `${p.sessions} / ${CONFIG.TOTAL_DAYS} Sessions`;
 
   if (cur) trackerEls.phaseStatus.textContent =
     `Viewing Day ${pad2(activeDay)} (${cur.dateLabel}) · ${cur.phase}`;
@@ -1223,10 +1725,9 @@ function patchTracker() {
     ? `Start with Day 01 (${PROTOCOL_DAYS[0].dateLabel})`
     : (p.sessions === CONFIG.TOTAL_DAYS ? 'All sessions logged' : `${CONFIG.TOTAL_DAYS - p.sessions} sessions remaining`);
 
-  trackerEls.mPillars.textContent = `${p.checkpoints} / ${CONFIG.TOTAL_PILLARS}`;
-  const curP = getDayPillarState(activeDay);
-  const curCount = PILLARS.reduce((n, it) => n + (curP[it.id] ? 1 : 0), 0);
-  trackerEls.mPillarsNote.textContent = `Day ${pad2(activeDay)}: ${curCount} / ${CONFIG.PILLARS_PER_DAY} active`;
+  const tod = Math.max(1, openDay());
+  trackerEls.mPillars.textContent = `Day ${pad2(tod)}`;
+  trackerEls.mPillarsNote.textContent = PROTOCOL_DAYS[tod - 1].title;
 
   trackerEls.mDepth.textContent = computeDepthCeiling();
   trackerEls.mDepthNote.textContent = appState.completedDays[CONFIG.TOTAL_DAYS]
@@ -1366,10 +1867,6 @@ function buildActiveDay() {
     well: document.getElementById('script-well'),
     topBtn: document.getElementById('top-complete-btn'),
     botBtn: document.getElementById('bottom-complete-btn'),
-    verifyLabel: document.getElementById('verify-day-label'),
-    pillarGrid: document.getElementById('pillar-grid'),
-    notesLabel: document.getElementById('notes-label'),
-    notesInput: document.getElementById('day-notes-input'),
     prevBtn: document.getElementById('btn-prev-day'),
     nextBtn: document.getElementById('btn-next-day')
   });
@@ -1381,36 +1878,8 @@ function buildActiveDay() {
   dayEls.builds.textContent = d.buildsOn;
   dayEls.setup.textContent = d.setup;
   dayEls.wc.textContent = `${countWordsInDay(d)} words`;
-  dayEls.verifyLabel.textContent = `Day ${pad2(d.day)} (${d.dateLabel}) Verification`;
-  dayEls.notesLabel.textContent = `Day ${pad2(d.day)} Anchor & Depth Observation (Optional)`;
 
-  // Pillar cards built once per day
-  const frag = document.createDocumentFragment();
-  PILLARS.forEach(p => {
-    const card = document.createElement('label');
-    card.className = 'pillar-card';
-    card.dataset.pillar = p.id;
 
-    const check = document.createElement('input');
-    check.type = 'checkbox';
-    check.className = 'custom-check';
-    check.dataset.action = 'toggle-pillar';
-    check.dataset.pillar = p.id;
-    check.setAttribute('aria-label', p.name);
-
-    const info = document.createElement('span');
-    info.className = 'pillar-info';
-    info.innerHTML =
-      `<span class="pillar-name">${escapeHtml(p.name)}</span>` +
-      `<span class="pillar-desc">${escapeHtml(p.desc)}</span>`;
-
-    card.append(check, info);
-    frag.appendChild(card);
-  });
-  dayEls.pillarGrid.replaceChildren(frag);
-
-  // Notes textarea value
-  dayEls.notesInput.value = appState.notes[d.day] || '';
 
   activeDayBuilt = activeDay;
   const artEl = document.getElementById('day-art');
@@ -1438,14 +1907,6 @@ function patchActiveDayState() {
     btn.className = cls;
   }
 
-  const pState = getDayPillarState(d.day);
-  for (const card of dayEls.pillarGrid.children) {
-    const id = card.dataset.pillar;
-    const checked = !!pState[id];
-    card.classList.toggle('checked', checked);
-    const cb = card.querySelector('input.custom-check');
-    if (cb && cb.checked !== checked) cb.checked = checked;
-  }
 
   // Script HTML — cached, so cheap
   const html = isOpen(d.day) ? buildScriptHtml(d) : `<p class="script-prose">Day ${pad2(d.day)} opens on ${escapeHtml(d.fullDate)}.</p>`;
@@ -1454,11 +1915,6 @@ function patchActiveDayState() {
     dayEls.well.dataset.hash = html;
   }
 
-  // Notes — only sync if user is NOT actively typing (avoid caret jump)
-  if (!runtime.noteDirty) {
-    const expected = appState.notes[d.day] || '';
-    if (dayEls.notesInput.value !== expected) dayEls.notesInput.value = expected;
-  }
 
   dayEls.prevBtn.disabled = activeDay <= 1;
   dayEls.nextBtn.disabled = activeDay >= CONFIG.TOTAL_DAYS || !isOpen(activeDay + 1);
@@ -1469,6 +1925,45 @@ function refreshAll() {
   patchTracker();
   patchRail();
   patchActiveDay();
+  updateClientNav();
+}
+
+/* Client quick navigation */
+function updateClientNav() {
+  const s = document.getElementById('cn-day'); if (!s) return;
+  s.innerHTML = PROTOCOL_DAYS.map(d => `<option value="${d.day}"${isOpen(d.day) ? '' : ' disabled'}${d.day === activeDay ? ' selected' : ''}>Day ${d.day} · ${escapeHtml(d.title)}${isOpen(d.day) ? '' : ' (locked)'}</option>`).join('');
+  document.getElementById('cn-prev').disabled = activeDay <= 1;
+  document.getElementById('cn-next').disabled = activeDay >= TOTAL || !isOpen(activeDay + 1);
+  const o = document.getElementById('fb-out-wrap'); if (o) o.hidden = true;
+  const st = document.getElementById('fb-status'); if (st) st.textContent = '';
+  const hn = document.getElementById('fb-hint'); if (hn) hn.textContent = '';
+}
+
+/* Feedback: builds a copyable message for Discord */
+function buildFeedback() {
+  const d = PROTOCOL_DAYS[activeDay - 1];
+  const val = id => (document.getElementById(id).value || '').trim();
+  const lines = [
+    `Daily Hypnosis · Day ${d.day} – ${d.title}`,
+    `Date: ${new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}`,
+    `Depth: ${val('fb-depth')}/10`,
+    `Feeling now: ${val('fb-feel')}`,
+    `Warm-up tests: ${document.getElementById('tests-sum').textContent || 'not done'}`,
+    `Wake-up: ${runtime.em || 0}/5 steps`,
+    `Safeword used: ${runtime.swDay === activeDay ? 'yes' : 'no'}`,
+    `Worked best: ${val('fb-best') || '-'}`,
+    `Change / uncomfortable: ${val('fb-change') || '-'}`
+  ];
+  document.getElementById('fb-out').value = lines.join('\n');
+  document.getElementById('fb-out-wrap').hidden = false;
+  document.getElementById('fb-status').textContent = '';
+  document.getElementById('fb-hint').textContent = (runtime.em || 0) < 5 ? 'Tip: finish the 5 wake-up steps before you send it.' : '';
+}
+function copyFeedback() {
+  const ta = document.getElementById('fb-out'), st = document.getElementById('fb-status');
+  const ok = () => { st.textContent = 'Copied. Paste it into Discord and send it to me.'; };
+  const fallback = () => { ta.focus(); ta.select(); try { document.execCommand('copy'); ok(); } catch (e) { st.textContent = 'Select the text and copy it manually.'; } };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(ta.value).then(ok, fallback); else fallback();
 }
 
 /* ============================================================
@@ -1479,6 +1974,9 @@ function isValidDay(n) {
 }
 
 function selectDay(dayNum) {
+  if (typeof stopDial === 'function') { stopDial(); stopLeaves(); stopWeight(); stopWave(); stopSock(); stopRel(); leafN = 0; }
+  if (typeof stopCandle === 'function') stopCandle();
+  if (typeof stopVoice === 'function') stopVoice();
   const n = Number(dayNum);
   if (!isValidDay(n)) return;
   if (!isOpen(n)) {
@@ -1578,7 +2076,7 @@ function toggleFontMode() {
 
 function toggleFocusMode() {
   focusMode = !focusMode;
-  document.getElementById('workspace-grid').classList.toggle('focus-mode', focusMode);
+  document.body.classList.toggle('focus-mode', focusMode);
   const btn = document.getElementById('btn-focus-mode');
   if (btn) {
     btn.textContent = focusMode ? 'Exit Focus' : 'Focus Mode';
@@ -1712,17 +2210,12 @@ function buildExportText() {
     `SUBSLAVEMANGR — ${CONFIG.TOTAL_DAYS}-DAY HYPNOSIS LOGBOOK (${PROTOCOL_DAYS[0].dateLabel.toUpperCase()} – ${PROTOCOL_DAYS[TOTAL - 1].dateLabel.toUpperCase()}, 2026)`,
     '======================================================================',
     `Completed Sessions: ${p.sessions} / ${CONFIG.TOTAL_DAYS}`,
-    `Protocol Checkpoints: ${p.checkpoints} / ${CONFIG.TOTAL_PILLARS}`,
     `Depth Ceiling: ${computeDepthCeiling()}`,
     ''
   ];
   PROTOCOL_DAYS.forEach(d => {
     const done = appState.completedDays[d.day] ? 'COMPLETED' : 'PENDING';
-    const pState = getDayPillarState(d.day);
-    const active = PILLARS.filter(p => !!pState[p.id]).map(p => p.name).join(', ');
     lines.push(`Day ${pad2(d.day)} (${d.fullDate}) — ${d.title} [${done}]`);
-    lines.push(`  Checkpoints: ${active || 'None checked'}`);
-    if (appState.notes[d.day]) lines.push(`  Notes: ${appState.notes[d.day].replace(/\n/g, ' ')}`);
     lines.push('');
   });
   return lines.join('\n');
@@ -1790,7 +2283,7 @@ function handleResetAll(btn) {
   }
   const fontBtn = document.getElementById('btn-font-mode');
   if (fontBtn) fontBtn.textContent = 'Serif';
-  applyPrefs(); renderConfirm(); renderTests();
+  applyPrefs(); renderTests();
 
   buildRail();
   buildActiveDay();
@@ -1833,7 +2326,7 @@ function bindEvents() {
   });
 
   // Filter row
-  document.getElementById('filter-row').addEventListener('click', e => {
+  (document.getElementById('filter-row') || document.createElement('div')).addEventListener('click', e => {
     const btn = e.target.closest('.filter-btn');
     if (btn) setRailFilter(btn.dataset.filter);
   });
@@ -1845,14 +2338,7 @@ function bindEvents() {
   document.getElementById('top-complete-btn').addEventListener('click', () => toggleDayComplete(activeDay));
   document.getElementById('bottom-complete-btn').addEventListener('click', () => toggleDayComplete(activeDay));
 
-  // Pillar grid (change delegation; label wraps the input so click works natively)
-  dayEls.pillarGrid.addEventListener('change', e => {
-    const cb = e.target.closest('input[data-action="toggle-pillar"]');
-    if (cb) togglePillar(activeDay, cb.dataset.pillar);
-  });
 
-  // Notes
-  dayEls.notesInput.addEventListener('input', e => onNoteInput(e.target.value));
 
   // Prev / Next
   dayEls.prevBtn.addEventListener('click', () => selectDay(activeDay - 1));
@@ -1864,6 +2350,12 @@ function bindEvents() {
   }
   document.getElementById('btn-font-mode').addEventListener('click', toggleFontMode);
   document.getElementById('btn-focus-mode').addEventListener('click', toggleFocusMode);
+  document.getElementById('cn-prev').addEventListener('click', () => selectDay(activeDay - 1));
+  document.getElementById('cn-next').addEventListener('click', () => selectDay(activeDay + 1));
+  document.getElementById('cn-day').addEventListener('change', e => selectDay(Number(e.target.value)));
+  document.getElementById('fb-depth').addEventListener('input', e => { document.getElementById('fb-depth-val').textContent = e.target.value; });
+  document.getElementById('fb-make').addEventListener('click', buildFeedback);
+  document.getElementById('fb-copy').addEventListener('click', copyFeedback);
   document.getElementById('btn-breath-guide').addEventListener('click', toggleBreathGuide);
 
   // Timer
@@ -1941,48 +2433,229 @@ function toggleCountdown() {
   }, 3000);
 }
 
-/* Warm-up tests */
-const testRun = {};
+/* Warm-up tests — guided: sentences light up one by one while the bar fills */
+const testRun = {}, testDone = {};
+function testSteps(i) {
+  return TESTS[i][2].replace(/\[\d\]/g, '').split(/(?<=[.…?!])\s+/).filter(Boolean);
+}
 function stopTest(i) { if (testRun[i]) { clearInterval(testRun[i]); delete testRun[i]; } }
 function stopAllTests() { Object.keys(testRun).forEach(stopTest); }
+function renderTestRes(i) {
+  const el = $('test-res-' + i); if (!el) return;
+  const v = appState.tests[i];
+  if (v === 'yes') el.innerHTML = '<span class="badge mint">✓ Experienced</span> <button type="button" class="btn btn-sm" data-test-res="' + i + ':clear">Reset</button>';
+  else if (v === 'no') el.innerHTML = '<span class="badge">Not this time</span> <button type="button" class="btn btn-sm" data-test-res="' + i + ':clear">Reset</button>';
+  else if (testDone[i]) el.innerHTML = '<span class="toolbar-label">Did you feel it?</span> <button type="button" class="btn btn-sm btn-primary" data-test-res="' + i + ':yes">Yes</button> <button type="button" class="btn btn-sm" data-test-res="' + i + ':no">Not this time</button>';
+  else el.innerHTML = '';
+  const n = Object.values(appState.tests).filter(x => x === 'yes').length;
+  $('tests-sum').textContent = `Experienced ${n} of ${TESTS.length} tests`;
+}
+function showTestText(i, upto, cur) {
+  $('test-live-' + i).innerHTML = testSteps(i).map((s, k) =>
+    `<p class="script-prose size-compact test-step${k <= upto ? ' on' : ''}${k === cur ? ' cur' : ''}">${fmtText(s)[0]}</p>`).join('');
+}
 function runTest(i) {
-  stopTest(i);
-  let left = TESTS[i][3];
-  const el = $('test-t-' + i);
-  el.textContent = left + 's';
+  if (testRun[i]) { stopTest(i); $('test-go-' + i).textContent = `Start test (${TESTS[i][3]}s)`; return; }
+  const total = TESTS[i][3], steps = testSteps(i).length;
+  let t = 0; testDone[i] = false;
+  delete appState.tests[i]; renderTestRes(i);
+  showTestText(i, 0, 0);
+  const fill = $('test-fill-' + i), cnt = $('test-t-' + i);
+  fill.style.transition = 'none'; fill.style.width = '0%'; void fill.offsetWidth; fill.style.transition = '';
+  $('test-go-' + i).textContent = 'Stop';
+  cnt.textContent = total + 's';
   testRun[i] = setInterval(() => {
-    left--;
-    el.textContent = left > 0 ? left + 's' : 'Done';
-    if (left <= 0) stopTest(i);
+    t++;
+    fill.style.width = Math.round(t / total * 100) + '%';
+    cnt.textContent = Math.max(0, total - t) + 's';
+    const k = Math.min(steps - 1, Math.floor(t / total * steps));
+    showTestText(i, k, k);
+    if (t >= total) {
+      stopTest(i); testDone[i] = true;
+      showTestText(i, steps, -1);
+      cnt.textContent = 'Done';
+      $('test-go-' + i).textContent = `Run again (${total}s)`;
+      renderTestRes(i);
+    }
   }, 1000);
 }
 function renderTests() {
   $('tests-body').innerHTML = TESTS.map((t, i) =>
     `<div class="test-card"><span class="coord-label">TEST ${i + 1}</span>` +
     `<h3 class="tracker-heading">${escapeHtml(t[0])}<span class="gr"> (${escapeHtml(t[1])})</span></h3>` +
-    `<p class="script-prose size-compact">${fmtText(t[2]).join(' ')}</p>` +
-    `<div class="toolbar-group"><button type="button" class="btn btn-sm" data-test-run="${i}">Run ${t[3]}s timer</button>` +
-    `<span class="toolbar-label" id="test-t-${i}">${t[3]}s</span>` +
-    `<label class="toolbar-label"><input type="checkbox" class="custom-check" data-test-ok="${i}" ${appState.tests[i] ? 'checked' : ''}> Experienced</label></div></div>`
+    `<div class="test-live" id="test-live-${i}"></div>` +
+    `<div class="test-bar"><div class="test-fill" id="test-fill-${i}"></div></div>` +
+    `<div class="toolbar-group"><button type="button" class="btn btn-sm btn-primary" id="test-go-${i}" data-test-run="${i}">Start test (${t[3]}s)</button>` +
+    `<span class="test-count" id="test-t-${i}">${t[3]}s</span><span id="test-res-${i}"></span></div></div>`
   ).join('');
+  TESTS.forEach((t, i) => { showTestText(i, testSteps(i).length, -1); renderTestRes(i); });
 }
 
-/* Consent check */
-function updateConfirmFb() {
-  const v = $('confirm-input').value.trim(), ok = v === CONFIRM;
-  appState.confirmed = ok;
-  const fb = $('confirm-fb');
-  fb.textContent = !v ? 'Not confirmed yet.' : (ok ? 'Confirmed: the exact protocol phrase matches.' : 'Almost — check the exact wording.');
-  fb.style.color = ok ? 'var(--positive)' : '';
+/* Story dial */
+let dialTimer = null;
+function stopDial() { if (dialTimer) { clearInterval(dialTimer); dialTimer = null; } const b = document.querySelector('[data-dial-run]'); if (b) b.textContent = 'Turn the dial down 10 → 3'; }
+function setDial(v) {
+  const box = document.querySelector('[data-dial]'); if (!box) return;
+  box.querySelector('.dial-ptr').style.transform = `rotate(${(v - 5) * 27}deg)`;
+  box.querySelector('.dial-val').textContent = v;
+  box.querySelector('.dial-state').innerHTML = v >= 8 ? 'Beta · busy mind <span class="gr">(Βήτα)</span>' : 'Alpha · calm <span class="gr">(Άλφα)</span>';
+  box.querySelector('[data-dial-range]').value = v;
 }
-function renderConfirm() {
-  $('confirm-phrase').textContent = CONFIRM;
-  $('confirm-input').value = appState.confirmText || '';
-  updateConfirmFb();
+function runDial() {
+  if (dialTimer) { stopDial(); return; }
+  let v = 10; setDial(v);
+  document.querySelector('[data-dial-run]').textContent = 'Stop';
+  dialTimer = setInterval(() => { v--; setDial(v); if (v <= 3) stopDial(); }, 3000);
+}
+
+/* Story window: drifting leaves */
+let leafAuto = null, leafN = 0;
+function releaseLeaf() {
+  const layer = document.querySelector('.leaf-layer'); if (!layer) return;
+  const ns = 'http://www.w3.org/2000/svg', p = document.createElementNS(ns, 'path');
+  p.setAttribute('d', 'M0 0 Q9 -11 18 0 Q9 11 0 0Z');
+  p.setAttribute('fill', ['#dfaa5b', '#52d19c', '#7cc4e8'][leafN % 3]);
+  p.setAttribute('class', 'leaf');
+  layer.appendChild(p);
+  setTimeout(() => p.remove(), 6200);
+  leafN++;
+  const c = document.querySelector('.leaf-count'); if (c) c.textContent = leafN;
+}
+function stopLeaves() {
+  if (leafAuto) { clearInterval(leafAuto); leafAuto = null; }
+  const b = document.querySelector('[data-leaf-auto]'); if (b) b.textContent = 'Let leaves drift';
+}
+function toggleLeaves() {
+  if (leafAuto) { stopLeaves(); return; }
+  releaseLeaf();
+  document.querySelector('[data-leaf-auto]').textContent = 'Stop';
+  leafAuto = setInterval(releaseLeaf, 2500);
+}
+
+/* Story weight: sandbags settle one by one */
+let weightTimer = null;
+function setWeight(n) {
+  document.querySelectorAll('[data-bag]').forEach((g, k) => { g.style.transform = k < n ? 'translateY(' + (172 - 0) + 'px)' : 'translateY(0)'; });
+  const c = document.querySelector('.weight-count'); if (c) c.textContent = n;
+}
+function stopWeight() {
+  if (weightTimer) { clearInterval(weightTimer); weightTimer = null; }
+  const b = document.querySelector('[data-weight-run]'); if (b) b.textContent = 'Let the weight settle';
+}
+function runWeight() {
+  if (weightTimer) { stopWeight(); return; }
+  let n = 0; setWeight(0);
+  document.querySelector('[data-weight-run]').textContent = 'Stop';
+  weightTimer = setInterval(() => { n++; setWeight(n); if (n >= 5) stopWeight(); }, 2500);
+}
+
+/* Story waves: Beta -> Alpha -> Theta */
+let waveTimer = null;
+function setWave(k) {
+  const w = WAVES[k], box = document.querySelector('[data-wave]'); if (!box) return;
+  const p = box.querySelector('.wave-path'); p.setAttribute('d', wavePath(w.cycles, w.amp)); p.setAttribute('stroke', w.col);
+  box.querySelector('.wave-name').textContent = w.name + ' · ' + w.hz;
+  box.querySelector('.wave-note').innerHTML = w.note + ' <span class="gr">(' + w.gr + ')</span>';
+}
+function stopWave() {
+  if (waveTimer) { clearInterval(waveTimer); waveTimer = null; }
+  const b = document.querySelector('[data-wave-run]'); if (b) b.textContent = 'Slow the waves';
+}
+function runWave() {
+  if (waveTimer) { stopWave(); return; }
+  let k = 0; setWave(0);
+  document.querySelector('[data-wave-run]').textContent = 'Stop';
+  waveTimer = setInterval(() => { k++; setWave(k); if (k >= 2) stopWave(); }, 4000);
+}
+
+/* Story sock anchor: 90-second protocol (10 + 30 + 20 + 30) */
+let sockTimer = null;
+function sockReset() {
+  const box = document.querySelector('[data-sock]'); if (!box) return;
+  box.querySelectorAll('[data-sock-step]').forEach(li => li.className = '');
+  const o = box.querySelector('.sock-orb'); o.style.transition = 'transform 1s'; o.style.transform = 'scale(0.8)';
+  const s = box.querySelector('.sock-shape'); s.style.transition = 'none'; s.style.transform = 'translateX(-60px)'; s.style.opacity = '0';
+  box.querySelector('.sock-time').textContent = '90s';
+  box.querySelector('.sock-cap').textContent = 'Ready — about ninety seconds';
+}
+function stopSock() {
+  if (sockTimer) { clearInterval(sockTimer); sockTimer = null; }
+  const b = document.querySelector('[data-sock-run]'); if (b) b.textContent = 'Start the 90-second protocol';
+}
+function runSock() {
+  if (sockTimer) { stopSock(); sockReset(); return; }
+  const box = document.querySelector('[data-sock]'); sockReset();
+  document.querySelector('[data-sock-run]').textContent = 'Stop';
+  const bounds = [10, 40, 60, 90]; let t = 0, last = -1;
+  const orb = box.querySelector('.sock-orb'), sock = box.querySelector('.sock-shape');
+  const tick = () => {
+    const step = bounds.findIndex(b => t < b);
+    box.querySelector('.sock-time').textContent = Math.max(0, 90 - t) + 's';
+    if (step !== last) {
+      last = step;
+      box.querySelectorAll('[data-sock-step]').forEach((li, k) => li.className = k < step ? 'done' : (k === step ? 'cur' : ''));
+      box.querySelector('.sock-cap').textContent = step < 0 ? 'Done' : SOCK_STEPS[step][0];
+      if (step === 2) { sock.style.transition = 'transform 20s linear, opacity 1s'; sock.style.opacity = '1'; sock.style.transform = 'translateX(70px)'; }
+    }
+    if (step === 1) {                               // 4 s in, 6 s out
+      const ph = (t - 10) % 10;
+      if (ph === 0) { orb.style.transition = 'transform 4s ease-in-out'; orb.style.transform = 'scale(1.5)'; }
+      if (ph === 4) { orb.style.transition = 'transform 6s ease-in-out'; orb.style.transform = 'scale(0.8)'; }
+    }
+    if (t >= 90) {
+      stopSock();
+      box.querySelectorAll('[data-sock-step]').forEach((li, k) => li.className = k < 4 ? 'done' : 'cur');
+      box.querySelector('.sock-cap').textContent = SOCK_STEPS[4][1];
+      return;
+    }
+    t++;
+  };
+  tick(); sockTimer = setInterval(tick, 1000);
+}
+
+/* Story release: jaw, shoulders, hands */
+let relTimer = null;
+function setRel(k, on) {
+  const t = document.querySelector('[data-rel="' + k + '"]'); if (!t) return;
+  t.classList.toggle('on', on);
+  t.querySelector('.rel-state').textContent = on ? 'released' : 'tense';
+  const c = document.querySelector('.rel-count');
+  if (c) c.textContent = document.querySelectorAll('[data-rel].on').length;
+}
+function stopRel() {
+  if (relTimer) { clearInterval(relTimer); relTimer = null; }
+  const b = document.querySelector('[data-rel-run]'); if (b) b.textContent = 'Guide me, one stone at a time';
+}
+function runRel() {
+  if (relTimer) { stopRel(); return; }
+  [0, 1, 2].forEach(k => setRel(k, false));
+  document.querySelector('[data-rel-run]').textContent = 'Stop';
+  let k = 0; setRel(0, true);
+  relTimer = setInterval(() => { k++; if (k > 2) { stopRel(); return; } setRel(k, true); }, 4000);
+}
+
+/* Story stone: replay the animation */
+function replayStone() {
+  const box = document.querySelector('[data-stone]'); if (!box) return;
+  box.dataset.pan = 3; box.querySelectorAll('.pan').forEach(p => { p.hidden = (+p.dataset.panI !== 3); });
+  const els = box.querySelectorAll('.st-lower,.st-fist,.st-open');
+  els.forEach(e => { e.style.animation = 'none'; });
+  void box.offsetWidth;
+  els.forEach(e => { e.style.animation = ''; });
 }
 
 /* Safeword */
 function triggerSafeword() {
+  runtime.swDay = activeDay;
+  try { setLights(0); } catch (e) {}
+  try { setCrane(0); } catch (e) {}
+  try { setAnchor(false); } catch (e) {}
+  try { stopVoice(); setVoice(0); } catch (e) {}
+  try { stopCandle(); } catch (e) {}
+  try { const l = document.querySelector('[data-lake]'); if (l) lakeGo(-(+l.dataset.lvl||0)); } catch (e) {}
+  try { const r = document.querySelector('[data-rail]'); if (r) railGo(-(+r.dataset.lvl||0)); } catch (e) {}
+  stopRel();
+  stopDial(); stopLeaves(); stopWeight(); stopWave(); stopSock();
   if (runtime.breathActive) toggleBreathGuide();
   stopBreath(); stopTimer(); stopCountdown(); stopAllTests();
   $('sw-overlay').classList.add('on');
@@ -2014,19 +2687,46 @@ function bindExtras() {
     applyPrefs(); persistState('Sound updated');
   });
   $('btn-countdown').addEventListener('click', toggleCountdown);
+  $('script-well').addEventListener('click', e => {
+    if (e.target.closest('[data-dial-run]')) runDial();
+    if (e.target.closest('[data-leaf-one]')) releaseLeaf();
+    if (e.target.closest('[data-leaf-auto]')) toggleLeaves();
+    if (e.target.closest('[data-weight-run]')) runWeight();
+    if (e.target.closest('[data-wave-run]')) runWave();
+    if (e.target.closest('[data-sock-run]')) runSock();
+    if (e.target.closest('[data-rel-run]')) runRel();
+    if (e.target.closest('[data-stone-run]')) replayStone();
+    if (e.target.closest('[data-pan-next]')) panGo(1);
+    if (e.target.closest('[data-pan-prev]')) panGo(-1);
+    if (e.target.closest('[data-rail-down]')) railGo(1);
+    if (e.target.closest('[data-rail-up]')) railGo(-1);
+    if (e.target.closest('[data-lake-down]')) lakeGo(1);
+    if (e.target.closest('[data-lake-up]')) lakeGo(-1);
+    if (e.target.closest('[data-candle-run]')) runCandle();
+    if (e.target.closest('[data-candle-stop]')) stopCandle();
+    if (e.target.closest('[data-voice-run]')) runVoice();
+    if (e.target.closest('[data-anchor-drop]')) setAnchor(true);
+    if (e.target.closest('[data-anchor-lift]')) setAnchor(false);
+    if (e.target.closest('[data-crane-down]')) { const c = document.querySelector('[data-crane]'); if (c) setCrane((+c.dataset.k||0) + 1); }
+    if (e.target.closest('[data-crane-reset]')) setCrane(0);
+    if (e.target.closest('[data-lights-next]')) { const c = document.querySelector('[data-lights]'); if (c) setLights((+c.dataset.k||0) + 1); }
+    if (e.target.closest('[data-lights-reset]')) setLights(0);
+    const rt = e.target.closest('[data-rel]');
+    if (rt) { stopRel(); setRel(Number(rt.dataset.rel), !rt.classList.contains('on')); }
+  });
+  $('script-well').addEventListener('input', e => { if (e.target.matches('[data-voice-range]')) { stopVoice(); setVoice(Number(e.target.value)); } if (e.target.matches('[data-dial-range]')) { stopDial(); setDial(Number(e.target.value)); } });
   $('btn-em-next').addEventListener('click', () => { if (runtime.em < 5) { runtime.em++; renderEmergence(); } });
   $('btn-em-reset').addEventListener('click', () => { runtime.em = 0; renderEmergence(); });
   $('tests-body').addEventListener('click', e => {
     const b = e.target.closest('[data-test-run]');
-    if (b) runTest(Number(b.dataset.testRun));
+    if (b) { runTest(Number(b.dataset.testRun)); return; }
+    const r = e.target.closest('[data-test-res]');
+    if (r) {
+      const [i, v] = r.dataset.testRes.split(':');
+      if (v === 'clear') { delete appState.tests[i]; testDone[i] = false; } else appState.tests[i] = v;
+      renderTestRes(Number(i)); persistState('Test noted');
+    }
   });
-  $('tests-body').addEventListener('change', e => {
-    const c = e.target.closest('[data-test-ok]');
-    if (c) { appState.tests[c.dataset.testOk] = c.checked; persistState('Test noted'); }
-  });
-  $('confirm-input').addEventListener('input', e => { appState.confirmText = e.target.value; updateConfirmFb(); persistState('Saved'); });
-  $('btn-confirm-fill').addEventListener('click', () => { $('confirm-input').value = CONFIRM; appState.confirmText = CONFIRM; updateConfirmFb(); persistState('Saved'); });
-  $('btn-confirm-clear').addEventListener('click', () => { $('confirm-input').value = ''; appState.confirmText = ''; updateConfirmFb(); persistState('Saved'); });
 }
 
 function setStaticTexts() {
@@ -2034,7 +2734,7 @@ function setStaticTexts() {
   $('hero-date-coord').textContent = `DAY 01 – DAY ${pad2(TOTAL)} · ${rng.toUpperCase()} 2026`;
   $('hero-badge').textContent = `${TOTAL}-Day Self-Reading`;
   $('rail-title').textContent = `Protocol Schedule (${rng})`;
-  document.querySelector('[data-filter="all"]').textContent = `All (${TOTAL})`;
+  { const fa = document.querySelector('[data-filter="all"]'); if (fa) fa.textContent = `All (${TOTAL})`; }
   $('foot-text').textContent = `Subslavemangr ${TOTAL}-Day Hypnosis Logbook · ${rng}, 2026`;
   const ph = [['Phase I', 1, 4, 'Arrival & Emptiness'], ['Phase II', 5, 10, 'Depth & Trust'], ['Phase III', 11, TOTAL - 1, 'Anchor & Surrender'], ['Phase IV', TOTAL, TOTAL, 'Tribute (Αφιέρωμα)']];
   $('phase-legend').innerHTML = ph.map(p => {
@@ -2083,8 +2783,6 @@ async function initApp() {
       pillarChecks: saved.pillarChecks && typeof saved.pillarChecks === 'object' ? saved.pillarChecks : {},
       notes: saved.notes && typeof saved.notes === 'object' ? saved.notes : {},
       tests: saved.tests && typeof saved.tests === 'object' ? saved.tests : {},
-      confirmed: !!saved.confirmed,
-      confirmText: typeof saved.confirmText === 'string' ? saved.confirmText : '',
       prefs: saved.prefs && typeof saved.prefs === 'object'
         ? { ...d.prefs, ...saved.prefs }
         : { ...d.prefs }
@@ -2109,7 +2807,6 @@ async function initApp() {
   bindEvents();
   bindExtras();
   applyPrefs();
-  renderConfirm();
   renderTests();
   renderEmergence();
   setStaticTexts();
