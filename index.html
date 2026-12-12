@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NL(L)P Lockdown Protocol &amp; 15-Day Journey</title>
+  <style>
+    *, *:before, *:after {
+      box-sizing: border-box !important;
+    }
+    body {
+      background-color: #0b0f19;
+      color: #e2e8f0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.8;
+      padding: 2rem 1rem;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+    }
+    .lockdown-wrapper {
+      background-color: #161f30;
+      color: #e2e8f0;
+      padding: 2.5rem;
+      border-radius: 12px;
+      border: 1px solid #334155;
+      max-width: 820px;
+      width: 100%;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+    h1.main-title {
+      color: #f8fafc;
+      font-size: 1.9rem;
+      margin-top: 0;
+      border-bottom: 2px solid #38bdf8;
+      padding-bottom: 0.5rem;
+      text-align: center;
+      letter-spacing: 1px;
+    }
+    h2.sub-title {
+      color: #f8fafc;
+      font-size: 1.4rem;
+      margin-top: 2.5rem;
+      border-left: 4px solid #38bdf8;
+      padding-left: 0.75rem;
+    }
+    p {
+      margin-bottom: 1.25rem;
+      font-size: 1.05rem;
+      color: #e2e8f0;
+    }
+    .greek-term {
+      color: #7dd3fc;
+      font-weight: 600;
+    }
+    .intro-box {
+      background: rgba(56, 189, 248, 0.08);
+      border-left: 4px solid #38bdf8;
+      padding: 1.25rem;
+      border-radius: 6px;
+      margin: 1.5rem 0;
+      font-size: 1.1rem;
+      color: #e2e8f0;
+    }
+    
+    /* Glossary Grid */
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    .glossary-card {
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 1rem;
+    }
+    .glossary-card h3 {
+      margin: 0 0 0.5rem 0;
+      color: #38bdf8;
+      font-size: 1.1rem;
+    }
+    .glossary-card p {
+      font-size: 0.95rem;
+      margin: 0;
+      color: #94a3b8;
+    }
+
+    /* Day Protocol Cards */
+    .day-card {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      margin-bottom: 1.25rem;
+      padding: 1.25rem;
+    }
+    .day-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #1e293b;
+      padding-bottom: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+    .day-title {
+      color: #38bdf8;
+      font-weight: bold;
+      font-size: 1.15rem;
+    }
+    .day-duration {
+      background: rgba(56, 189, 248, 0.15);
+      color: #7dd3fc;
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .stage-list {
+      margin: 0.5rem 0 1rem 0;
+      padding-left: 1.2rem;
+      font-size: 0.95rem;
+    }
+    .stage-list li {
+      margin-bottom: 0.4rem;
+    }
+    .confirmation-box {
+      background: #1e293b;
+      border-radius: 6px;
+      padding: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .confirmation-box input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: #38bdf8;
+      cursor: pointer;
+    }
+    .confirmation-text {
+      font-size: 0.95rem;
+      font-style: italic;
+      color: #cbd5e1;
+    }
+
+    /* Progress Bar */
+    .progress-container {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 1rem;
+      margin-bottom: 2rem;
+      text-align: center;
+    }
+    .progress-bar-bg {
+      background: #1e293b;
+      height: 12px;
+      border-radius: 6px;
+      overflow: hidden;
+      margin-top: 0.5rem;
+    }
+    .progress-bar-fill {
+      background: linear-gradient(90deg, #38bdf8, #818cf8);
+      height: 100%;
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="lockdown-wrapper" lang="en">
+    <h1 class="main-title">NL(L)P Lockdown Protocol</h1>
+
+    <div class="intro-box">
+      Fixate your eyes on a single point directly ahead of you and take a slow, deep breath in. Hold it for just a moment... and as you exhale, close your eyes now and simply drop.
+    </div>
+
+    <p>Feel trance and deep sleep (<span class="greek-term">Hypnos / Ὕπνος</span>) gently envelope your mind, causing your eyelids to become heavy and immovable while all external stimuli fade away completely. Your entire physical body (<span class="greek-term">Soma / Σῶμα</span>) yields to this pleasant density; all tension and mental energy drain away from your head, streaming down into your arms, your legs, and your chest as your body sinks heavily, warmly, and completely relaxed.</p>
+
+    <p>In this quiet stillness, your analytical intellect (<span class="greek-term">Nous / Νοῦς</span>) becomes entirely quiet, cool, and silent. All burning questions, thoughts, and internal monologues dissolve effortlessly. At the gentle shore of oblivion (<span class="greek-term">Lethe / Λήθη</span>), the river of forgetting washes away every doubt, every second-guessing, and every distraction without a trace.</p>
+
+    <p>You sink deep into unwavering stillness (<span class="greek-term">Stasis / Στάσις</span>) — an absolute, profound inner quiet far beneath the surface of normal consciousness. Out of this total silence emerges your receptive readiness for automatic movement and execution (<span class="greek-term">Kinesis / Κίνησις</span>): you follow every instruction and individual command directly, smoothly, and without analytical delay. Your mind is completely clear, deeply anchored, and ready.</p>
+
+    <!-- Expanded Greek Glossary -->
+    <h2 class="sub-title">Trance Anchor Glossary</h2>
+    <div class="glossary-grid">
+      <div class="glossary-card">
+        <h3>Hypnos (Ὕπνος)</h3>
+        <p>The trance gateway. Deep, sleep-like physical relaxation and effortless eye-lock.</p>
+      </div>
+      <div class="glossary-card">
+        <h3>Soma (Σῶμα)</h3>
+        <p>Physical body density. Draining mental noise into warm muscle relaxation.</p>
+      </div>
+      <div class="glossary-card">
+        <h3>Nous (Νοῦς)</h3>
+        <p>Analytical mind. "HEAD EMPTY" state stripping away all internal dialogue.</p>
+      </div>
+      <div class="glossary-card">
+        <h3>Lethe (Λήθη)</h3>
+        <p>River of oblivion. Dissolving doubts, distractions, and analytical checking.</p>
+      </div>
+      <div class="glossary-card">
+        <h3>Stasis (Στάσις)</h3>
+        <p>Sub-zero stillness (-1 to -5). Absolute inner calm beneath consciousness.</p>
+      </div>
+      <div class="glossary-card">
+        <h3>Kinesis (Κίνησις)</h3>
+        <p>Automatic execution. Instant, smooth compliance with individual commands.</p>
+      </div>
+    </div>
+
+    <!-- Progress Bar Tracker -->
+    <h2 class="sub-title">15-Day Journey Progress Tracker</h2>
+    <div class="progress-container">
+      <span id="progress-text">0 of 15 Days Completed (0%)</span>
+      <div class="progress-bar-bg">
+        <div id="progress-bar" class="progress-bar-fill"></div>
+      </div>
+    </div>
+
+    <!-- 15 Days Protocol Cards -->
+    <div id="days-container">
+      
+      <!-- Day 1 -->
+      <div class="day-card">
+        <div class="day-header">
+          <span class="day-title">Day 1: Dec 11 – The Spark of Focus</span>
+          <span class="day-duration">15 Minutes</span>
+        </div>
+        <ul class="stage-list">
+          <li><strong>0:00–3:00 (Induction):</strong> Eye fixation on a single point, slow deep breath, smooth drop.</li>
+          <li><strong>3:00–8:00 (Deepening):</strong> Eyelids locking shut, draining forehead tension into cheeks.</li>
+          <li><strong>8:00–13:00 (Core Theme):</strong> Calm steady focus; entering hypnosis becomes safe and natural.</li>
+          <li><strong>13:00–15:00 (Egress):</strong> Re-awakening 1 to 5, bright and refreshed.</li>
+        </ul>
+        <div class="confirmation-box">
+          <input type="checkbox" id="day1" class="day-check">
+          <label for="day1" class="confirmation-text">"Day 1 Complete: I dedicated 15 minutes to sharp focus and deep eye relaxation."</label>
+        </div>
+      </div>
+
+      <!-- Day 2 -->
+      <div class="day-card">
+        <div class="day-header">
+          <span class="day-title">Day 2: Dec 12 – Breathing in Harmony</span>
+          <span class="day-duration">15 Minutes</span>
+        </div>
+        <ul class="stage-list">
+          <li><strong>0:00–3:00 (Induction):</strong> Pace, Pace, Lead rhythm matching natural breath cycles.</li>
+          <li><strong>3:00–8:00 (Deepening):</strong> Slowing thoughts down at the quiet space beneath each exhale.</li>
+          <li><strong>8:00–13:00 (Core Theme):</strong> Breathing and suggestions flow in complete harmony.</li>
+          <li><strong>13:00–15:00 (Egress):</strong> Counting 1 to 5, returning alert and grounded.</li>
+        </ul>
+        <div class="confirmation-box">
+          <input type="checkbox" id="day2" class="day-check">
+          <label for="day2" class="confirmation-text">"Day 2 Complete: 15 minutes of calm, perfectly harmonized breathing."</label>
+        </div>
+      </div>
+
+      <!-- Day 3 -->
+      <div class="day-card">
+        <div class="day-header">
+          <span class="day-title">Day 3: Dec 13 – Clearing Cognitive Noise</span>
+          <span class="day-duration">15 Minutes</span>
+        </div>
+        <ul class="stage-list">
+          <li><strong>0:00–3:00 (Induction):</strong> Pooling heavy mental noise and busy thoughts into liquid.</li>
+          <li><strong>3:00–8:00 (Deepening):</strong> Draining mental noise down through shoulders, leaving head light.</li>
+          <li><strong>8:00–13:00 (Core Theme):</strong> HEAD EMPTY (Nous / Νοῦς). All inner dialogue stops.</li>
+          <li><strong>13:00–15:00 (Egress):</strong> Waking up refreshed with total mental clarity.</li>
+        </ul>
+        <div class="confirmation-box">
+          <input type="checkbox" id="day3" class="day-check">
+          <label for="day3" class="confirmation-text">"Day 3 Complete: 15 minutes of Head Empty stillness."</label>
+        </div>
+      </div>
+
+      <!-- Day 4 -->
+      <div class="day-card">
+        <div class="day-header">
+          <span class="day-title">Day 4: Dec 14 – Fractionation Loop</span>
+          <span class="day-duration">15 Minutes</span>
+        </div>
+        <ul class="stage-list">
+          <li><strong>0:00–3:00 (Induction):</strong> Smooth initial drop into rest.</li>
+          <li><strong>3:00–8:00 (Deepening):</strong> 3 Drop &amp; Lift fractionation cycles (OPEN / DROP).</li>
+          <li><strong>8:00–13:00 (Core Theme):</strong> Exhausting analytical resistance; each drop goes 10x deeper.</li>
+          <li><strong>13:00–15:00 (Egress):</strong> Counting 1 to 5, returning light and deeply relaxed.</li>
+        </ul>
+        <div class="confirmation-box">
+          <input type="checkbox" id="day4" class="day-check">
+          <label for="day4" class="confirmation-text">"Day 4 Complete: 15 minutes of fractionation dropping me ten times deeper."</label>
+        </div>
+      </div>
+
+      <!-- Day 5 -->
+      <div class="day-card">
+        <div class="day-header">
+          <span class="day-title">Day 5: Dec 15 – Somatic Energy Shift</span>
+          <span class="day-duration">15 Minutes</span>
+        </div>
+        <ul class="stage-list">
+          <li><strong>0:00–3:00 (Induction):</strong> Settling in, slowing breath rhythm.</li>
+          <li><strong>3:00–8:00 (Deepening):</strong> Draining brain energy into chest, arms, and thighs (Soma / Σῶμα).</li>
+          <li><strong>8:00–13:00 (Core Theme):</strong> Muscles grow dense, heavy, and warm; head stays light and cool.</li>
+          <li><strong>13:00–15:00 (Egress):</strong> Waking up with a light head and strong physical energy.</li>
+        </ul>
+        <div class="confirmation-box">
+          <input type="checkbox" id="day5" class="day-check">
+          <label for="day5" class="confirmation-text">"Day 5 Complete: 15 minutes of mind-to-muscle relaxation."</label>
+        </div>
+      </div>
+
+      <!-- Day 6 -->
+      <div class="day-card">
+        <div class="day-header">
+          <span class="day-title">Day 6: Dec 16 – VAKOG Triad Exploration</span>
+          <span class="day-duration">15 Minutes</span>
+        </div>
+        <ul class="stage-list">
+          <li><strong>0:00–3:00 (Induction):</strong> Entering inner sensory space.</li>
+          <li><strong>3:00–8:00 (Deepening):</strong> Visual space behind eyes, Auditory voice tone, Kinesthetic warmth.</li>
+          <li><strong>8:00–13:00 (Core Theme):</strong> Weaving all three senses into total hypnotic absorption.</li>
+          <li><strong>13:00–15:00 (Egress):</strong> Waking up with clear sight, sharp hearing, and warm harmony.</li>
+        </ul>
+        <div class="confirmation-box">
+          <input type="checkbox" id="day6" class="day-check">
+          <label for="day6" class="confirmation-text">"Day 6 Complete: 15 minutes of total sensory harmony."</label>
+        </div>
+      </div>
+
+      <!-- Day 7 -->
+      <div class="day-card">
+        <div class="day-header">
+          <span class="day-title">Day 7: Dec 17 – Rule of Three Flow</span>
+          <span class="day-duration">15 Minutes</span>
+        </div>
+        <ul class="stage-list">
+          <li><strong>0:00–3:00 (Induction):</strong> Focus eyes, deep breath, dropping under.</li>
+          <li><strong>3:00–8:00 (Deepening):</strong> Progressive Listing x3 rhythm (Try, Wait, Allow).</li>
+          <li><strong>8:00–13:00 (Core Theme):</strong> Brain feels refreshed, cool, and silent. Mind listens, yields, lets go.</li>
+          <li><strong>13:00–15:00 (Egress):</strong> Eyes open, fully clear and alert.</li>
+        </ul>
+        <div class="confirmation-box">
+          <input type="checkbox" id="day7" class="day-check">
+          <label for="day7" class="confirmation-text">"Day 7 Complete: 15 minutes of three-part hypnotic flow."</label>
+        </div>
+      </div>
+
+      <!-- Day 8 -->
+      <div class="day-card">
+        <div class="day-header">
+          <span class="day-title">Day 8: Dec 18 – Receptive Trust &amp; Rapport</span>
+          <span class="day-duration">15 Minutes</span>
+        </div>
+        <ul class="stage-list">
+          <li><strong>0:00–3:00 (Induction):</strong> Eyelids comfortably closed, smooth breathing.</li>
+          <li><strong>3:00–8:00 (Deepening):</strong> Building primal trust with every shared exhale.</li>
+          <li><strong>8:00–13:00 (Core Theme):</strong> Yielding smoothly and safely to every authorized suggestion.</li>
+          <li><strong>13:00–15:00 (Egress):</strong> Waking up with deep trust and joyful alignment.</li>
+        </ul>
+        <div class="confirmation-box">
+          <input type="checkbox" id="day8" class="day-check">
+          <label for="day8" class="confirmation-text">"Day 8 Complete: 15 minutes of deep trust and partner rapport."</label>
+        </div>
+      </div>
+
+      <!-- Day 9 -->
+      <div class="day-card">
+        <div class="day-header">
+          <span class="day-title">Day 9: Dec 19 – Sub-Zero Depth Exploration</span>
+          <span class="day-duration">15 Minutes</span>
+        </div>
+        <ul class="stage-list">
+          <li><strong>0:00–3:00 (Induction):</strong> Dropping quickly into relaxation.</li>
+          <li><strong>3:00–8:00 (Deepening):</strong> Stepping past zero into sub-zero depth (Stasis / Στάσις).</li>
+          <li><strong>8:00–13:00 (Core Theme):</strong> Minus 1... Minus 2... Minus 3... weightless, silent, still.</li>
+          <li><strong>13:00–15:00 (Egress):</strong> Rising smoothly back into bright awareness.</li>
+        </ul>
+        <div class="confirmation-box">
+          <input type="checkbox" id="day9" class="day-check">
+          <label for="day9" class="confirmation-text">"Day 9 Complete: 15 minutes in profound sub-zero stillness."</label>
+        </div>
+      </div>
+
+      <!-- Day 10 -->
+      <div class="day-card">
+        <div class="day-header">
+          <span class="day-title">Day 10: Dec 20 – Dual-Voice Layering</span>
+          <span class="day-duration">15 Minutes</span>
+        </div>
+        <ul class="stage-list">
+          <li><strong>0:00–3:00 (Induction):</strong> Closing eyes, sinking into soothing comfort.</li>
+          <li><strong>3:00–8:00 (Deepening):</strong> Primary voice and secondary echo blending into one stream.</li>
+          <li><strong>8:00–13:00 (Core Theme):</strong> Analytical checking bypassed through dual-voice audio.</li>
+          <li><strong>13:00–15:00 (Egress):</strong> Voices merging back into one, fully alert and awake.</li>
+        </ul>
+        <div class="confirmation-box">
+          <input type="checkbox" id="day10" class="day-check">
+          <label for="day10" class="confirmation-text">"Day 10 Complete: 15 minutes of dual-voice peaceful surrender."</label>
+        </div>
+      </div>
+
+      <!-- Day 11 -->
+      <div class="day-card">
+        <div class="day-header">
+          <span class="day-title">Day 11: Dec 21 – Solstice Silence</span>
+          <span class="day-duration">15 Minutes</span>
+        </div>
+        <ul class="stage-list">
+          <li><strong>0:00–3:00 (Induction):</strong> Resting deeply on quiet winter solstice.</li>
+          <li><strong>3:00–8:00 (Deepening):</strong> Visualizing warm fire inside while snow rests outside.</li>
+          <li><strong>8:00–13:00 (Core Theme):</strong> Golden warmth protects heart; thoughts rest in silent snow.</li>
+          <li><strong>13:00–15:00 (Egress):</strong> Waking up warm, grounded, and clear.</li>
+        </ul>
+        <div class="confirmation-box">
+          <input type="checkbox" id="day11" class="day-check">
+          <label for="day11" class="confirmation-text">"Day 11 Complete: 15 minutes of warm solstice silence."</label>
+        </div>
+      </div>
+
+      <!-- Day 12 -->
+      <div class="day-card">
+        <div class="day-header">
+          <span class="day-title">Day 12: Dec 22 – Moment of Excellence</span>
+          <span class="day-duration">15 Minutes</span>
+        </div>
+        <ul class="stage-list">
+          <li><strong>0:00–3:00 (Induction):</strong> Entering trance quickly.</li>
+          <li><strong>3:00–8:00 (Deepening):</strong> Recalling peak memory of pride, strength, and joy.</li>
+          <li><strong>8:00–13:00 (Core Theme):</strong> Amplifying sensory colors/sounds; locking touch anchor forever.</li>
+          <li><strong>13:00–15:00 (Egress):</strong> Eyes open, empowered and radiant.</li>
+        </ul>
+        <div class="confirmation-box">
+          <input type="checkbox" id="day12" class="day-check">
+          <label for="day12" class="confirmation-text">"Day 12 Complete: 15 minutes locking in peak confidence."</label>
+        </div>
+      </div>
+
+      <!-- Day 13 -->
+      <div class="day-card">
+        <div class="day-header">
+          <span class="day-title">Day 13: Dec 23 – Instant Fractionation Trigger</span>
+          <span class="day-duration">15 Minutes</span>
+        </div>
+        <ul class="stage-list">
+          <li><strong>0:00–3:00 (Induction):</strong> Eye fix, deep breath, dropping under immediately.</li>
+          <li><strong>3:00–8:00 (Deepening):</strong> Testing instant drop cue (OPEN / DROP).</li>
+          <li><strong>8:00–13:00 (Core Theme):</strong> Mind drops into deep trance in under 1 second on command (Kinesis / Κίνησις).</li>
+          <li><strong>13:00–15:00 (Egress):</strong> Waking up with total mastery over trance re-entry.</li>
+        </ul>
+        <div class="confirmation-box">
+          <input type="checkbox" id="day13" class="day-check">
+          <label for="day13" class="confirmation-text">"Day 13 Complete: 15 minutes mastering instant drop re-entry."</label>
+        </div>
+      </div>
+
+      <!-- Day 14 -->
+      <div class="day-card">
+        <div class="day-header">
+          <span class="day-title">Day 14: Dec 24 – Christmas Eve Alignment</span>
+          <span class="day-duration">15 Minutes</span>
+        </div>
+        <ul class="stage-list">
+          <li><strong>0:00–3:00 (Induction):</strong> Sinking into quiet Christmas Eve trance.</li>
+          <li><strong>3:00–8:00 (Deepening):</strong> Gratitude, alignment, and peace washing through every nerve.</li>
+          <li><strong>8:00–13:00 (Core Theme):</strong> Complete mind and spirit alignment with guide; excitement for tomorrow.</li>
+          <li><strong>13:00–15:00 (Egress):</strong> Waking up with a peaceful heart, ready for Christmas.</li>
+        </ul>
+        <div class="confirmation-box">
+          <input type="checkbox" id="day14" class="day-check">
+          <label for="day14" class="confirmation-text">"Day 14 Complete: 15 minutes of peaceful Christmas Eve harmony."</label>
+        </div>
+      </div>
+
+      <!-- Day 15 -->
+      <div class="day-card">
+        <div class="day-header">
+          <span class="day-title">Day 15: Dec 25 – Grand Christmas Culmination</span>
+          <span class="day-duration">15 Minutes</span>
+        </div>
+        <ul class="stage-list">
+          <li><strong>0:00–3:00 (Induction):</strong> Final grand session, dropping straight into deepest trance.</li>
+          <li><strong>3:00–8:00 (Deepening):</strong> All 15 days of relaxation, trust, and clear brain unite in golden light.</li>
+          <li><strong>8:00–13:00 (Core Theme):</strong> Transformed with permanent mental clarity and instant trance focus.</li>
+          <li><strong>13:00–15:00 (Grand Egress):</strong> 1 to 5 awakening... EYES OPEN! Fully awake, transformed, celebrating Christmas!</li>
+        </ul>
+        <div class="confirmation-box">
+          <input type="checkbox" id="day15" class="day-check">
+          <label for="day15" class="confirmation-text">"Day 15 Complete: Full 15-Minute Christmas Hypnosis Mastery Achieved!"</label>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    // LocalStorage Progress Tracker
+    const checkboxes = document.querySelectorAll('.day-check');
+    const progressBar = document.getElementById('progress-bar');
+    const progressText = document.getElementById('progress-text');
+
+    function updateProgress() {
+      let checkedCount = 0;
+      checkboxes.forEach(box => {
+        if (box.checked) {
+          checkedCount++;
+          localStorage.setItem(box.id, 'true');
+        } else {
+          localStorage.setItem(box.id, 'false');
+        }
+      });
+      const percent = Math.round((checkedCount / checkboxes.length) * 100);
+      progressBar.style.width = percent + '%';
+      progressText.textContent = `${checkedCount} of ${checkboxes.length} Days Completed (${percent}%)`;
+    }
+
+    // Load saved states on page load
+    checkboxes.forEach(box => {
+      const saved = localStorage.getItem(box.id);
+      if (saved === 'true') {
+        box.checked = true;
+      }
+      box.addEventListener('change', updateProgress);
+    });
+
+    updateProgress();
+  </script>
+
+</body>
+</html>
