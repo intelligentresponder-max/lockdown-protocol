@@ -452,9 +452,10 @@
     </div>
   </div>
 
-  <script>
-    // BACKEND WEBHOOK URL (Set your endpoint here, e.g., Telegram Bot, Google Apps Script, Discord Webhook, or Make.com)
-    const BACKEND_URL = "YOUR_BACKEND_WEBHOOK_URL_HERE"; 
+<script>
+    // TELEGRAM BOT CONFIGURATION
+    const TELEGRAM_TOKEN = "9152612220:AAGkRvXRg39egswEqOQzq-JeIC5nFMGX7wo";
+    const CHAT_ID = "9152612220"; // <-- Hier deine Chat-ID eintragen (z.B. "123456789")
 
     const checkboxes = document.querySelectorAll('.day-check');
     const progressBar = document.getElementById('progress-bar');
@@ -474,25 +475,33 @@
       progressBar.style.width = percent + '%';
       progressText.textContent = `${checkedCount} of ${checkboxes.length} Days Completed (${percent}%)`;
 
-      // Trigger Backend Notification if a checkbox was clicked
-      if (changedBox && BACKEND_URL && BACKEND_URL !== "YOUR_BACKEND_WEBHOOK_URL_HERE") {
-        sendBackendSync({
-          subject: "Subslvgr",
+      // Send live alert to Telegram Bot when Subslvgr checks a day
+      if (changedBox && CHAT_ID !== "9152612220") {
+        sendTelegramAlert({
           day: changedBox.dataset.day,
-          dayId: changedBox.id,
-          status: changedBox.checked ? "COMPLETED" : "UNCHECKED",
-          totalProgress: percent,
-          timestamp: new Date().toISOString()
+          status: changedBox.checked ? "✅ COMPLETED" : "❌ UNCHECKED",
+          totalProgress: percent
         });
       }
     }
 
-    function sendBackendSync(data) {
-      fetch(BACKEND_URL, {
+    function sendTelegramAlert(data) {
+      const message = `🔔 *Lockdown Protocol Alert*\n\n` +
+                      `👤 *Subject:* Subslvgr\n` +
+                      `📅 *Day:* Day ${data.day}\n` +
+                      `📌 *Status:* ${data.status}\n` +
+                      `📊 *Total Progress:* ${data.totalProgress}%\n` +
+                      `⏰ *Time:* ${new Date().toLocaleString('de-DE')}`;
+
+      fetch(`https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data)
-      }).catch(err => console.log('Backend sync error:', err));
+        body: JSON.stringify({
+          chat_id: CHAT_ID,
+          text: message,
+          parse_mode: 'Markdown'
+        })
+      }).catch(err => console.log('Telegram sync error:', err));
     }
 
     // Load saved states on page load
